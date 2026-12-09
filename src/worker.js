@@ -1,3 +1,4 @@
+const feeIncludedFor = (p, options) => p.category === 'certificate' || /ค่าบริการทางการแพทย์\s*30/.test(String(p.price_unit || '') + ' ' + (options || []).map(o => o.note || '').join(' '));
 // HappiWell — SEO worker (ไทย + English)
 // ส่ง HTML ที่มีเนื้อหาครบให้ Google/Facebook/LINE ตั้งแต่ request แรก
 // โดยใช้ไฟล์ HTML เดิมเป็น template แล้วเติมข้อมูลจาก Supabase ด้วย HTMLRewriter
@@ -760,7 +761,7 @@ async function programPage(request, env, slug, lang = 'th') {
     switcher +
     `</div>` +
     `<aside class="pd-aside" aria-label="${t.priceLabel}"><span class="label">${options.length ? t.priceSel : t.priceLabel}</span><div>${bigPrice}</div>` +
-    (p.price != null || options.length ? `<p class="pd-fee">${t.fee}</p>` : '') +
+    (feeIncludedFor(p, options) ? '' : (p.price != null || options.length ? `<p class="pd-fee">${t.fee}</p>` : '')) +
     (priceNote ? `<p class="pg-note">${esc(priceNote)}</p>` : '') + optsHtml +
     `<a href="${esc(lineHref)}" target="_blank" rel="noopener" class="btn btn-line btn-xl js-line-book">${LINE_ICON}${t.bookLine}</a>` +
     `<a href="tel:0220004586" class="btn btn-ghost btn-xl">${t.call}</a></aside>` +
