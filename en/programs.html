@@ -439,7 +439,7 @@
   .pg-card .foot .price{font-size:19px;line-height:1.2;}
   .pg-card .foot .price-ask{font-size:17px;}
   /* แถวราคาในการ์ด: ราคาอยู่บรรทัดเดียว หน่วยอยู่บรรทัดล่าง ทุกการ์ดสูงเท่ากัน */
-  .pg-card .foot>div{white-space:nowrap;min-width:0;line-height:1.25;}
+  .pg-card .foot>div{white-space:normal;flex:1 1 0;min-width:0;line-height:1.25;}
   .pg-card .foot .price+.unit{display:block;margin-top:2px;}
   .pg-card .foot>div:not(:has(.price+.unit))::after{content:'\00a0';display:block;margin-top:2px;font-size:13px;}
   .pg-card .foot .price-ask{white-space:normal;line-height:1.341;}
