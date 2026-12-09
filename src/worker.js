@@ -44,7 +44,7 @@ const L = {
     listTitle: 'บทความสุขภาพ ข่าวสาร และโปรโมชั่น | แฮปปี้เวลล์ คลินิก ทุ่งครุ', tagTitle: (t) => `แท็ก: ${t} | HappiWell คลินิกเวชกรรม`,
     listDesc: `บทความสุขภาพ ข่าวประชาสัมพันธ์ และโปรโมชั่นจาก ${SITE_NAME} เขตทุ่งครุ กรุงเทพฯ`, tagDesc: (t) => `รวมบทความสุขภาพที่แท็ก "${t}" จาก ${SITE_NAME} เขตทุ่งครุ`,
     articleNotFound: 'ไม่พบบทความ | HappiWell คลินิกเวชกรรม', articleNotFoundBody: 'ไม่พบบทความนี้ หรือบทความอาจถูกถอดออกแล้ว', backToList: 'กลับไปหน้ารายการข่าวสาร',
-    published: 'เผยแพร่เมื่อ', tldrH: 'สรุปสั้นๆ', relatedH: 'บริการนี้ที่แฮปปี้เวลล์ คลินิก ทุ่งครุ', relatedNote: 'ราคายังไม่รวมค่าบริการทางการแพทย์ 30 บาท · จองผ่าน LINE ได้จากหน้าราคา',
+    published: 'เผยแพร่เมื่อ', tldrH: 'สรุปสั้นๆ', relatedH: 'บริการนี้ที่แฮปปี้เวลล์ คลินิก ทุ่งครุ', relatedNote: 'กดดูรายละเอียดราคาและค่าบริการได้ในหน้าบริการ · จองผ่าน LINE ได้จากหน้าราคา',
     ctaH: 'มีคำถามเพิ่มเติมไหม?', ctaP: 'ทักแชทสอบถามหรือนัดหมายได้ที่ LINE Official Account ของคลินิก', ctaBtn: 'แชทผ่าน LINE',
     thaiOnly: '', all: 'ทั้งหมด', recommended: 'แนะนำ', noPrograms: 'ยังไม่มีโปรแกรมในขณะนี้ สอบถามได้ทาง LINE @p49clinic',
     programsTitle: 'ราคาวัคซีน ตรวจสุขภาพ และโปรแกรมต่าง ๆ | HappiWell คลินิกเวชกรรม ทุ่งครุ',
@@ -73,7 +73,7 @@ const L = {
     listTitle: 'Health Articles, News & Promotions | HappiWell Medical Clinic, Bangkok', tagTitle: (t) => `Tag: ${t} | HappiWell Medical Clinic`,
     listDesc: 'Health articles, clinic news and promotions from HappiWell Medical Clinic in Thung Khru, Bangkok.', tagDesc: (t) => `Health articles tagged "${t}" from HappiWell Medical Clinic, Bangkok.`,
     articleNotFound: 'Article not found | HappiWell Medical Clinic', articleNotFoundBody: 'This article was not found or has been removed.', backToList: 'Back to all news',
-    published: 'Published', tldrH: 'Quick answer', relatedH: 'This service at HappiWell Medical Clinic', relatedNote: 'Prices exclude the 30 baht medical service fee · Book via LINE from the price page',
+    published: 'Published', tldrH: 'Quick answer', relatedH: 'This service at HappiWell Medical Clinic', relatedNote: 'Tap for full price and fee details · Book via LINE from the price page',
     ctaH: 'Have a question?', ctaP: 'Chat with us or book an appointment on the clinic’s LINE Official Account', ctaBtn: 'Chat on LINE',
     thaiOnly: 'This page is currently available in Thai only. Please chat with us on LINE if you have any questions.',
     all: 'All', recommended: 'Recommended', noPrograms: 'No services listed right now. Ask us on LINE @p49clinic',
@@ -103,7 +103,7 @@ const L = {
     listTitle: 'ကျန်းမာရေးဆောင်းပါးနှင့် သတင်း | HappiWell ဆေးခန်း ဘန်ကောက်', tagTitle: (t) => `Tag: ${t} | HappiWell ဆေးခန်း`,
     listDesc: 'HappiWell ဆေးခန်း (Thung Khru၊ ဘန်ကောက်) ၏ ကျန်းမာရေးဆောင်းပါး၊ သတင်းနှင့် ပရိုမိုးရှင်းများ။', tagDesc: (t) => `"${t}" tag ပါသော ကျန်းမာရေးဆောင်းပါးများ — HappiWell ဆေးခန်း`,
     articleNotFound: 'ဆောင်းပါး ရှာမတွေ့ပါ | HappiWell ဆေးခန်း', articleNotFoundBody: 'ဤဆောင်းပါး ရှာမတွေ့ပါ (သို့) ဖယ်ရှားပြီးဖြစ်သည်။', backToList: 'သတင်းအားလုံးသို့',
-    published: 'ထုတ်ဝေသည့်ရက်', tldrH: 'အတိုချုပ်', relatedH: 'HappiWell ဆေးခန်းရှိ ဤဝန်ဆောင်မှု', relatedNote: 'ဈေးနှုန်းတွင် ဆေးဝန်ဆောင်ခ မပါဝင်သေးပါ · ဈေးနှုန်းစာမျက်နှာမှ LINE ဖြင့် ဘိုကင်လုပ်နိုင်သည်',
+    published: 'ထုတ်ဝေသည့်ရက်', tldrH: 'အတိုချုပ်', relatedH: 'HappiWell ဆေးခန်းရှိ ဤဝန်ဆောင်မှု', relatedNote: 'ဈေးနှုန်းနှင့် ဝန်ဆောင်ခ အသေးစိတ်ကို နှိပ်၍ ကြည့်ပါ · ဈေးနှုန်းစာမျက်နှာမှ LINE ဖြင့် ဘိုကင်လုပ်နိုင်သည်',
     ctaH: 'မေးစရာ ရှိပါသလား?', ctaP: 'ဆေးခန်း၏ LINE Official Account တွင် မေးမြန်းခြင်း (သို့) ဘိုကင်လုပ်နိုင်ပါသည်', ctaBtn: 'LINE ဖြင့် ချက်လုပ်ရန်',
     thaiOnly: 'ဤစာမျက်နှာကို မြန်မာဘာသာဖြင့် မရရှိနိုင်သေးပါ။ မေးစရာရှိပါက LINE ဖြင့် ဆက်သွယ်ပါ။',
     all: 'အားလုံး', recommended: 'အကြံပြု', noPrograms: 'ယခု ဝန်ဆောင်မှုမရှိသေးပါ။ LINE @p49clinic တွင် မေးပါ',
@@ -443,7 +443,7 @@ async function articlePage(request, env, slug, lang = 'th') {
   try {
     [a, related] = await Promise.all([
       getArticle(slug),
-      sb(`hw_programs?select=slug,name,price,price_unit,name_en:en->>name,name_my:my->>name&is_published=eq.true&related_article_slug=eq.${encodeURIComponent(slug)}&order=sort_order.asc`).catch(() => []),
+      sb(`hw_programs?select=slug,name,price,price_unit,price_note,name_en:en->>name,name_my:my->>name,price_unit_en:en->>price_unit,price_unit_my:my->>price_unit,price_note_en:en->>price_note,price_note_my:my->>price_note&is_published=eq.true&related_article_slug=eq.${encodeURIComponent(slug)}&order=sort_order.asc`).catch(() => []),
     ]);
   } catch (_) {
     return htmlResponse(tpl); // Supabase ล่ม: ปล่อยให้ client JS ลองโหลดเอง
@@ -476,20 +476,31 @@ async function articlePage(request, env, slug, lang = 'th') {
   const sumLang = pickIn(a, 'summary', lang) !== undefined ? lang : L2;
   const summary = String(pick(a, 'summary', sumLang) || '').trim();
 
+  // กล่องราคาบนสุดของบทความ: กดแล้วไปหน้าราคา/รายละเอียดบริการ
+  const priceBox = related.length
+    ? `<div class="article-price-box" style="margin:6px 0 22px;padding:20px 22px;border-radius:18px;background:var(--mint-50,var(--surface));border:2px solid var(--mint-200)">` +
+      `<div style="font-family:Anuphan,sans-serif;font-weight:700;font-size:15px;color:var(--mint-900);margin-bottom:6px">${t.relatedH}</div>` +
+      related.map((r, i) => {
+        const unit = pick(r, 'price_unit', lang), note = pick(r, 'price_note', lang);
+        const pre = /^เริ่มต้น/.test(r.price_unit || '') ? `<span style="font-size:15px;font-weight:600;margin-right:6px">${t.from}</span>` : '';
+        return `<a href="${programUrl(r.slug, lang)}" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0;${i ? 'border-top:1px solid var(--line);' : ''}text-decoration:none;color:var(--ink)">` +
+          `<span style="flex:1 1 200px;min-width:0"><span style="display:block;font-weight:700;font-size:17px;line-height:1.35">${esc(relName(r))}</span>` +
+          (note ? `<span style="display:block;font-size:13px;color:var(--ink-soft);margin-top:3px;line-height:1.45">${esc(note)}</span>` : '') + `</span>` +
+          `<span style="white-space:nowrap;font-family:Anuphan,sans-serif;font-weight:800;font-size:28px;line-height:1.1;color:var(--apricot-600)">${r.price == null ? `<span style="font-size:20px">${t.ask}</span>` : pre + esc(baht(r.price)) + (unit && !/^เริ่มต้น/.test(unit) ? `<span style="font-size:14px;font-weight:600;color:var(--ink-soft);margin-left:6px">${esc(unit)}</span>` : '')} <span aria-hidden="true">→</span></span></a>`;
+      }).join('') +
+      `<div style="font-size:12.5px;color:var(--ink-soft);margin-top:6px">${t.relatedNote}</div></div>`
+    : '';
+
   const content =
     `<span class="article-category">${esc(category)}</span>` +
     (tags.length && lang === 'th' ? `<div class="article-tags">${tags.map((x) => `<a class="article-tag" href="/articles?tag=${encodeURIComponent(x)}">#${esc(x)}</a>`).join('')}</div>` : '') +
     `<h1 class="article-title"${L2 !== lang ? ` lang="${L2}"` : ''}>${esc(title)}</h1>` +
     `<div class="article-meta">${t.published} <time datetime="${esc(a.published_at)}">${esc(fmtDate(a.published_at, lang))}</time></div>` +
     (L2 !== lang ? `<p style="padding:12px 16px;border-radius:12px;background:var(--apricot-50);border:1px solid var(--apricot-100);font-size:14.5px">${t.thaiOnly}</p>` : '') +
+    priceBox +
     (summary ? `<div class="article-tldr"${sumLang !== lang ? ` lang="${sumLang}"` : ''}><div class="tl">${t.tldrH}</div><p>${esc(summary)}</p></div>` : '') +
     (cover ? `<img class="article-cover" src="${esc(cover)}" alt="${esc(title)}">` : '') +
     `<div class="article-body"${L2 !== lang ? ` lang="${L2}"` : ''}>${body}</div>` +
-    (related.length ? `<div style="margin-top:36px;padding:22px 24px;border-radius:16px;background:var(--surface);border:1.5px solid var(--mint-200)">` +
-      `<div style="font-family:Anuphan,sans-serif;font-weight:700;font-size:18px;color:var(--mint-900);margin-bottom:12px">${t.relatedH}</div>` +
-      related.map((r) => `<a href="${programUrl(r.slug, lang)}" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)">` +
-        `<span style="font-weight:600">${esc(relName(r))}</span><span style="white-space:nowrap;font-family:Anuphan,sans-serif;font-weight:700;color:var(--apricot-600)">${r.price == null ? t.ask : (/^เริ่มต้น/.test(r.price_unit || '') ? t.from + ' ' : '') + esc(baht(r.price))} →</span></a>`).join('') +
-      `<div style="font-size:12.5px;color:var(--ink-soft);margin-top:8px">${t.relatedNote}</div></div>` : '') +
     `<div class="related-cta"><h3>${t.ctaH}</h3><p>${t.ctaP}</p>` +
     `<a href="https://line.me/R/ti/p/@p49clinic" target="_blank" rel="noopener" class="btn btn-line">${t.ctaBtn}</a></div>`;
 
