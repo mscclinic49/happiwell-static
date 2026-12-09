@@ -783,7 +783,7 @@ async function programPage(request, env, slug, lang = 'th') {
     `<p class="pd-hours">${t.hours}</p></section>` +
     `<p class="pg-note" style="margin-top:20px">${t.disclaimer}</p></div>` +
     `</div>` +
-    `<div class="pd-bar"><div>${firstPrice == null ? `<span class="price-ask">${t.ask}</span>` : `<span class="price" data-sel-price>${esc(baht(firstPrice))}</span><small class="pd-bar-fee">${t.barFee}</small>`}</div><a href="${esc(lineHref)}" target="_blank" rel="noopener" class="btn btn-line js-line-book">${LINE_ICON}${t.bookLine}</a></div>` +
+    `<div class="pd-bar"><div>${firstPrice == null ? `<span class="price-ask">${t.ask}</span>` : `<span class="price" data-sel-price>${esc(baht(firstPrice))}</span>${feeIncludedFor(p, options) ? '' : `<small class="pd-bar-fee">${t.barFee}</small>`}`}</div><a href="${esc(lineHref)}" target="_blank" rel="noopener" class="btn btn-line js-line-book">${LINE_ICON}${t.bookLine}</a></div>` +
     `<script type="application/json" id="program-data">${jsonLd({ name: lineName, price: p.price, price_unit: p.price_unit, options })}</script>`;
 
   const thUrl = SITE + programUrl(p.slug, 'th');
