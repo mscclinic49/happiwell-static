@@ -1,4 +1,4 @@
-const feeIncludedFor = (p, options) => p.category === 'certificate' || /ค่าบริการทางการแพทย์\s*30/.test(String(p.price_unit || '') + ' ' + (options || []).map(o => o.note || '').join(' '));
+const feeIncludedFor = (p, options) => p.category === 'certificate' || /ค่าบริการทางการแพทย์(\s*30|แล้ว)/.test(String(p.price_unit || '') + ' ' + (options || []).map(o => o.note || '').join(' '));
 // HappiWell — SEO worker (ไทย + English)
 // ส่ง HTML ที่มีเนื้อหาครบให้ Google/Facebook/LINE ตั้งแต่ request แรก
 // โดยใช้ไฟล์ HTML เดิมเป็น template แล้วเติมข้อมูลจาก Supabase ด้วย HTMLRewriter
