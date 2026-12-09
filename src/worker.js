@@ -649,7 +649,7 @@ async function programsPage(request, env, lang = 'th') {
       `<div class="thumb"${cover ? ` style="background-image:url('${esc(cover)}')"` : ''}>${cover ? '' : iconSvg(p.category)}</div>` +
       `<div class="body"><div class="kicker">${esc(catName(cat, lang))}${p.is_featured ? `<span class="pg-badge">${t.recommended}</span>` : ''}</div>` +
       `<h3>${esc(pick(p, 'name', lang))}</h3>${pick(p, 'short_desc', lang) ? `<p>${esc(pick(p, 'short_desc', lang))}</p>` : ''}` +
-      `<div class="foot"><div>${priceHtml(p, lang)}${p.fee_included && p.price != null ? `<span class="unit" style="display:block;margin-top:1px;color:var(--mint-700)">${t.feeIn}</span>` : ''}</div><span class="more">${t.details}</span></div></div></a>`;
+      `<div class="foot"><div>${priceHtml(p, lang)}</div><span class="more">${t.details}</span></div></div></a>`;
   };
   const sections = used.map((c) => {
     const items = progs.filter((p) => p.category === c.slug);
@@ -760,7 +760,7 @@ async function programPage(request, env, slug, lang = 'th') {
     switcher +
     `</div>` +
     `<aside class="pd-aside" aria-label="${t.priceLabel}"><span class="label">${options.length ? t.priceSel : t.priceLabel}</span><div>${bigPrice}</div>` +
-    (p.price != null || options.length ? `<p class="pd-fee"${p.fee_included ? ' style="color:var(--mint-700)"' : ''}>${p.fee_included ? t.feeIn : t.fee}</p>` : '') +
+    (p.price != null || options.length ? `<p class="pd-fee">${p.fee_included ? t.feeIn : t.fee}</p>` : '') +
     (priceNote ? `<p class="pg-note">${esc(priceNote)}</p>` : '') + optsHtml +
     `<a href="${esc(lineHref)}" target="_blank" rel="noopener" class="btn btn-line btn-xl js-line-book">${LINE_ICON}${t.bookLine}</a>` +
     `<a href="tel:0220004586" class="btn btn-ghost btn-xl">${t.call}</a></aside>` +
