@@ -1,4 +1,3 @@
-const feeIncludedFor = (p, options) => p.category === 'certificate' || /ค่าบริการทางการแพทย์(\s*30|แล้ว)/.test(String(p.price_unit || '') + ' ' + (options || []).map(o => o.note || '').join(' '));
 // HappiWell — SEO worker (ไทย + English)
 // ส่ง HTML ที่มีเนื้อหาครบให้ Google/Facebook/LINE ตั้งแต่ request แรก
 // โดยใช้ไฟล์ HTML เดิมเป็น template แล้วเติมข้อมูลจาก Supabase ด้วย HTMLRewriter
@@ -53,7 +52,7 @@ const L = {
     loadFail: 'โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่ หรือทัก LINE @p49clinic', programNotFound: 'ไม่พบโปรแกรม | HappiWell คลินิกเวชกรรม',
     programNotFoundBody: 'ไม่พบโปรแกรมนี้ หรือโปรแกรมอาจถูกปิดแล้ว', seeAllPrograms: 'ดูโปรแกรมทั้งหมด',
     duration: 'ระยะเวลา: ', product: 'ผลิตภัณฑ์: ', fda: 'เลขทะเบียน อย. ', chooseOpt: 'เลือกตัวเลือก', choosePkg: 'เลือกชุดตรวจ',
-    items: 'รายการ', priceLabel: 'ราคา', priceSel: 'ราคาตัวเลือกที่เลือก', fee: 'ราคายังไม่รวมค่าบริการทางการแพทย์ 30 บาท',
+    items: 'รายการ', priceLabel: 'ราคา', priceSel: 'ราคาตัวเลือกที่เลือก', fee: 'ราคายังไม่รวมค่าบริการทางการแพทย์ 30 บาท', feeIn: 'รวมค่าบริการทางการแพทย์แล้ว',
     bookLine: 'จองผ่าน LINE', call: '📞 โทร 02-000-4586', inclPkg: 'รวมอยู่ในแพ็กเกจ', incl: 'รวมอยู่ในราคา', suitable: 'เหมาะกับใคร',
     beforePkg: 'ก่อนมาตรวจ', notes: 'ข้อควรทราบ', faqH: 'คำถามที่พบบ่อย', readMoreAbout: (n) => `บทความเกี่ยวกับ${n} →`, readMoreLbl: 'อ่านเพิ่มเติม: ',
     others: (c) => `${c}อื่น ๆ ที่คลินิก`, othersFallback: 'โปรแกรม', bookH: 'จองคิวง่าย ๆ 2 วิธี', bookLine2: 'ทัก LINE จองคิว',
@@ -83,7 +82,7 @@ const L = {
     loadFail: 'Could not load this page. Please try again or chat with us on LINE @p49clinic', programNotFound: 'Service not found | HappiWell Medical Clinic',
     programNotFoundBody: 'This service was not found or is no longer offered.', seeAllPrograms: 'See all services',
     duration: 'Duration: ', product: 'Product: ', fda: 'Thai FDA reg. no. ', chooseOpt: 'Choose an option', choosePkg: 'Choose a package',
-    items: 'items', priceLabel: 'Price', priceSel: 'Price for selected option', fee: 'Price excludes the 30 baht medical service fee',
+    items: 'items', priceLabel: 'Price', priceSel: 'Price for selected option', fee: 'Price excludes the 30 baht medical service fee', feeIn: 'Medical service fee included',
     bookLine: 'Book via LINE', call: '📞 Call 02-000-4586', inclPkg: 'Included in the package', incl: 'Included in the price', suitable: 'Who is it for?',
     beforePkg: 'Before your check-up', notes: 'Good to know', faqH: 'Frequently asked questions', readMoreAbout: (n) => `About ${n} →`, readMoreLbl: 'Read more: ',
     others: (c) => `Other ${c.toLowerCase()} at the clinic`, othersFallback: 'services', bookH: 'Two easy ways to book', bookLine2: 'Book on LINE',
@@ -113,7 +112,7 @@ const L = {
     loadFail: 'စာမျက်နှာ ဖွင့်မရပါ။ ထပ်ကြိုးစားပါ (သို့) LINE @p49clinic တွင် မေးပါ', programNotFound: 'ဝန်ဆောင်မှု ရှာမတွေ့ပါ | HappiWell ဆေးခန်း',
     programNotFoundBody: 'ဤဝန်ဆောင်မှု ရှာမတွေ့ပါ (သို့) မပေးတော့ပါ။', seeAllPrograms: 'ဝန်ဆောင်မှုအားလုံး',
     duration: 'ကြာချိန်: ', product: 'ထုတ်ကုန်: ', fda: 'ထိုင်း FDA မှတ်ပုံတင်အမှတ် ', chooseOpt: 'ရွေးချယ်ရန်', choosePkg: 'ပက်ကေ့ချ် ရွေးရန်',
-    items: 'ခု', priceLabel: 'ဈေးနှုန်း', priceSel: 'ရွေးထားသည့်ဈေးနှုန်း', fee: 'ဈေးနှုန်းတွင် ဆေးဝန်ဆောင်ခ မပါဝင်သေးပါ',
+    items: 'ခု', priceLabel: 'ဈေးနှုန်း', priceSel: 'ရွေးထားသည့်ဈေးနှုန်း', fee: 'ဈေးနှုန်းတွင် ဆေးဝန်ဆောင်ခ မပါဝင်သေးပါ', feeIn: 'ဆေးဘက်ဆိုင်ရာ ဝန်ဆောင်ခ ပါဝင်ပြီး',
     bookLine: 'LINE ဖြင့် ဘိုကင်', call: '📞 ဖုန်း 02-000-4586', inclPkg: 'ပက်ကေ့ချ်တွင် ပါဝင်သည်', incl: 'ဈေးနှုန်းတွင် ပါဝင်သည်', suitable: 'မည်သူများအတွက်',
     beforePkg: 'မစစ်ဆေးမီ', notes: 'သိထားရန်', faqH: 'မေးလေ့ရှိသော မေးခွန်းများ', readMoreAbout: (n) => `${n} အကြောင်း →`, readMoreLbl: 'ဆက်ဖတ်ရန်: ',
     others: (c) => `ဆေးခန်းရှိ အခြား ${c}`, othersFallback: 'ဝန်ဆောင်မှုများ', bookH: 'ဘိုကင်လုပ်နည်း ၂ မျိုး', bookLine2: 'LINE ဖြင့် ဘိုကင်',
@@ -584,7 +583,7 @@ async function sitemap() {
 }
 
 // ---------- programs (โปรแกรมและราคา) ----------
-const PROGRAM_FIELDS = 'id,slug,category,name,short_desc,price,price_unit,price_note,options,cover_image,is_featured,sort_order,updated_at,' +
+const PROGRAM_FIELDS = 'id,slug,category,name,short_desc,price,price_unit,price_note,options,cover_image,fee_included,is_featured,sort_order,updated_at,' +
   'name_en:en->>name,short_desc_en:en->>short_desc,price_unit_en:en->>price_unit,name_my:my->>name,short_desc_my:my->>short_desc,price_unit_my:my->>price_unit';
 const listCategories = () => sb('hw_program_categories?select=slug,name,description,sort_order,en,my&is_active=eq.true&order=sort_order.asc');
 const listPrograms = () => sb(`hw_programs?select=${PROGRAM_FIELDS}&is_published=eq.true&order=sort_order.asc,name.asc`);
@@ -650,7 +649,7 @@ async function programsPage(request, env, lang = 'th') {
       `<div class="thumb"${cover ? ` style="background-image:url('${esc(cover)}')"` : ''}>${cover ? '' : iconSvg(p.category)}</div>` +
       `<div class="body"><div class="kicker">${esc(catName(cat, lang))}${p.is_featured ? `<span class="pg-badge">${t.recommended}</span>` : ''}</div>` +
       `<h3>${esc(pick(p, 'name', lang))}</h3>${pick(p, 'short_desc', lang) ? `<p>${esc(pick(p, 'short_desc', lang))}</p>` : ''}` +
-      `<div class="foot"><div>${priceHtml(p, lang)}</div><span class="more">${t.details}</span></div></div></a>`;
+      `<div class="foot"><div>${priceHtml(p, lang)}${p.fee_included && p.price != null ? `<span class="unit" style="display:block;margin-top:1px;color:var(--mint-700)">${t.feeIn}</span>` : ''}</div><span class="more">${t.details}</span></div></div></a>`;
   };
   const sections = used.map((c) => {
     const items = progs.filter((p) => p.category === c.slug);
@@ -761,7 +760,7 @@ async function programPage(request, env, slug, lang = 'th') {
     switcher +
     `</div>` +
     `<aside class="pd-aside" aria-label="${t.priceLabel}"><span class="label">${options.length ? t.priceSel : t.priceLabel}</span><div>${bigPrice}</div>` +
-    (feeIncludedFor(p, options) ? '' : (p.price != null || options.length ? `<p class="pd-fee">${t.fee}</p>` : '')) +
+    (p.price != null || options.length ? `<p class="pd-fee"${p.fee_included ? ' style="color:var(--mint-700)"' : ''}>${p.fee_included ? t.feeIn : t.fee}</p>` : '') +
     (priceNote ? `<p class="pg-note">${esc(priceNote)}</p>` : '') + optsHtml +
     `<a href="${esc(lineHref)}" target="_blank" rel="noopener" class="btn btn-line btn-xl js-line-book">${LINE_ICON}${t.bookLine}</a>` +
     `<a href="tel:0220004586" class="btn btn-ghost btn-xl">${t.call}</a></aside>` +
@@ -783,7 +782,7 @@ async function programPage(request, env, slug, lang = 'th') {
     `<p class="pd-hours">${t.hours}</p></section>` +
     `<p class="pg-note" style="margin-top:20px">${t.disclaimer}</p></div>` +
     `</div>` +
-    `<div class="pd-bar"><div>${firstPrice == null ? `<span class="price-ask">${t.ask}</span>` : `<span class="price" data-sel-price>${esc(baht(firstPrice))}</span>${feeIncludedFor(p, options) ? '' : `<small class="pd-bar-fee">${t.barFee}</small>`}`}</div><a href="${esc(lineHref)}" target="_blank" rel="noopener" class="btn btn-line js-line-book">${LINE_ICON}${t.bookLine}</a></div>` +
+    `<div class="pd-bar"><div>${firstPrice == null ? `<span class="price-ask">${t.ask}</span>` : `<span class="price" data-sel-price>${esc(baht(firstPrice))}</span>${p.fee_included ? '' : `<small class="pd-bar-fee">${t.barFee}</small>`}`}</div><a href="${esc(lineHref)}" target="_blank" rel="noopener" class="btn btn-line js-line-book">${LINE_ICON}${t.bookLine}</a></div>` +
     `<script type="application/json" id="program-data">${jsonLd({ name: lineName, price: p.price, price_unit: p.price_unit, options })}</script>`;
 
   const thUrl = SITE + programUrl(p.slug, 'th');

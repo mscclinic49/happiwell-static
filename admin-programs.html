@@ -356,6 +356,7 @@
     <div class="section-label">การเผยแพร่</div>
     <div class="notice">ก่อนเผยแพร่ ตรวจข้อความให้ตรงกฎโฆษณาสถานพยาบาล (สบส.): ห้ามใช้คำว่า ดีที่สุด / ถูกที่สุด / การันตีผล และห้ามเปรียบเทียบราคากับสถานพยาบาลอื่น</div>
     <div class="field">
+      <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="f-fee-included" style="width:auto;"> ราคานี้ รวมค่าบริการทางการแพทย์ 30 บาทแล้ว (ไม่ติ๊ก = ยังไม่รวม)</label>
       <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="f-featured" style="width:auto;"> ติดป้าย "แนะนำ"</label>
     </div>
     <div class="field">
@@ -575,6 +576,7 @@
     document.getElementById('f-article').value = v('related_article_slug');
     document.getElementById('f-seo-title').value = v('seo_title');
     document.getElementById('f-seo-desc').value = v('seo_description');
+    document.getElementById('f-fee-included').checked = !!v('fee_included', false);
     document.getElementById('f-featured').checked = !!v('is_featured', false);
     document.getElementById('f-published').checked = !!v('is_published', false);
     setCover(v('cover_image', null));
@@ -681,6 +683,7 @@
       seo_description: document.getElementById('f-seo-desc').value.trim() || null,
       cover_image: coverImageUrl,
       sort_order: parseInt(document.getElementById('f-sort').value, 10) || 0,
+      fee_included: document.getElementById('f-fee-included').checked,
       is_featured: document.getElementById('f-featured').checked,
       is_published: document.getElementById('f-published').checked,
       en: await readEn(),
