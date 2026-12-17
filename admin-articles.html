@@ -125,6 +125,12 @@
   #editorjs-container{
     border:1.5px solid var(--line);border-radius:12px;padding:16px;min-height:280px;background:var(--surface);
   }
+  #editorjs-container.drop-hot,#editorjs-en-container.drop-hot{outline:2px dashed var(--mint-600,#2a9d8f);outline-offset:-6px;background:rgba(42,157,143,.05);}
+  .ce-block{position:relative;}
+  .image-tool__image-picture{max-width:100%;height:auto;}
+  .img-del{position:absolute;top:8px;right:8px;z-index:5;background:rgba(220,38,38,.92);color:#fff;border:0;border-radius:999px;padding:5px 12px;font:600 12px inherit;font-family:inherit;cursor:pointer;opacity:0;transition:opacity .15s;}
+  .ce-block:hover .img-del,.img-del:focus{opacity:1;}
+  @media (hover:none){.img-del{opacity:1;}}
   .editor-actions{display:flex;gap:10px;margin-top:24px;}
   .btn-ghost{
     background:var(--surface);border:1.5px solid var(--line);color:var(--ink);
@@ -321,6 +327,79 @@
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJyZmRkcGR5bnVzeGlpcW9wYXJrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxNDA5MDgsImV4cCI6MjA5NTcxNjkwOH0.nP6zm_9DLc0ieocf6ad53mIjn4GoaGnXzozZtTsg2BM';
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+
+  // ===== รูปในบทความ: ย่อ/บีบอัดอัตโนมัติ + ลากวาง + ปุ่มลบ =====
+  const IMG_MAX = 1600;
+  async function shrinkImage(file) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file; // gif/svg ไม่แตะ
+    try {
+      const bmp = await createImageBitmap(file);
+      const k = Math.min(1, IMG_MAX / Math.max(bmp.width, bmp.height));
+      const w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const ctx = cv.getContext('2d'); ctx.drawImage(bmp, 0, 0, w, h);
+      const blob = await new Promise(r => cv.toBlob(r, 'image/webp', 0.85));
+      if (!blob || (k === 1 && blob.size >= file.size)) return file;
+      return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.webp', { type: 'image/webp' });
+    } catch (e) { return file; }
+  }
+  async function uploadContentImage(file) {
+    const f = await shrinkImage(file);
+    const safe = f.name.replace(/[^A-Za-z0-9._-]/g, '') || 'img';
+    const path = `content/${Date.now()}-${Math.random().toString(36).slice(2, 6)}-${safe}`;
+    const { error } = await sb.storage.from('article-images').upload(path, f, { contentType: f.type });
+    if (error) { showToast('อัปโหลดรูปไม่สำเร็จ: ' + error.message, true); return null; }
+    return sb.storage.from('article-images').getPublicUrl(path).data.publicUrl;
+  }
+  function imageToolConfig() {
+    return { class: ImageTool, config: {
+      captionPlaceholder: 'คำอธิบายรูป (ไม่บังคับ)',
+      buttonContent: 'คลิกเลือก หรือลากรูปมาวางที่นี่',
+      uploader: {
+        uploadByFile: async (file) => { const url = await uploadContentImage(file); return url ? { success: 1, file: { url } } : { success: 0 }; },
+        uploadByUrl: async (url) => ({ success: 1, file: { url } })
+      }
+    } };
+  }
+  // ลากรูปมาวางที่ไหนในกล่องเนื้อหาก็ได้ -> แทรกเป็นบล็อกรูป (วางหลายรูปพร้อมกันได้)
+  function enableImageDrop(holderId, getEditor) {
+    const box = document.getElementById(holderId);
+    if (!box || box.dataset.dropReady) return;
+    box.dataset.dropReady = '1';
+    const hasImg = (e) => e.dataTransfer && [...(e.dataTransfer.items || [])].some(i => i.kind === 'file' && i.type.startsWith('image/'));
+    box.addEventListener('dragover', (e) => { if (hasImg(e)) { e.preventDefault(); box.classList.add('drop-hot'); } });
+    box.addEventListener('dragleave', (e) => { if (!box.contains(e.relatedTarget)) box.classList.remove('drop-hot'); });
+    box.addEventListener('drop', async (e) => {
+      box.classList.remove('drop-hot');
+      const files = [...(e.dataTransfer.files || [])].filter(f => f.type.startsWith('image/'));
+      if (!files.length) return;
+      // ถ้าวางลงบนบล็อกรูปว่างๆ ให้ Editor.js จัดการเอง
+      if (e.target.closest && e.target.closest('.image-tool--empty')) return;
+      e.preventDefault(); e.stopPropagation();
+      const ed = getEditor(); if (!ed) return;
+      let idx = ed.blocks.getCurrentBlockIndex();
+      idx = idx >= 0 ? idx + 1 : ed.blocks.getBlocksCount();
+      for (const f of files) {
+        const url = await uploadContentImage(f);
+        if (url) { ed.blocks.insert('image', { file: { url }, caption: '', withBorder: false, withBackground: false, stretched: false }, {}, idx++, true); }
+      }
+    }, true);
+  }
+  // ปุ่ม "ลบรูป" ติดทุกบล็อกรูป
+  function decorateImages(holderId, getEditor) {
+    const box = document.getElementById(holderId); if (!box) return;
+    box.querySelectorAll('.ce-block').forEach((blk) => {
+      if (!blk.querySelector('.image-tool') || blk.querySelector('.img-del')) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'img-del'; b.textContent = '✕ ลบรูป';
+      b.onclick = () => {
+        const ed = getEditor(); if (!ed) return;
+        const i = [...box.querySelectorAll('.ce-block')].indexOf(blk);
+        if (i >= 0) ed.blocks.delete(i);
+      };
+      blk.appendChild(b);
+    });
+  }
   let editorjs = null;
   let editorjsEn = null;
   let currentEn = {};
@@ -565,24 +644,13 @@
       holder: 'editorjs-container',
       placeholder: 'เริ่มพิมพ์เนื้อหาบทความที่นี่...',
       data: initialBlocks,
+      onReady: () => { enableImageDrop('editorjs-container', () => editorjs); decorateImages('editorjs-container', () => editorjs); },
+      onChange: () => decorateImages('editorjs-container', () => editorjs),
       tools: {
         header: { class: Header, inlineToolbar: true, config: { levels: [2, 3], defaultLevel: 2 } },
         list: { class: List, inlineToolbar: true },
         quote: { class: Quote, inlineToolbar: true },
-        image: {
-          class: ImageTool,
-          config: {
-            uploader: {
-              uploadByFile: async (file) => {
-                const path = `content/${Date.now()}-${file.name}`;
-                const { error } = await sb.storage.from('article-images').upload(path, file);
-                if (error) { showToast('อัปโหลดรูปไม่สำเร็จ: ' + error.message, true); return { success: 0 }; }
-                const { data: pub } = sb.storage.from('article-images').getPublicUrl(path);
-                return { success: 1, file: { url: pub.publicUrl } };
-              }
-            }
-          }
-        }
+        image: imageToolConfig()
       }
     });
   }
@@ -597,16 +665,13 @@
       holder: 'editorjs-en-container',
       placeholder: 'English content...',
       data: enBlocks,
+      onReady: () => { enableImageDrop('editorjs-en-container', () => editorjsEn); decorateImages('editorjs-en-container', () => editorjsEn); },
+      onChange: () => decorateImages('editorjs-en-container', () => editorjsEn),
       tools: {
         header: { class: Header, inlineToolbar: true, config: { levels: [2, 3], defaultLevel: 2 } },
         list: { class: List, inlineToolbar: true },
         quote: { class: Quote, inlineToolbar: true },
-        image: { class: ImageTool, config: { uploader: { uploadByFile: async (file) => {
-          const path = `content/${Date.now()}-${file.name}`;
-          const { error } = await sb.storage.from('article-images').upload(path, file);
-          if (error) { showToast('อัปโหลดรูปไม่สำเร็จ: ' + error.message, true); return { success: 0 }; }
-          return { success: 1, file: { url: sb.storage.from('article-images').getPublicUrl(path).data.publicUrl } };
-        } } } }
+        image: imageToolConfig()
       }
     });
   }
