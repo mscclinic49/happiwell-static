@@ -552,7 +552,7 @@ async function sitemap() {
   const maxDay = (...ds) => ds.filter(Boolean).sort().pop();
   const newestArticle = all.reduce((m, a) => maxDay(m, day(a.updated_at || a.published_at)), undefined);
   const newestProgram = progs.reduce((m, p) => maxDay(m, day(p.updated_at)), undefined);
-  const LEGAL_UPDATED = '2026-08-25'; // วันที่แก้หน้า privacy / cookies ล่าสุด
+  const LEGAL_UPDATED = '2026-12-17'; // วันที่แก้หน้า privacy / cookies / terms ล่าสุด
   const LAUNCH = { en: '2026-10-22', my: '2026-10-26' };
   const img = (u, title) => (safeUrl(u) ? [{ loc: safeUrl(u), title }] : []);
   // แต่ละหน้า: ไทย + ภาษาที่มีคำแปล พร้อมลิงก์ hreflang ถึงกัน
@@ -571,6 +571,7 @@ async function sitemap() {
     ...group('/directions', { lastmod: '2026-10-30', priority: '0.7' }, LANGS),
     ...group('/privacy', { lastmod: LEGAL_UPDATED, priority: '0.2' }, LANGS),
     ...group('/cookies', { lastmod: LEGAL_UPDATED, priority: '0.2' }, LANGS),
+    ...group('/terms', { lastmod: LEGAL_UPDATED, priority: '0.2' }, LANGS),
   ];
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
@@ -870,6 +871,7 @@ export default {
       else if (rest === '/programs.html' || rest === '/programs/' || rest === '/programs/programs.html') to = '/programs' + url.search;
       else if (rest === '/privacy.html') to = '/privacy';
       else if (rest === '/cookies.html') to = '/cookies';
+      else if (rest === '/terms.html') to = '/terms';
       else if (rest === '/directions.html') to = '/directions';
       if (to) return redirect(SITE + (to === '/' ? (P ? P + '/' : '/') : P + to));
     }
