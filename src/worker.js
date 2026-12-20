@@ -67,7 +67,7 @@ const L = {
     homeTitle: 'HappiWell Medical Clinic | GP Clinic in Thung Khru, Pracha Uthit 49, Bangkok',
     homeOgTitle: `${SITE_NAME_EN} | Thung Khru, Bangkok`,
     homeDesc: 'English-friendly medical clinic in Thung Khru, Soi Pracha Uthit 49, Bangkok (near Bang Mod). General practice, vaccinations, health check-ups and medical certificates with clear prices. Open every day.',
-    pricesEyebrow: 'Clear prices', pricesH: 'Popular vaccines and services', pricesP: 'Prices exclude the 30 baht medical service fee. Book instantly via LINE.',
+    pricesEyebrow: 'Clear prices', pricesH: 'Popular vaccines and services', pricesP: 'Prices exclude the 360 baht doctor consultation fee for foreign patients. Book instantly via LINE.',
     details: 'View details →', allPrices: 'See all prices →', from: 'from', readMore: 'Read more →', ask: 'Ask for price', askShort: 'Ask',
     nArticles: (n) => `${n} article${n === 1 ? '' : 's'}`, allArticles: '← See all articles', noTag: (t) => `No articles tagged "${t}"`,
     listTitle: 'Health Articles, News & Promotions | HappiWell Medical Clinic, Bangkok', tagTitle: (t) => `Tag: ${t} | HappiWell Medical Clinic`,
@@ -82,13 +82,13 @@ const L = {
     loadFail: 'Could not load this page. Please try again or chat with us on LINE @p49clinic', programNotFound: 'Service not found | HappiWell Medical Clinic',
     programNotFoundBody: 'This service was not found or is no longer offered.', seeAllPrograms: 'See all services',
     duration: 'Duration: ', product: 'Product: ', fda: 'Thai FDA reg. no. ', chooseOpt: 'Choose an option', choosePkg: 'Choose a package',
-    items: 'items', priceLabel: 'Price', priceSel: 'Price for selected option', fee: 'Price excludes the 30 baht medical service fee', feeIn: 'Medical service fee included',
+    items: 'items', priceLabel: 'Price', priceSel: 'Price for selected option', fee: 'Price excludes the 360 baht doctor consultation fee (foreign patients)', feeIn: 'Price excludes the 360 baht doctor consultation fee (foreign patients)',
     bookLine: 'Book via LINE', call: '📞 Call 02-000-4586', inclPkg: 'Included in the package', incl: 'Included in the price', suitable: 'Who is it for?',
     beforePkg: 'Before your check-up', notes: 'Good to know', faqH: 'Frequently asked questions', readMoreAbout: (n) => `About ${n} →`, readMoreLbl: 'Read more: ',
     others: (c) => `Other ${c.toLowerCase()} at the clinic`, othersFallback: 'services', bookH: 'Two easy ways to book', bookLine2: 'Book on LINE',
     hours: 'Open every day · Mon–Fri 08:00–18:00 · Sat–Sun 08:00–12:00<br>or call <a href="tel:0886837899">088-683-7899</a>',
-    disclaimer: 'Prices are for self-paying patients and exclude the 30 baht medical service fee. Prices may change. Suitability depends on the doctor’s assessment, and individual results may vary.',
-    barFee: '+ 30 baht service fee', programTitle: (n, pr) => `${n}${pr ? ' – ' + pr : ''} | HappiWell Medical Clinic, Bangkok`,
+    disclaimer: 'Prices are for self-paying patients and exclude the 360 baht doctor consultation fee for foreign patients. Prices may change. Suitability depends on the doctor’s assessment, and individual results may vary.',
+    barFee: '+ 360 baht consultation fee', programTitle: (n, pr) => `${n}${pr ? ' – ' + pr : ''} | HappiWell Medical Clinic, Bangkok`,
     lineHello: 'I would like to book an appointment', lineProgram: 'Service: ', linePrice: 'Price: ', lineName: 'Full name: ', linePhone: 'Phone: ', lineDate: 'Preferred date: ', lineTime: 'Preferred time: ',
   },
   my: {
@@ -97,7 +97,7 @@ const L = {
     homeTitle: 'HappiWell ဆေးခန်း | ဘန်ကောက် Thung Khru ဆေးခန်း — ဆေးလက်မှတ်၊ ကျန်းမာရေးစစ်ဆေးမှု',
     homeOgTitle: 'HappiWell ဆေးခန်း | ဘန်ကောက် Thung Khru',
     homeDesc: 'ဘန်ကောက် Thung Khru၊ Soi Pracha Uthit 49 ရှိ ဆေးခန်း။ ယေဘုယျရောဂါကုသမှု၊ ကာကွယ်ဆေး၊ ကျန်းမာရေးစစ်ဆေးမှု၊ အလုပ်လုပ်ခွင့်အတွက် ကျန်းမာရေးစစ်ဆေးမှုနှင့် ဆေးလက်မှတ်။ ဈေးနှုန်းရှင်းလင်း၊ နေ့တိုင်းဖွင့်သည်။',
-    pricesEyebrow: 'ဈေးနှုန်းရှင်းလင်း', pricesH: 'လူကြိုက်များသော ဝန်ဆောင်မှုများ', pricesP: 'ဈေးနှုန်းတွင် ဆေးဝန်ဆောင်ခ မပါဝင်သေးပါ။ LINE ဖြင့် ချက်ချင်းဘိုကင်လုပ်နိုင်သည်။',
+    pricesEyebrow: 'ဈေးနှုန်းရှင်းလင်း', pricesH: 'လူကြိုက်များသော ဝန်ဆောင်မှုများ', pricesP: 'ဈေးနှုန်းတွင် နိုင်ငံခြားသားလူနာများအတွက် ဆရာဝန်ပြသကြေး ၃၆၀ ဘတ် မပါဝင်ပါ။ LINE ဖြင့် ချက်ချင်းဘိုကင်လုပ်နိုင်သည်။',
     details: 'အသေးစိတ် →', allPrices: 'ဈေးနှုန်းအားလုံး →', from: 'စတင်ဈေး', readMore: 'ဆက်ဖတ်ရန် →', ask: 'ဈေးနှုန်းမေးရန်', askShort: 'မေးရန်',
     nArticles: (n) => `ဆောင်းပါး ${n} ခု`, allArticles: '← ဆောင်းပါးအားလုံး', noTag: (t) => `"${t}" tag ဖြင့် ဆောင်းပါးမရှိသေးပါ`,
     listTitle: 'ကျန်းမာရေးဆောင်းပါးနှင့် သတင်း | HappiWell ဆေးခန်း ဘန်ကောက်', tagTitle: (t) => `Tag: ${t} | HappiWell ဆေးခန်း`,
@@ -112,13 +112,13 @@ const L = {
     loadFail: 'စာမျက်နှာ ဖွင့်မရပါ။ ထပ်ကြိုးစားပါ (သို့) LINE @p49clinic တွင် မေးပါ', programNotFound: 'ဝန်ဆောင်မှု ရှာမတွေ့ပါ | HappiWell ဆေးခန်း',
     programNotFoundBody: 'ဤဝန်ဆောင်မှု ရှာမတွေ့ပါ (သို့) မပေးတော့ပါ။', seeAllPrograms: 'ဝန်ဆောင်မှုအားလုံး',
     duration: 'ကြာချိန်: ', product: 'ထုတ်ကုန်: ', fda: 'ထိုင်း FDA မှတ်ပုံတင်အမှတ် ', chooseOpt: 'ရွေးချယ်ရန်', choosePkg: 'ပက်ကေ့ချ် ရွေးရန်',
-    items: 'ခု', priceLabel: 'ဈေးနှုန်း', priceSel: 'ရွေးထားသည့်ဈေးနှုန်း', fee: 'ဈေးနှုန်းတွင် ဆေးဝန်ဆောင်ခ မပါဝင်သေးပါ', feeIn: 'ဆေးဘက်ဆိုင်ရာ ဝန်ဆောင်ခ ပါဝင်ပြီး',
+    items: 'ခု', priceLabel: 'ဈေးနှုန်း', priceSel: 'ရွေးထားသည့်ဈေးနှုန်း', fee: 'နိုင်ငံခြားသားလူနာများအတွက် ဆရာဝန်ပြသကြေး ၃၆၀ ဘတ် မပါဝင်ပါ', feeIn: 'နိုင်ငံခြားသားလူနာများအတွက် ဆရာဝန်ပြသကြေး ၃၆၀ ဘတ် မပါဝင်ပါ',
     bookLine: 'LINE ဖြင့် ဘိုကင်', call: '📞 ဖုန်း 02-000-4586', inclPkg: 'ပက်ကေ့ချ်တွင် ပါဝင်သည်', incl: 'ဈေးနှုန်းတွင် ပါဝင်သည်', suitable: 'မည်သူများအတွက်',
     beforePkg: 'မစစ်ဆေးမီ', notes: 'သိထားရန်', faqH: 'မေးလေ့ရှိသော မေးခွန်းများ', readMoreAbout: (n) => `${n} အကြောင်း →`, readMoreLbl: 'ဆက်ဖတ်ရန်: ',
     others: (c) => `ဆေးခန်းရှိ အခြား ${c}`, othersFallback: 'ဝန်ဆောင်မှုများ', bookH: 'ဘိုကင်လုပ်နည်း ၂ မျိုး', bookLine2: 'LINE ဖြင့် ဘိုကင်',
     hours: 'နေ့တိုင်းဖွင့်သည် · တနင်္လာ–သောကြာ 08:00–18:00 · စနေ–တနင်္ဂနွေ 08:00–12:00<br>(သို့) ဖုန်း <a href="tel:0886837899">088-683-7899</a>',
-    disclaimer: 'ဤဈေးနှုန်းများသည် ငွေသားပေးချေသူများအတွက်ဖြစ်ပြီး ဆေးဝန်ဆောင်ခ မပါဝင်သေးပါ။ ဈေးနှုန်း ပြောင်းလဲနိုင်သည်။ ဝန်ဆောင်မှု သင့်/မသင့်ကို ဆရာဝန်က ဆုံးဖြတ်ပါမည်။',
-    barFee: '+ ဆေးဝန်ဆောင်ခ', programTitle: (n, pr) => `${n}${pr ? ' — ' + pr : ''} | HappiWell ဆေးခန်း ဘန်ကောက်`,
+    disclaimer: 'ဤဈေးနှုန်းများသည် ငွေသားပေးချေသူများအတွက်ဖြစ်ပြီး နိုင်ငံခြားသားလူနာများအတွက် ဆရာဝန်ပြသကြေး ၃၆၀ ဘတ် မပါဝင်ပါ။ ဈေးနှုန်း ပြောင်းလဲနိုင်သည်။ ဝန်ဆောင်မှု သင့်/မသင့်ကို ဆရာဝန်က ဆုံးဖြတ်ပါမည်။',
+    barFee: '+ ဆရာဝန်ပြသကြေး ၃၆၀ ဘတ်', programTitle: (n, pr) => `${n}${pr ? ' — ' + pr : ''} | HappiWell ဆေးခန်း ဘန်ကောက်`,
     // ข้อความ LINE: ไทย + พม่า ให้เจ้าหน้าที่อ่านเข้าใจ
     lineHello: 'ขอจองคิว (ลูกค้าพม่า) / ဘိုကင်လုပ်ချင်ပါတယ်', lineProgram: 'โปรแกรม / ဝန်ဆောင်မှု: ', linePrice: 'ราคา / ဈေးနှုန်း: ', lineName: 'ชื่อ / အမည်: ', linePhone: 'เบอร์โทร / ဖုန်း: ', lineDate: 'วันที่สะดวก / လာမည့်ရက်: ', lineTime: 'เวลาที่สะดวก / လာမည့်အချိန်: ',
   },
@@ -761,7 +761,7 @@ async function programPage(request, env, slug, lang = 'th') {
     switcher +
     `</div>` +
     `<aside class="pd-aside" aria-label="${t.priceLabel}"><span class="label">${options.length ? t.priceSel : t.priceLabel}</span><div>${bigPrice}</div>` +
-    (p.price != null || options.length ? `<p class="pd-fee">${p.fee_included ? t.feeIn : t.fee}</p>` : '') +
+    (p.price != null || options.length ? `<p class="pd-fee">${p.fee_included && lang === 'th' ? t.feeIn : t.fee}</p>` : '') +
     (priceNote ? `<p class="pg-note">${esc(priceNote)}</p>` : '') + optsHtml +
     `<a href="${esc(lineHref)}" target="_blank" rel="noopener" class="btn btn-line btn-xl js-line-book">${LINE_ICON}${t.bookLine}</a>` +
     `<a href="tel:0220004586" class="btn btn-ghost btn-xl">${t.call}</a></aside>` +
@@ -783,7 +783,7 @@ async function programPage(request, env, slug, lang = 'th') {
     `<p class="pd-hours">${t.hours}</p></section>` +
     `<p class="pg-note" style="margin-top:20px">${t.disclaimer}</p></div>` +
     `</div>` +
-    `<div class="pd-bar"><div>${firstPrice == null ? `<span class="price-ask">${t.ask}</span>` : `<span class="price" data-sel-price>${esc(baht(firstPrice))}</span>${p.fee_included ? '' : `<small class="pd-bar-fee">${t.barFee}</small>`}`}</div><a href="${esc(lineHref)}" target="_blank" rel="noopener" class="btn btn-line js-line-book">${LINE_ICON}${t.bookLine}</a></div>` +
+    `<div class="pd-bar"><div>${firstPrice == null ? `<span class="price-ask">${t.ask}</span>` : `<span class="price" data-sel-price>${esc(baht(firstPrice))}</span>${p.fee_included && lang === 'th' ? '' : `<small class="pd-bar-fee">${t.barFee}</small>`}`}</div><a href="${esc(lineHref)}" target="_blank" rel="noopener" class="btn btn-line js-line-book">${LINE_ICON}${t.bookLine}</a></div>` +
     `<script type="application/json" id="program-data">${jsonLd({ name: lineName, price: p.price, price_unit: p.price_unit, options })}</script>`;
 
   const thUrl = SITE + programUrl(p.slug, 'th');
