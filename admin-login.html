@@ -58,13 +58,13 @@
     <span>HappiWell Admin</span>
   </div>
   <h1>เข้าสู่ระบบ</h1>
-  <div class="sub">ใช้บัญชีเดียวกับระบบเทเลเมด</div>
+  <div class="sub">ใช้รหัสพนักงานหรืออีเมลเดียวกับ MSC HR</div>
 
   <div class="error" id="err"></div>
 
   <form id="login-form">
-    <label>อีเมล</label>
-    <input type="email" id="email" required autocomplete="username">
+    <label>รหัสพนักงาน หรือ อีเมล</label>
+    <input type="text" id="email" required autocomplete="username" autocapitalize="off" spellcheck="false">
     <label>รหัสผ่าน</label>
     <input type="password" id="password" required autocomplete="current-password">
     <button type="submit" id="submit-btn">เข้าสู่ระบบ</button>
@@ -79,6 +79,8 @@
   // If already logged in, skip straight to the admin panel
   (async () => {
     const { data: { session } } = await sb.auth.getSession();
+    const e = new URLSearchParams(location.search).get('e');
+    if (e) { const eb = document.getElementById('err'); eb.textContent = e; eb.classList.add('show'); return; }
     if (session) window.location.href = 'admin-articles.html';
   })();
 
@@ -92,33 +94,36 @@
     submitBtn.disabled = true;
     submitBtn.textContent = 'กำลังเข้าสู่ระบบ...';
 
-    const email = document.getElementById('email').value.trim();
+    const ident = document.getElementById('email').value.trim();
     const password = document.getElementById('password').value;
+    const failMsg = (m) => {
+      errBox.textContent = m; errBox.classList.add('show');
+      submitBtn.disabled = false; submitBtn.textContent = 'เข้าสู่ระบบ';
+    };
 
-    const { data, error } = await sb.auth.signInWithPassword({ email, password });
-
-    if (error) {
-      errBox.textContent = 'เข้าสู่ระบบไม่สำเร็จ: อีเมลหรือรหัสผ่านไม่ถูกต้อง';
-      errBox.classList.add('show');
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'เข้าสู่ระบบ';
-      return;
+    // 1) บัญชีแอดมินเดิมของเว็บ (อีเมล)
+    if (ident.includes('@')) {
+      const { data, error } = await sb.auth.signInWithPassword({ email: ident, password });
+      if (!error && data.user) {
+        const { data: userRow } = await sb.from('hw_users').select('role').eq('id', data.user.id).maybeSingle();
+        if (userRow && ['admin', 'superadmin'].includes(userRow.role)) { window.location.href = 'admin-articles.html'; return; }
+        await sb.auth.signOut();
+      }
     }
 
-    // Confirm this user has admin/superadmin role before letting them into the panel
-    const { data: userRow, error: roleErr } = await sb
-      .from('hw_users')
-      .select('role')
-      .eq('id', data.user.id)
-      .single();
-
-    if (roleErr || !userRow || !['admin', 'superadmin'].includes(userRow.role)) {
-      errBox.textContent = 'บัญชีนี้ไม่มีสิทธิ์เข้าถึงระบบแอดมิน';
-      errBox.classList.add('show');
-      await sb.auth.signOut();
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'เข้าสู่ระบบ';
-      return;
+    // 2) บัญชีพนักงานจาก MSC HR (รหัสพนักงาน หรือ อีเมล)
+    try {
+      const r = await fetch(SUPABASE_URL + '/functions/v1/hr-sso', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY },
+        body: JSON.stringify({ action: 'login', identifier: ident, password })
+      });
+      const d = await r.json();
+      if (!r.ok || !d.access_token) return failMsg('เข้าสู่ระบบไม่สำเร็จ: ' + (d.error || 'รหัสพนักงาน/อีเมล หรือรหัสผ่านไม่ถูกต้อง'));
+      const { error: se } = await sb.auth.setSession({ access_token: d.access_token, refresh_token: d.refresh_token });
+      if (se) return failMsg('เข้าสู่ระบบไม่สำเร็จ: ' + se.message);
+    } catch (err) {
+      return failMsg('เชื่อมต่อระบบไม่ได้ ลองใหม่อีกครั้ง');
     }
 
     window.location.href = 'admin-articles.html';

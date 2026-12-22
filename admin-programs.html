@@ -184,6 +184,7 @@
   .en-state.ok{background:var(--mint-100);color:var(--mint-700);}
   .badge.en{background:#e8eefc;color:#2a4a9a;}
   .badge.no-en{background:#f3f3f3;color:#888;}
+  .role-user .icon-btn.danger{display:none !important;}
 </style>
 </head>
 <body>
@@ -422,6 +423,17 @@
   (async () => {
     const { data: { session } } = await sb.auth.getSession();
     if (!session) { window.location.href = 'admin-login.html'; return; }
+    try {
+      const vr = await fetch(SUPABASE_URL + '/functions/v1/hr-sso', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + session.access_token }, body: JSON.stringify({ action: 'verify' }) });
+      const vd = await vr.json();
+      if (!vd.ok) { await sb.auth.signOut(); window.location.href = 'admin-login.html?e=' + encodeURIComponent(vd.error || 'กรุณาเข้าสู่ระบบใหม่'); return; }
+      window.WEB_ROLE = vd.role;
+      if (vd.role !== 'admin') {
+        document.body.classList.add('role-user');
+        const pub = document.getElementById('f-published');
+        if (pub) { pub.disabled = true; pub.title = 'เฉพาะแอดมินเท่านั้นที่เผยแพร่ได้'; }
+      }
+    } catch (e) { /* ถ้าเช็กไม่ได้ ฐานข้อมูลยังคุมสิทธิ์อยู่ */ }
     await loadCategories();
     loadPrograms();
     loadArticleOptions();
