@@ -529,9 +529,9 @@
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   const CATEGORY_LABELS = {
-    news: 'News',
-    promotion: 'Promotions',
-    article: 'Health articles',
+    news: '新闻',
+    promotion: '优惠活动',
+    article: '健康文章',
   };
   const CATEGORY_ORDER = ['news', 'promotion', 'article'];
 
@@ -568,12 +568,12 @@
     if (tagFilter) {
       const items = allArticles.filter(a => Array.isArray(a.tags) && a.tags.includes(tagFilter));
       if (items.length === 0) {
-        container.innerHTML = `<div class="empty-state">没有该标签的文章 "${escapeHtml(tagFilter)}"<br><br><a href="/zh/articles">← See all articles</a></div>`;
+        container.innerHTML = `<div class="empty-state">没有该标签的文章 "${escapeHtml(tagFilter)}"<br><br><a href="/zh/articles">← 查看全部文章</a></div>`;
         return;
       }
       container.innerHTML = `
         <div class="category-block">
-          <div class="count">${items.length} articles · <a href="/zh/articles">← See all articles</a></div>
+          <div class="count">共 ${items.length} 篇 · <a href="/zh/articles">← 查看全部文章</a></div>
           <div class="article-list-grid">
             ${items.map(cardHtml).join('')}
           </div>
@@ -595,7 +595,7 @@
       html += `
         <div class="category-block">
           <h2>${CATEGORY_LABELS[cat] || cat}</h2>
-          <div class="count">${items.length} articles</div>
+          <div class="count">共 ${items.length} 篇</div>
           <div class="article-list-grid">
             ${items.map(cardHtml).join('')}
           </div>
@@ -622,7 +622,7 @@
   if (tagFilter) {
     document.getElementById('category-tabs').style.display = 'none';
     document.getElementById('page-heading').textContent = `Articles tagged: ${tagFilter}`;
-    document.getElementById('page-subheading').textContent = `All articles tagged "${tagFilter}"`;
+    document.getElementById('page-subheading').textContent = `标签“${tagFilter}”的全部文章`;
     document.title = `Tag: ${tagFilter} | HappiWell Medical Clinic`;
   }
 
