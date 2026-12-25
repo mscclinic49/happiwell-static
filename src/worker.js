@@ -38,7 +38,7 @@ const L = {
     homeTitle: 'คลินิกทุ่งครุ ประชาอุทิศ 49 รับบัตรทอง วัคซีน ตรวจสุขภาพ | แฮปปี้เวลล์ คลินิกเวชกรรม',
     homeOgTitle: `${SITE_NAME} | คลินิกทุ่งครุ ประชาอุทิศ 49`,
     homeDesc: 'คลินิกเวชกรรมเขตทุ่งครุ ซอยประชาอุทิศ 49 ตรวจรักษาโรคทั่วไป ฉีดวัคซีน ตรวจสุขภาพ ดูแลโรคเรื้อรัง รับสิทธิบัตรทอง 30 บาท และประกันสังคม เปิดทุกวัน',
-    pricesEyebrow: 'ราคาชัดเจน', pricesH: 'ราคาวัคซีนและโปรแกรมยอดนิยม', pricesP: 'ราคายังไม่รวมค่าบริการทางการแพทย์ 30 บาท จองคิวผ่าน LINE ได้ทันที',
+    pricesEyebrow: 'ราคาชัดเจน', pricesH: 'ราคาวัคซีนและโปรแกรมยอดนิยม', pricesP: 'แต่ละรายการระบุว่ารวมค่าบริการทางการแพทย์แล้วหรือไม่ จองคิวผ่าน LINE ได้ทันที',
     details: 'ดูรายละเอียด →', allPrices: 'ดูราคาทั้งหมด →', from: 'เริ่มต้น', readMore: 'อ่านเพิ่มเติม →', ask: 'สอบถามราคา', askShort: 'สอบถาม',
     nArticles: (n) => `${n} บทความ`, allArticles: '← ดูบทความทั้งหมด', noTag: (t) => `ยังไม่มีบทความที่แท็ก "${t}"`,
     listTitle: 'บทความสุขภาพ ข่าวสาร และโปรโมชั่น | แฮปปี้เวลล์ คลินิก ทุ่งครุ', tagTitle: (t) => `แท็ก: ${t} | HappiWell คลินิกเวชกรรม`,
@@ -57,8 +57,8 @@ const L = {
     beforePkg: 'ก่อนมาตรวจ', notes: 'ข้อควรทราบ', faqH: 'คำถามที่พบบ่อย', readMoreAbout: (n) => `บทความเกี่ยวกับ${n} →`, readMoreLbl: 'อ่านเพิ่มเติม: ',
     others: (c) => `${c}อื่น ๆ ที่คลินิก`, othersFallback: 'โปรแกรม', bookH: 'จองคิวง่าย ๆ 2 วิธี', bookLine2: 'ทัก LINE จองคิว',
     hours: 'เปิดทุกวัน · จันทร์–ศุกร์ 08:00–18:00 · เสาร์–อาทิตย์ 08:00–12:00<br>หรือโทร <a href="tel:0886837899">088-683-7899</a>',
-    disclaimer: 'ราคาสำหรับผู้ชำระเงินสด ยังไม่รวมค่าบริการทางการแพทย์ 30 บาท อาจเปลี่ยนแปลงได้ ความเหมาะสมขึ้นกับการประเมินของแพทย์ ผลลัพธ์ของแต่ละบุคคลอาจแตกต่างกัน',
-    barFee: '+ ค่าบริการ 30 บาท', programTitle: (n, pr) => `${n} ราคา${pr ? ' ' + pr : ''} | HappiWell คลินิกเวชกรรม ทุ่งครุ`,
+    disclaimer: 'ราคาสำหรับผู้ชำระเงินสด อาจเปลี่ยนแปลงได้ ความเหมาะสมขึ้นกับการประเมินของแพทย์ ผลลัพธ์ของแต่ละบุคคลอาจแตกต่างกัน',
+    barFee: '+ ค่าบริการ 30 บาท', cardFeeIn: 'รวมค่าบริการแล้ว', programTitle: (n, pr) => `${n} ราคา${pr ? ' ' + pr : ''} | HappiWell คลินิกเวชกรรม ทุ่งครุ`,
     lineHello: 'ขอจองคิว', lineProgram: 'โปรแกรม: ', linePrice: 'ราคา: ', lineName: 'ชื่อ-นามสกุล: ', linePhone: 'เบอร์โทร: ', lineDate: 'วันที่สะดวก: ', lineTime: 'เวลาที่สะดวก: ',
   },
   en: {
@@ -88,7 +88,7 @@ const L = {
     others: (c) => `Other ${c.toLowerCase()} at the clinic`, othersFallback: 'services', bookH: 'Two easy ways to book', bookLine2: 'Book on LINE',
     hours: 'Open every day · Mon–Fri 08:00–18:00 · Sat–Sun 08:00–12:00<br>or call <a href="tel:0886837899">088-683-7899</a>',
     disclaimer: 'Prices are for self-paying patients and exclude the 30 baht medical service fee unless stated as included. A doctor consultation, if needed, costs 250 baht. Prices may change. Suitability depends on the doctor’s assessment, and individual results may vary.',
-    barFee: '+ 30 baht service fee', programTitle: (n, pr) => `${n}${pr ? ' – ' + pr : ''} | HappiWell Medical Clinic, Bangkok`,
+    barFee: '+ 30 baht service fee', cardFeeIn: 'Service fee included', programTitle: (n, pr) => `${n}${pr ? ' – ' + pr : ''} | HappiWell Medical Clinic, Bangkok`,
     lineHello: 'I would like to book an appointment', lineProgram: 'Service: ', linePrice: 'Price: ', lineName: 'Full name: ', linePhone: 'Phone: ', lineDate: 'Preferred date: ', lineTime: 'Preferred time: ',
   },
   my: {
@@ -118,7 +118,7 @@ const L = {
     others: (c) => `ဆေးခန်းရှိ အခြား ${c}`, othersFallback: 'ဝန်ဆောင်မှုများ', bookH: 'ဘိုကင်လုပ်နည်း ၂ မျိုး', bookLine2: 'LINE ဖြင့် ဘိုကင်',
     hours: 'နေ့တိုင်းဖွင့်သည် · တနင်္လာ–သောကြာ 08:00–18:00 · စနေ–တနင်္ဂနွေ 08:00–12:00<br>(သို့) ဖုန်း <a href="tel:0886837899">088-683-7899</a>',
     disclaimer: 'ဤဈေးနှုန်းများသည် ငွေသားပေးချေသူများအတွက်ဖြစ်ပြီး ဖော်ပြထားခြင်းမရှိပါက ဆေးဘက်ဆိုင်ရာ ဝန်ဆောင်ခ ၃၀ ဘတ် မပါဝင်သေးပါ။ ဆရာဝန်နှင့် ပြသလိုပါက ဆရာဝန်ပြသကြေး ၂၅၀ ဘတ်။ ဈေးနှုန်း ပြောင်းလဲနိုင်သည်။ ဝန်ဆောင်မှု သင့်/မသင့်ကို ဆရာဝန်က ဆုံးဖြတ်ပါမည်။',
-    barFee: '+ ဝန်ဆောင်ခ ၃၀ ဘတ်', programTitle: (n, pr) => `${n}${pr ? ' — ' + pr : ''} | HappiWell ဆေးခန်း ဘန်ကောက်`,
+    barFee: '+ ဝန်ဆောင်ခ ၃၀ ဘတ်', cardFeeIn: 'ဝန်ဆောင်ခ ပါဝင်ပြီး', programTitle: (n, pr) => `${n}${pr ? ' — ' + pr : ''} | HappiWell ဆေးခန်း ဘန်ကောက်`,
     // ข้อความ LINE: ไทย + พม่า ให้เจ้าหน้าที่อ่านเข้าใจ
     lineHello: 'ขอจองคิว (ลูกค้าพม่า) / ဘိုကင်လုပ်ချင်ပါတယ်', lineProgram: 'โปรแกรม / ဝန်ဆောင်မှု: ', linePrice: 'ราคา / ဈေးနှုန်း: ', lineName: 'ชื่อ / အမည်: ', linePhone: 'เบอร์โทร / ဖုန်း: ', lineDate: 'วันที่สะดวก / လာမည့်ရက်: ', lineTime: 'เวลาที่สะดวก / လာမည့်အချိန်: ',
   },
@@ -366,7 +366,7 @@ async function homePage(request, env, lang = 'th') {
       featured.map((p) => `<a class="service-card" href="${programUrl(p.slug, lang)}" style="display:flex;flex-direction:column;gap:6px;text-decoration:none">` +
         `<h3>${esc(pick(p, 'name', lang))}</h3><p>${esc(pick(p, 'short_desc', lang) || '')}</p>` +
         `<div style="margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px">` +
-        `<span style="font-family:Anuphan,sans-serif;font-weight:700;font-size:20px;color:var(--apricot-600)">${/^เริ่มต้น/.test(p.price_unit || '') ? `<small style="font-size:13px;color:var(--ink-soft);font-weight:500">${t.from} </small>` : ''}${esc(baht(p.price))}</span>` +
+        `<span style="font-family:Anuphan,sans-serif;font-weight:700;font-size:20px;color:var(--apricot-600)">${/^เริ่มต้น/.test(p.price_unit || '') ? `<small style="font-size:13px;color:var(--ink-soft);font-weight:500">${t.from} </small>` : ''}${esc(baht(p.price))}<small style="display:block;font-family:inherit;font-size:12.5px;font-weight:500;color:var(--ink-soft);margin-top:2px">${p.fee_included ? t.cardFeeIn : t.barFee}</small></span>` +
         `<span style="font-size:13.5px;font-weight:600;color:var(--mint-700)">${t.details}</span></div></a>`).join('') +
       `</div><div style="margin-top:22px"><a href="${lp('/programs', lang)}" class="btn btn-primary">${t.allPrices}</a></div></div></section>`
     : '';
@@ -632,6 +632,7 @@ function priceHtml(p, lang = 'th') {
   return (from ? `<span class="unit">${t.from}</span> ` : '') +
     `<span class="price">${esc(baht(p.price))}</span>` + (restSafe ? ` <span class="unit">${esc(restSafe)}</span>` : '');
 }
+const feeTag = (p, lang) => (p.price == null ? '<span class="fee">&nbsp;</span>' : `<span class="fee">${p.fee_included ? L[lang].cardFeeIn : L[lang].barFee}</span>`);
 const catName = (c, lang) => (c ? pick(c, 'name', lang) : '');
 
 async function programsPage(request, env, lang = 'th') {
@@ -650,7 +651,7 @@ async function programsPage(request, env, lang = 'th') {
       `<div class="thumb"${cover ? ` style="background-image:url('${esc(cover)}')"` : ''}>${cover ? '' : iconSvg(p.category)}</div>` +
       `<div class="body"><div class="kicker">${esc(catName(cat, lang))}${p.is_featured ? `<span class="pg-badge">${t.recommended}</span>` : ''}</div>` +
       `<h3>${esc(pick(p, 'name', lang))}</h3>${pick(p, 'short_desc', lang) ? `<p>${esc(pick(p, 'short_desc', lang))}</p>` : ''}` +
-      `<div class="foot"><div>${priceHtml(p, lang)}</div><span class="more">${t.details}</span></div></div></a>`;
+      `<div class="foot"><div>${priceHtml(p, lang)}${feeTag(p, lang)}</div><span class="more">${t.details}</span></div></div></a>`;
   };
   const sections = used.map((c) => {
     const items = progs.filter((p) => p.category === c.slug);
