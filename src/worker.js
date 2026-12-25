@@ -19,6 +19,7 @@ const CATEGORY_LABELS = {
   th: { news: 'ข่าวประชาสัมพันธ์', promotion: 'โปรโมชั่น', article: 'บทความสุขภาพ' },
   en: { news: 'News', promotion: 'Promotions', article: 'Health articles' },
   my: { news: 'သတင်း', promotion: 'ပရိုမိုးရှင်း', article: 'ကျန်းမာရေးဆောင်းပါး' },
+  zh: { news: '新闻', promotion: '优惠活动', article: '健康文章' },
 };
 const CATEGORY_ORDER = ['news', 'promotion', 'article'];
 const CATEGORY_META = {
@@ -122,6 +123,37 @@ const L = {
     // ข้อความ LINE: ไทย + พม่า ให้เจ้าหน้าที่อ่านเข้าใจ
     lineHello: 'ขอจองคิว (ลูกค้าพม่า) / ဘိုကင်လုပ်ချင်ပါတယ်', lineProgram: 'โปรแกรม / ဝန်ဆောင်မှု: ', linePrice: 'ราคา / ဈေးနှုန်း: ', lineName: 'ชื่อ / အမည်: ', linePhone: 'เบอร์โทร / ဖုန်း: ', lineDate: 'วันที่สะดวก / လာမည့်ရက်: ', lineTime: 'เวลาที่สะดวก / လာမည့်အချိန်: ',
   },
+  zh: {
+    siteName: 'HappiWell 诊所', brandSuffix: 'HappiWell 诊所', locale: 'zh_CN', dateLocale: 'zh-CN',
+    home: '首页', articles: '新闻与文章', programs: '价格与服务',
+    homeTitle: 'HappiWell 诊所 | 曼谷通库区 Pracha Uthit 49 巷全科诊所',
+    homeOgTitle: 'HappiWell 诊所 | 曼谷通库区',
+    homeDesc: '位于曼谷通库区 Pracha Uthit 49 巷（近 Bang Mod）的诊所。提供全科门诊、疫苗接种、健康体检和医疗证明，价格清楚透明。每天营业。',
+    pricesEyebrow: '价格透明', pricesH: '热门疫苗与服务', pricesP: '除非注明已含，价格不含 30 泰铢医疗服务费。如需医生问诊：250 泰铢。可通过 LINE 立即预约。',
+    details: '查看详情 →', allPrices: '查看全部价格 →', from: '起', readMore: '阅读更多 →', ask: '咨询价格', askShort: '咨询',
+    nArticles: (n) => `${n} 篇文章`, allArticles: '← 查看全部文章', noTag: (t) => `没有标签为“${t}”的文章`,
+    listTitle: '健康文章、新闻与优惠 | 曼谷 HappiWell 诊所', tagTitle: (t) => `标签：${t} | HappiWell 诊所`,
+    listDesc: '曼谷通库区 HappiWell 诊所的健康文章、诊所新闻和优惠活动。', tagDesc: (t) => `HappiWell 诊所标签为“${t}”的健康文章。`,
+    articleNotFound: '找不到文章 | HappiWell 诊所', articleNotFoundBody: '找不到这篇文章，或文章已被删除。', backToList: '返回全部新闻',
+    published: '发布于', tldrH: '快速解答', relatedH: 'HappiWell 诊所的相关服务', relatedNote: '点击查看完整价格与费用 · 可在价格页面通过 LINE 预约',
+    ctaH: '有问题吗？', ctaP: '在诊所的 LINE 官方账号与我们聊天或预约', ctaBtn: '在 LINE 上聊天',
+    thaiOnly: '本页目前只有泰文版。如有问题，请在 LINE 上与我们联系。',
+    all: '全部', recommended: '推荐', noPrograms: '目前没有列出服务。请在 LINE @p49clinic 咨询',
+    programsTitle: '曼谷疫苗与健康体检价格 | HappiWell 诊所',
+    programsDesc: 'HappiWell 诊所（曼谷通库区）流感、登革热、肺炎球菌、HPV 疫苗、健康体检套餐、避孕针等价格。可通过 LINE 预约。',
+    loadFail: '无法加载本页。请重试，或在 LINE @p49clinic 与我们联系', programNotFound: '找不到服务 | HappiWell 诊所',
+    programNotFoundBody: '找不到这项服务，或已不再提供。', seeAllPrograms: '查看全部服务',
+    duration: '时长：', product: '产品：', fda: '泰国 FDA 注册号 ', chooseOpt: '选择项目', choosePkg: '选择套餐',
+    items: '项', priceLabel: '价格', priceSel: '所选项目价格', fee: '价格不含 30 泰铢医疗服务费。如需医生问诊：250 泰铢', feeIn: '已含医疗服务费。如需医生问诊：250 泰铢',
+    bookLine: '通过 LINE 预约', call: '📞 致电 02-000-4586', inclPkg: '套餐包含', incl: '价格包含', suitable: '适合人群',
+    beforePkg: '体检前须知', notes: '注意事项', faqH: '常见问题', readMoreAbout: (n) => `了解${n} →`, readMoreLbl: '延伸阅读：',
+    others: (c) => `诊所的其他${c}`, othersFallback: '服务', bookH: '两种简单的预约方式', bookLine2: '在 LINE 上预约',
+    hours: '每天营业 · 周一至周五 08:00–18:00 · 周六至周日 08:00–12:00<br>或致电 <a href="tel:0886837899">088-683-7899</a>',
+    disclaimer: '价格适用于自费患者，除非注明已含，均不含 30 泰铢医疗服务费。如需医生问诊，费用为 250 泰铢。价格可能变动。是否适合由医生评估决定，个人效果可能不同。',
+    barFee: '+ 30 泰铢服务费', cardFeeIn: '已含服务费', programTitle: (n, pr) => `${n}${pr ? ' – ' + pr : ''} | 曼谷 HappiWell 诊所`,
+    // ข้อความ LINE: ไทย + จีน ให้เจ้าหน้าที่อ่านเข้าใจ
+    lineHello: 'ขอจองคิว (ลูกค้าจีน) / 我想预约', lineProgram: 'โปรแกรม / 服务: ', linePrice: 'ราคา / 价格: ', lineName: 'ชื่อ / 姓名: ', linePhone: 'เบอร์โทร / 电话: ', lineDate: 'วันที่สะดวก / 希望日期: ', lineTime: 'เวลาที่สะดวก / 希望时间: ',
+  },
 };
 
 function clinicJsonLd(lang) {
@@ -147,7 +179,7 @@ function clinicJsonLd(lang) {
     image: [SITE + '/og-default.png'],
     priceRange: '฿50 – ฿7,200',
     currenciesAccepted: 'THB',
-    availableLanguage: ['th', 'en', 'my'],
+    availableLanguage: ['th', 'en', 'my', 'zh'],
     hasMap: 'https://www.google.com/maps?q=13.648962,100.4964886',
     areaServed: (en ? ['Thung Khru', 'Bang Mot', 'Pracha Uthit', 'Rat Burana', 'Chom Thong', 'Bang Khun Thian', 'Phra Pradaeng']
       : ['ทุ่งครุ', 'บางมด', 'ประชาอุทิศ', 'ราษฎร์บูรณะ', 'จอมทอง', 'บางขุนเทียน', 'พระประแดง']).map((n) => ({ '@type': 'Place', name: n })),
@@ -177,8 +209,8 @@ function fmtDate(d, lang = 'th', month = 'long') {
   return new Date(d).toLocaleDateString(L[lang].dateLocale, { year: 'numeric', month, day: 'numeric', timeZone: 'Asia/Bangkok' });
 }
 // ลิงก์ภายในตามภาษา: lp('/programs','en') → '/en/programs', lp('/','en') → '/en/'
-const LANGS = ['th', 'en', 'my'];
-const FALLBACK = { th: [], en: [], my: ['en'] }; // ภาษาสำรองก่อนกลับไปใช้ภาษาไทย
+const LANGS = ['th', 'en', 'my', 'zh'];
+const FALLBACK = { th: [], en: [], my: ['en'], zh: ['en'] }; // ภาษาสำรองก่อนกลับไปใช้ภาษาไทย
 const lp = (path, lang) => (lang && lang !== 'th' ? (path === '/' ? `/${lang}/` : `/${lang}` + path) : path);
 const articleUrl = (slug, lang = 'th') => lp('/articles/' + encodeURIComponent(slug), lang);
 const programUrl = (slug, lang = 'th') => lp('/programs/' + encodeURIComponent(slug), lang);
@@ -215,7 +247,7 @@ async function sb(path) {
   if (!res.ok) throw new Error(`supabase ${res.status}`);
   return res.json();
 }
-const LIST_FIELDS = 'slug,title,excerpt,cover_image,category,tags,published_at,updated_at,title_en:en->>title,excerpt_en:en->>excerpt,title_my:my->>title,excerpt_my:my->>excerpt';
+const LIST_FIELDS = 'slug,title,excerpt,cover_image,category,tags,published_at,updated_at,title_en:en->>title,excerpt_en:en->>excerpt,title_my:my->>title,excerpt_my:my->>excerpt,title_zh:zh->>title,excerpt_zh:zh->>excerpt';
 const listArticles = () => sb(`hw_articles?select=${LIST_FIELDS}&is_published=eq.true&order=published_at.desc`);
 const getArticle = async (slug) =>
   (await sb(`hw_articles?select=*&is_published=eq.true&slug=eq.${encodeURIComponent(slug)}&limit=1`))[0] || null;
@@ -443,7 +475,7 @@ async function articlePage(request, env, slug, lang = 'th') {
   try {
     [a, related] = await Promise.all([
       getArticle(slug),
-      sb(`hw_programs?select=slug,name,price,price_unit,price_note,name_en:en->>name,name_my:my->>name,price_unit_en:en->>price_unit,price_unit_my:my->>price_unit,price_note_en:en->>price_note,price_note_my:my->>price_note&is_published=eq.true&related_article_slug=eq.${encodeURIComponent(slug)}&order=sort_order.asc`).catch(() => []),
+      sb(`hw_programs?select=slug,name,price,price_unit,price_note,name_en:en->>name,name_my:my->>name,name_zh:zh->>name,price_unit_en:en->>price_unit,price_unit_my:my->>price_unit,price_unit_zh:zh->>price_unit,price_note_en:en->>price_note,price_note_my:my->>price_note,price_note_zh:zh->>price_note&is_published=eq.true&related_article_slug=eq.${encodeURIComponent(slug)}&order=sort_order.asc`).catch(() => []),
     ]);
   } catch (_) {
     return htmlResponse(tpl); // Supabase ล่ม: ปล่อยให้ client JS ลองโหลดเอง
@@ -553,7 +585,7 @@ async function sitemap() {
   const newestArticle = all.reduce((m, a) => maxDay(m, day(a.updated_at || a.published_at)), undefined);
   const newestProgram = progs.reduce((m, p) => maxDay(m, day(p.updated_at)), undefined);
   const LEGAL_UPDATED = '2026-12-17'; // วันที่แก้หน้า privacy / cookies / terms ล่าสุด
-  const LAUNCH = { en: '2026-10-22', my: '2026-10-26' };
+  const LAUNCH = { en: '2026-10-22', my: '2026-10-26', zh: '2026-12-25' };
   const img = (u, title) => (safeUrl(u) ? [{ loc: safeUrl(u), title }] : []);
   // แต่ละหน้า: ไทย + ภาษาที่มีคำแปล พร้อมลิงก์ hreflang ถึงกัน
   const group = (thPath, base, langs) => {
@@ -585,8 +617,8 @@ async function sitemap() {
 
 // ---------- programs (โปรแกรมและราคา) ----------
 const PROGRAM_FIELDS = 'id,slug,category,name,short_desc,price,price_unit,price_note,options,cover_image,fee_included,is_featured,sort_order,updated_at,' +
-  'name_en:en->>name,short_desc_en:en->>short_desc,price_unit_en:en->>price_unit,name_my:my->>name,short_desc_my:my->>short_desc,price_unit_my:my->>price_unit';
-const listCategories = () => sb('hw_program_categories?select=slug,name,description,sort_order,en,my&is_active=eq.true&order=sort_order.asc');
+  'name_en:en->>name,short_desc_en:en->>short_desc,price_unit_en:en->>price_unit,name_my:my->>name,name_zh:zh->>name,short_desc_my:my->>short_desc,short_desc_zh:zh->>short_desc,price_unit_my:my->>price_unit,price_unit_zh:zh->>price_unit';
+const listCategories = () => sb('hw_program_categories?select=slug,name,description,sort_order,en,my,zh&is_active=eq.true&order=sort_order.asc');
 const listPrograms = () => sb(`hw_programs?select=${PROGRAM_FIELDS}&is_published=eq.true&order=sort_order.asc,name.asc`);
 const getProgram = async (slug) =>
   (await sb(`hw_programs?select=*&is_published=eq.true&slug=eq.${encodeURIComponent(slug)}&limit=1`))[0] || null;
@@ -859,7 +891,7 @@ export default {
     // URL เก่า → URL ใหม่ (301 = ถาวร ให้ Google ย้ายคะแนนมา) ทุกภาษา
     // รวม URL ที่ Google เก็บจากลิงก์ relative เก่า เช่น /articles/article.html?slug=x
     {
-      const lx = path.match(/^\/(en|my)(\/.*)?$/);
+      const lx = path.match(/^\/(en|my|zh)(\/.*)?$/);
       const P = lx ? '/' + lx[1] : '';
       const rest = lx ? (lx[2] || '') : path;
       const slug = (url.searchParams.get('slug') || '').trim();
@@ -882,7 +914,7 @@ export default {
 
     try {
       if (path === '/sitemap.xml') return await sitemap();
-      const lm = path.match(/^\/(en|my)(\/.*)$/);
+      const lm = path.match(/^\/(en|my|zh)(\/.*)$/);
       const res = await route(request, env, lm ? lm[2] : path, url, lm ? lm[1] : 'th');
       if (res) return res;
     } catch (err) {
