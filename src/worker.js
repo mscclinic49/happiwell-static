@@ -4,6 +4,8 @@
 // ภาษาอังกฤษอยู่ใต้ /en/... ใช้ template ใน en/*.html (สร้างด้วย src/build/en-pages.py)
 // เนื้อหาภาษาอังกฤษจาก DB อยู่ในคอลัมน์ en (jsonb) ถ้ายังไม่แปล จะแสดงภาษาไทยแทนและไม่ให้ Google index หน้านั้น
 
+import IMG_MAP from './img-map.js';
+
 const SITE = 'https://happiwellclinic.com';
 const SITE_NAME = 'แฮปปี้เวลล์ คลินิกเวชกรรม';
 const SITE_NAME_EN = 'HappiWell Medical Clinic';
@@ -67,7 +69,7 @@ const L = {
     home: 'Home', articles: 'News & articles', programs: 'Prices & services',
     homeTitle: 'HappiWell Medical Clinic | GP Clinic in Thung Khru, Pracha Uthit 49, Bangkok',
     homeOgTitle: `${SITE_NAME_EN} | Thung Khru, Bangkok`,
-    homeDesc: 'English-friendly medical clinic in Thung Khru, Soi Pracha Uthit 49, Bangkok (near Bang Mod). General practice, vaccinations, health check-ups and medical certificates with clear prices. Open every day.',
+    homeDesc: 'English-friendly medical clinic in Thung Khru, Soi Pracha Uthit 49, Bangkok (near Bang Mod). General practice, vaccinations, health check-ups and medical certificates at clear prices.',
     pricesEyebrow: 'Clear prices', pricesH: 'Popular vaccines and services', pricesP: 'Prices exclude the 30 baht medical service fee unless stated as included. Doctor consultation, if needed: 250 baht. Book instantly via LINE.',
     details: 'View details →', allPrices: 'See all prices →', from: 'from', readMore: 'Read more →', ask: 'Ask for price', askShort: 'Ask',
     nArticles: (n) => `${n} article${n === 1 ? '' : 's'}`, allArticles: '← See all articles', noTag: (t) => `No articles tagged "${t}"`,
@@ -133,7 +135,7 @@ const L = {
     details: '查看详情 →', allPrices: '查看全部价格 →', from: '起', readMore: '阅读更多 →', ask: '咨询价格', askShort: '咨询',
     nArticles: (n) => `${n} 篇文章`, allArticles: '← 查看全部文章', noTag: (t) => `没有标签为“${t}”的文章`,
     listTitle: '健康文章、新闻与优惠 | 曼谷 HappiWell 诊所', tagTitle: (t) => `标签：${t} | HappiWell 诊所`,
-    listDesc: '曼谷通库区 HappiWell 诊所的健康文章、诊所新闻和优惠活动。', tagDesc: (t) => `HappiWell 诊所标签为“${t}”的健康文章。`,
+    listDesc: '曼谷通库区 HappiWell 诊所的健康文章、诊所新闻和优惠活动：疫苗、健康体检、常见疾病、慢性病护理与性健康知识，由诊所团队整理。', tagDesc: (t) => `HappiWell 诊所标签为“${t}”的健康文章。`,
     articleNotFound: '找不到文章 | HappiWell 诊所', articleNotFoundBody: '找不到这篇文章，或文章已被删除。', backToList: '返回全部新闻',
     published: '发布于', tldrH: '快速解答', relatedH: 'HappiWell 诊所的相关服务', relatedNote: '点击查看完整价格与费用 · 可在价格页面通过 LINE 预约',
     ctaH: '有问题吗？', ctaP: '在诊所的 LINE 官方账号与我们聊天或预约', ctaBtn: '在 LINE 上聊天',
@@ -200,12 +202,27 @@ function safeUrl(u) {
   const s = String(u ?? '');
   return /^https:\/\//i.test(s) ? s : '';
 }
+// รูปที่ย่อไว้ใน /img: size 's' = การ์ด (กว้าง 640), ปกติ = กว้าง 1200, 'og' = JPEG สำหรับแชร์ (LINE/Facebook)
+const IMG_KEY = '/article-images/';
+function imgOf(u, size) {
+  const src = safeUrl(u);
+  if (!src) return { src: '', attrs: '' };
+  const i = src.indexOf(IMG_KEY);
+  const e = i < 0 ? null : IMG_MAP[src.slice(i + IMG_KEY.length)];
+  if (size === 'og') return { src: e && e[3] ? `${SITE}/img/${e[0]}.jpg` : src, attrs: '' };
+  if (!e) return { src, attrs: '' };
+  return { src: `/img/${e[0]}${size === 's' ? '-s' : ''}.webp`, attrs: ` width="${e[1]}" height="${e[2]}"` };
+}
+// รูปในการ์ด: โหลดเมื่อเลื่อนถึง (loading=lazy) แทน background-image ที่โหลดพร้อมกันหมด
+const thumbImg = (u, alt) => `<img src="${esc(imgOf(u, 's').src)}" alt="${esc(alt)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;">`;
 function jsonLd(obj) {
   // กัน </script> หลุดออกจาก JSON
   return JSON.stringify(obj).replace(/</g, '\\u003c');
 }
 function fmtDate(d, lang = 'th', month = 'long') {
   if (!d) return '';
+  // ภาษาไทยใช้ วว/ดด/ปป (พ.ศ. 2 หลัก) เช่น 17/12/69
+  if (lang === 'th') return new Date(d).toLocaleDateString('th-TH', { year: '2-digit', month: '2-digit', day: '2-digit', timeZone: 'Asia/Bangkok' });
   return new Date(d).toLocaleDateString(L[lang].dateLocale, { year: 'numeric', month, day: 'numeric', timeZone: 'Asia/Bangkok' });
 }
 // ลิงก์ภายในตามภาษา: lp('/programs','en') → '/en/programs', lp('/','en') → '/en/'
@@ -274,7 +291,7 @@ function renderBlocks(blocks, lang = 'th') {
       const url = safeUrl(d.file ? d.file.url : d.url);
       if (!url) return '';
       const cap = d.caption || '';
-      return `<figure><img src="${esc(url)}" alt="${esc(cap)}" loading="lazy">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`;
+      return `<figure><img src="${esc(imgOf(url).src)}"${imgOf(url).attrs} alt="${esc(cap)}" loading="lazy">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`;
     }
     return '';
   }).join('')
@@ -379,7 +396,7 @@ async function homePage(request, env, lang = 'th') {
     const m = CATEGORY_META[a.category] || CATEGORY_META.article;
     const cover = safeUrl(a.cover_image);
     const thumb = cover
-      ? `<img src="${esc(cover)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">`
+      ? thumbImg(cover, pick(a, 'title', lang))
       : `<svg viewBox="0 0 24 24" fill="none" stroke="${m.iconStroke || m.fg}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${m.icon}</svg>`;
     return `<div class="news-card"><div class="thumb" style="background:${m.thumbBg || m.bg};">${thumb}</div><div class="body">` +
       `<span class="kicker" style="background:${m.bg};color:${m.fg};">${esc(CATEGORY_LABELS[lang][a.category] || a.category)}</span>` +
@@ -414,7 +431,7 @@ async function homePage(request, env, lang = 'th') {
       lang,
       alternates: allAlt('/'),
     })));
-  if (cards) rw = rw.on('#news-grid', new SetHtml(cards));
+  if (cards) rw = rw.on('#news-grid', new SetHtml(cards, { 'data-ssr': '1' })).on('script[src*="supabase-js"]', new Remove());
   if (featuredHtml) rw = rw.on('section#coverage', { element(el) { el.before(featuredHtml, { html: true }); } });
   return htmlResponse(rw.transform(tpl));
 }
@@ -429,7 +446,7 @@ async function listPage(request, env, lang = 'th') {
 
   const card = (a) => {
     const cover = safeUrl(a.cover_image);
-    return `<a class="article-list-card" href="${articleUrl(a.slug, lang)}"><div class="thumb"${cover ? ` style="background-image:url('${esc(cover)}')"` : ''}></div>` +
+    return `<a class="article-list-card" href="${articleUrl(a.slug, lang)}"><div class="thumb">${cover ? thumbImg(cover, pick(a, 'title', lang)) : ''}</div>` +
       `<div class="body"><h3>${esc(pick(a, 'title', lang))}</h3><p>${esc(pick(a, 'excerpt', lang) || '')}</p><div class="meta">${esc(fmtDate(a.published_at, lang, 'short'))}</div></div></a>`;
   };
   const listHref = lp('/articles', lang);
@@ -446,10 +463,18 @@ async function listPage(request, env, lang = 'th') {
       const items = all.filter((a) => a.category === cat)
         .sort((a, b) => (lang !== 'th' ? (contentLang(b, lang) === lang) - (contentLang(a, lang) === lang) : 0));
       if (!items.length) continue;
-      html += `<div class="category-block"><h2>${esc(CATEGORY_LABELS[lang][cat])}</h2><div class="count">${t.nArticles(items.length)}</div><div class="article-list-grid">${items.map(card).join('')}</div></div>`;
+      html += `<div class="category-block" data-cat="${cat}"><h2>${esc(CATEGORY_LABELS[lang][cat])}</h2><div class="count">${t.nArticles(items.length)}</div><div class="article-list-grid">${items.map(card).join('')}</div></div>`;
     }
   }
 
+  const shown = CATEGORY_ORDER.flatMap((c) => all.filter((a) => a.category === c));
+  const jsonld = tag ? [] : [
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: t.listTitle,
+      itemListElement: shown.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + articleUrl(a.slug, lang), name: pick(a, 'title', lang) })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.home, item: SITE + lp('/', lang) },
+      { '@type': 'ListItem', position: 2, name: t.articles, item: SITE + listHref }] },
+  ];
   const title = tag ? t.tagTitle(tag) : t.listTitle;
   const description = tag ? t.tagDesc(tag) : t.listDesc;
   const q = tag ? `?tag=${encodeURIComponent(tag)}` : '';
@@ -462,9 +487,11 @@ async function listPage(request, env, lang = 'th') {
       title, description,
       robots: tag ? 'noindex, follow' : undefined,
       lang,
+      jsonld,
       alternates: tag ? undefined : allAlt('/articles'),
     })))
-    .on('#content', new SetHtml(html));
+    .on('#content', new SetHtml(html, { 'data-ssr': '1' }))
+    .on('script[src*="supabase-js"]', new Remove());
   return htmlResponse(rw.transform(tpl));
 }
 
@@ -531,7 +558,7 @@ async function articlePage(request, env, slug, lang = 'th') {
     (L2 !== lang ? `<p style="padding:12px 16px;border-radius:12px;background:var(--apricot-50);border:1px solid var(--apricot-100);font-size:14.5px">${t.thaiOnly}</p>` : '') +
     priceBox +
     (summary ? `<div class="article-tldr"${sumLang !== lang ? ` lang="${sumLang}"` : ''}><div class="tl">${t.tldrH}</div><p>${esc(summary)}</p></div>` : '') +
-    (cover ? `<img class="article-cover" src="${esc(cover)}" alt="${esc(title)}">` : '') +
+    (cover ? `<img class="article-cover" src="${esc(imgOf(cover).src)}"${imgOf(cover).attrs} alt="${esc(title)}" fetchpriority="high">` : '') +
     `<div class="article-body"${L2 !== lang ? ` lang="${L2}"` : ''}>${body}</div>` +
     `<div class="related-cta"><h3>${t.ctaH}</h3><p>${t.ctaP}</p>` +
     `<a href="https://line.me/R/ti/p/@p49clinic" target="_blank" rel="noopener" class="btn btn-line">${t.ctaBtn}</a></div>`;
@@ -544,7 +571,7 @@ async function articlePage(request, env, slug, lang = 'th') {
     abstract: summary || undefined,
     datePublished: a.published_at,
     dateModified: a.updated_at || a.published_at,
-    image: cover || undefined,
+    image: imgOf(cover, 'og').src || undefined,
     keywords: tags.length && L2 === 'th' ? tags.join(', ') : undefined,
     inLanguage: L2,
     mainEntityOfPage: canonical,
@@ -568,11 +595,12 @@ async function articlePage(request, env, slug, lang = 'th') {
     .on('meta#og-title, meta#og-description, meta#og-image', new Remove())
     .on('script#jsonld', new Remove())
     .on('head', new AppendHead(headTags({
-      canonical, title, description, image: cover, type: 'article', jsonld: [article, crumbs], lang,
+      canonical, title, description, image: imgOf(cover, 'og').src, type: 'article', jsonld: [article, crumbs], lang,
       robots: lang !== 'th' && !translated ? 'noindex, follow' : undefined,
       alternates: avail.length > 1 ? allAlt(articleUrl(a.slug), avail) : undefined,
     }) + `<meta property="article:published_time" content="${esc(a.published_at)}">`))
-    .on('#content', new SetHtml(content, { 'data-ssr': '1' }));
+    .on('#content', new SetHtml(content, { 'data-ssr': '1' }))
+    .on('script[src*="supabase-js"]', new Remove());
   return htmlResponse(rw.transform(tpl));
 }
 
@@ -680,7 +708,7 @@ async function programsPage(request, env, lang = 'th') {
   const card = (p, cat) => {
     const cover = safeUrl(p.cover_image);
     return `<a class="pg-card" href="${programUrl(p.slug, lang)}">` +
-      `<div class="thumb"${cover ? ` style="background-image:url('${esc(cover)}')"` : ''}>${cover ? '' : iconSvg(p.category)}</div>` +
+      `<div class="thumb">${cover ? thumbImg(cover, pick(p, 'name', lang)) : iconSvg(p.category)}</div>` +
       `<div class="body"><div class="kicker">${esc(catName(cat, lang))}${p.is_featured ? `<span class="pg-badge">${t.recommended}</span>` : ''}</div>` +
       `<h3>${esc(pick(p, 'name', lang))}</h3>${pick(p, 'short_desc', lang) ? `<p>${esc(pick(p, 'short_desc', lang))}</p>` : ''}` +
       `<div class="foot"><div>${priceHtml(p, lang)}${feeTag(p, lang)}</div><span class="more">${t.details}</span></div></div></a>`;
@@ -799,7 +827,7 @@ async function programPage(request, env, slug, lang = 'th') {
     `<a href="${esc(lineHref)}" target="_blank" rel="noopener" class="btn btn-line btn-xl js-line-book">${LINE_ICON}${t.bookLine}</a>` +
     `<a href="tel:0220004586" class="btn btn-ghost btn-xl">${t.call}</a></aside>` +
     `<article class="pd-main">` +
-    (cover ? `<img class="pd-cover" src="${esc(cover)}" alt="${esc(name)}">` : '') +
+    (cover ? `<img class="pd-cover" src="${esc(imgOf(cover).src)}"${imgOf(cover).attrs} alt="${esc(name)}" fetchpriority="high">` : '') +
     (body ? `<div class="pd-body">${body}</div>` : '') +
     (includes.length ? `<section class="pd-sec"><h2>${isPackage ? t.inclPkg : t.incl}</h2><ul class="pd-list">${bigList(includes)}</ul></section>` : '') +
     (suitable.length ? `<section class="pd-sec"><h2>${t.suitable}</h2><ul class="pd-list soft">${bigList(suitable)}</ul></section>` : '') +
@@ -826,7 +854,7 @@ async function programPage(request, env, slug, lang = 'th') {
   const prices = [p.price, ...options.map((o) => o.price)].filter((x) => x != null && x !== '').map(Number);
   const service = {
     '@context': 'https://schema.org', '@type': 'MedicalProcedure', name, description,
-    url: canonical, image: cover || undefined, inLanguage: CL,
+    url: canonical, image: imgOf(cover, 'og').src || undefined, inLanguage: CL,
     provider: { '@type': 'MedicalClinic', '@id': SITE + '/#clinic', name: t.siteName },
     offers: prices.length ? {
       '@type': prices.length > 1 ? 'AggregateOffer' : 'Offer', priceCurrency: 'THB',
@@ -846,7 +874,7 @@ async function programPage(request, env, slug, lang = 'th') {
     .on('title', new SetText(title))
     .on('meta#meta-description', new SetAttr('content', description))
     .on('head', new AppendHead(headTags({
-      canonical, title: name, description, image: cover, type: 'website', lang,
+      canonical, title: name, description, image: imgOf(cover, 'og').src, type: 'website', lang,
       jsonld: faq.length ? [service, crumbs, {
         '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: CL,
         mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
