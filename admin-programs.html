@@ -6,194 +6,13 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>โปรแกรมและราคา | HappiWell Admin</title>
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin-editor.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/editorjs@2.29.1"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/header@2.8.1"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/list@1.9.0"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/quote@2.6.0"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/image@2.9.0"></script>
-<style>
-  :root{
-    --bg:#F7F9FD; --surface:#FFFFFF;
-    --mint-900:#1B3A8C; --mint-700:#2E4FC7; --mint-600:#4361EE;
-    --mint-200:#C7D4FA; --mint-100:#E1E8FC; --mint-50:#F1F4FE;
-    --apricot-600:#E63946; --apricot-100:#FBDADC;
-    --teal-600:#2CB8A8; --teal-700:#1F8F82; --teal-100:#DBF4F0;
-    --ink:#1B2230; --ink-soft:#525A6B; --line:#E6EAF6;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Thai',sans-serif;line-height:1.6;}
-  h1,h2,h3{font-family:'Anuphan',sans-serif;color:var(--mint-900);}
-  a{color:inherit;}
-
-  header{
-    background:var(--surface);border-bottom:1px solid var(--line);
-    padding:14px 24px;display:flex;align-items:center;justify-content:space-between;
-    position:sticky;top:0;z-index:10;
-  }
-  .brand{display:flex;align-items:center;gap:10px;}
-  .brand img{height:36px;width:auto;display:block;}
-  .brand span{font-family:'Anuphan',sans-serif;font-weight:700;color:var(--mint-900);border-left:1px solid var(--line);padding-left:10px;}
-  #logout-btn{
-    background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;
-    font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;
-  }
-
-  .wrap{max-width:900px;margin:0 auto;padding:32px 24px 80px;}
-
-  /* LIST VIEW */
-  .list-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;}
-  .list-head h1{font-size:22px;}
-  .btn-primary{
-    background:var(--mint-600);color:#fff;border:none;border-radius:999px;
-    padding:11px 20px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;
-  }
-  .article-row{
-    background:var(--surface);border:1px solid var(--line);border-radius:14px;
-    padding:16px 18px;display:flex;align-items:center;gap:14px;margin-bottom:10px;
-  }
-  .article-row .thumb{
-    width:56px;height:56px;border-radius:10px;background:var(--mint-50);flex-shrink:0;
-    background-size:cover;background-position:center;
-  }
-  .article-row .info{flex:1;min-width:0;}
-  .article-row h3{font-size:15.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .article-row .meta{font-size:12.5px;color:var(--ink-soft);margin-top:2px;}
-  .badge{
-    display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;
-  }
-  .badge.published{background:var(--teal-100);color:var(--teal-700);}
-  .badge.draft{background:var(--apricot-100);color:#8C1D26;}
-  .tag-pill{
-    display:inline-block;font-size:11px;font-weight:600;color:var(--mint-700);background:var(--mint-50);
-    padding:2px 9px;border-radius:999px;margin:2px 4px 0 0;
-  }
-  .tag-input-wrap{
-    display:flex;flex-wrap:wrap;gap:8px;align-items:center;
-    border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--surface);
-  }
-  .tag-input-wrap:focus-within{border-color:var(--mint-600);}
-  .tag-chip{
-    display:inline-flex;align-items:center;gap:4px;background:var(--mint-100);color:var(--mint-700);
-    font-size:13px;font-weight:600;padding:5px 4px 5px 12px;border-radius:999px;white-space:nowrap;
-  }
-  .tag-chip button{
-    background:none;border:none;color:var(--mint-700);cursor:pointer;font-size:16px;line-height:1;
-    padding:3px 7px;border-radius:999px;font-family:inherit;
-  }
-  .tag-chip button:hover{background:var(--mint-200);}
-  #f-tag-input{
-    border:none;outline:none;flex:1;min-width:140px;font-family:inherit;font-size:14.5px;padding:4px;color:var(--ink);
-  }
-  .row-actions{display:flex;gap:6px;flex-shrink:0;}
-  .icon-btn{
-    width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--surface);
-    display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-soft);
-  }
-  .icon-btn:hover{background:var(--mint-50);color:var(--mint-700);}
-  .icon-btn.danger:hover{background:var(--apricot-100);color:#8C1D26;}
-  .empty-state{text-align:center;padding:60px 20px;color:var(--ink-soft);}
-
-  /* EDITOR VIEW */
-  #editor-view{display:none;}
-  .back-link{
-    display:inline-flex;align-items:center;gap:6px;color:var(--mint-700);font-weight:600;
-    font-size:14px;margin-bottom:18px;background:none;border:none;cursor:pointer;font-family:inherit;
-  }
-  .field{margin-bottom:18px;}
-  .field label{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;}
-  .field input[type=text], .field textarea, .field select, .field input[type=date]{
-    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;
-    font-family:inherit;font-size:15px;color:var(--ink);
-  }
-  .field textarea{resize:vertical;min-height:70px;}
-  .field input:focus, .field textarea:focus, .field select:focus{outline:none;border-color:var(--mint-600);}
-  .field .hint{font-size:12px;color:var(--ink-soft);margin-top:5px;}
-  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-
-  .cover-upload{
-    border:2px dashed var(--mint-200);border-radius:12px;background:var(--mint-50);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-    padding:24px;cursor:pointer;color:var(--mint-700);font-size:13.5px;font-weight:600;
-    text-align:center;
-  }
-  .cover-upload img{max-width:100%;max-height:160px;border-radius:8px;}
-
-  #editorjs-container{
-    border:1.5px solid var(--line);border-radius:12px;padding:16px;min-height:280px;background:var(--surface);
-  }
-  .editor-actions{display:flex;gap:10px;margin-top:24px;}
-  .btn-ghost{
-    background:var(--surface);border:1.5px solid var(--line);color:var(--ink);
-    border-radius:999px;padding:11px 20px;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;
-  }
-  .toast{
-    position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
-    background:var(--mint-900);color:#fff;padding:12px 22px;border-radius:999px;
-    font-size:14px;font-weight:600;display:none;z-index:50;
-  }
-  .toast.show{display:block;}
-  .toast.error{background:var(--apricot-600);}
-  .admin-tabs{display:flex;gap:4px;flex-wrap:wrap;}
-  .admin-tabs a{font-size:14px;font-weight:600;color:var(--ink-soft);text-decoration:none;padding:8px 14px;border-radius:999px;}
-  .admin-tabs a.active{background:var(--mint-100);color:var(--mint-700);}
-  header{flex-wrap:wrap;gap:10px;}
-  /* ---- เพิ่มเติมสำหรับหน้าโปรแกรม ---- */
-  .admin-tabs{display:flex;gap:4px;flex-wrap:wrap;}
-  .admin-tabs a{font-size:14px;font-weight:600;color:var(--ink-soft);text-decoration:none;padding:8px 14px;border-radius:999px;}
-  .admin-tabs a.active{background:var(--mint-100);color:var(--mint-700);}
-  .admin-tabs .count{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--apricot-600);color:#fff;font-size:11.5px;text-align:center;}
-  header{flex-wrap:wrap;gap:10px;}
-  .wrap{max-width:980px;}
-  .seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
-  .seg button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;}
-  .seg button.active{background:var(--mint-600);border-color:var(--mint-600);color:#fff;}
-  .price-tag{font-family:'Anuphan',sans-serif;font-weight:700;color:var(--apricot-600);}
-  .badge.featured{background:var(--mint-100);color:var(--mint-700);}
-  .opt-row{display:grid;grid-template-columns:minmax(0,2fr) 120px minmax(0,2fr) 34px;gap:8px;margin-bottom:8px;}
-  .opt-row input{padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:14px;width:100%;}
-  .opt-row input:focus{outline:none;border-color:var(--mint-600);}
-  .three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
-  .section-label{font-family:'Anuphan',sans-serif;font-size:16px;color:var(--mint-900);margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--line);}
-  .notice{background:var(--apricot-100);color:#8C1D26;border-radius:10px;padding:12px 14px;font-size:13px;margin-bottom:12px;}
-  .bk-row{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;}
-  .bk-row.new{border-color:var(--mint-600);box-shadow:0 0 0 1px var(--mint-600) inset;}
-  .bk-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:flex-start;}
-  .bk-top h3{font-size:16px;color:var(--ink);}
-  .bk-top .when{font-size:12.5px;color:var(--ink-soft);}
-  .bk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;font-size:14px;margin:10px 0;}
-  .bk-grid b{font-weight:600;color:var(--ink-soft);font-size:12.5px;display:block;}
-  .bk-grid a{color:var(--mint-700);font-weight:600;}
-  .bk-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
-  .bk-actions select{padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:14px;}
-  .bk-actions input{flex:1;min-width:200px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:14px;}
-  .st-new{color:var(--mint-700)} .st-contacted{color:#8a5a00} .st-confirmed{color:var(--teal-700)} .st-done{color:var(--ink-soft)} .st-cancelled{color:#8C1D26}
-  @media (max-width:640px){ .two-col,.three-col{grid-template-columns:1fr;} .opt-row{grid-template-columns:1fr 90px 34px;} .opt-row .opt-note{grid-column:1/3;} }
-
-  /* ---- English version ---- */
-  details.en-box{margin:28px 0 8px;border:1.5px solid var(--mint-200,#cfe9df);border-radius:14px;background:var(--surface,#fff);}
-  details.en-box > summary{cursor:pointer;list-style:none;padding:16px 18px;font-family:'Anuphan',sans-serif;font-size:16px;font-weight:700;color:var(--mint-900);display:flex;align-items:center;gap:10px;}
-  details.en-box > summary::-webkit-details-marker{display:none;}
-  details.en-box > summary::before{content:'▸';color:var(--mint-700);}
-  details.en-box[open] > summary::before{content:'▾';}
-  details.en-box .en-inner{padding:0 18px 18px;}
-  .en-state{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--apricot-100);color:#8C1D26;}
-  .en-state.ok{background:var(--mint-100);color:var(--mint-700);}
-  .badge.en{background:#e8eefc;color:#2a4a9a;}
-  .badge.no-en{background:#f3f3f3;color:#888;}
-  .role-user .icon-btn.danger{display:none !important;}
-  @media(max-width:600px){
-    header{flex-wrap:wrap;padding:12px 16px;gap:10px;}.wrap{padding-left:16px;padding-right:16px;}
-    .admin-tabs{order:3;width:100%;}
-    .admin-tabs a{flex:1;text-align:center;}
-    .list-head{gap:12px;}
-    .list-head h1{font-size:20px;}
-    .list-head .btn-primary{padding:11px 16px;white-space:nowrap;}
-  }
-</style>
+<script src="/admin-editor.js" defer></script>
 </head>
 <body>
 
@@ -213,172 +32,69 @@
 
 <div class="wrap">
 
-  <!-- PROGRAM LIST -->
   <div id="list-view">
     <div class="list-head">
       <h1>โปรแกรมและราคา</h1>
-      <button class="btn-primary" onclick="openEditor()">+ เพิ่มโปรแกรม</button>
+      <button type="button" class="btn-primary" id="new">+ เพิ่มโปรแกรม</button>
     </div>
     <div class="seg" id="cat-filter"></div>
-    <div id="program-list"></div>
+    <div id="list"></div>
   </div>
 
-  <!-- PROGRAM EDITOR -->
   <div id="editor-view">
-    <button class="back-link" onclick="closeEditor()">← กลับไปหน้ารายการ</button>
-    <h1 id="editor-title" style="font-size:20px;margin-bottom:22px;">เพิ่มโปรแกรม</h1>
-
-    <div class="field">
-      <label for="f-name">ชื่อโปรแกรม</label>
-      <input type="text" id="f-name" oninput="autoSlug()" placeholder="เช่น วัคซีนไข้หวัดใหญ่ 4 สายพันธุ์">
+    <div class="ed-top"><h1 id="editor-title"></h1><button type="button" class="back-link" id="back">← กลับไปหน้ารายการ</button></div>
+    <div class="langs" id="langs" role="group" aria-label="เลือกภาษาที่จะแก้"></div>
+    <div class="ed-grid">
+      <main>
+        <section class="pane">
+          <div class="field"><label for="f-name">ชื่อโปรแกรม</label><input type="text" id="f-name"></div>
+          <div class="field"><label for="f-short_desc">คำอธิบายสั้น (แสดงในการ์ด)</label><textarea id="f-short_desc" rows="3" maxlength="300"></textarea></div>
+        </section>
+        <section class="pane">
+          <h2>ราคา</h2>
+          <div class="two-col">
+            <div class="field"><label for="f-price_unit">หน่วยราคา</label><input type="text" id="f-price_unit" list="unit-list"><datalist id="unit-list"><option value="ต่อเข็ม"><option value="ต่อครั้ง"><option value="เริ่มต้น"><option value="เริ่มต้นต่อรายการ"><option value="ต่อฉบับ"></datalist></div>
+            <div class="field"><label for="f-duration">ระยะเวลา / จำนวนเข็ม</label><input type="text" id="f-duration"></div>
+          </div>
+          <div class="field"><label for="f-price_note">หมายเหตุราคา</label><input type="text" id="f-price_note"></div>
+          <div class="field"><label>ตัวเลือกให้ลูกค้าเลือก (ตัวเลขราคาใช้ร่วมกันทุกภาษา)</label><div class="rows" id="opts"></div><button type="button" class="be-btn" id="opt-add">+ เพิ่มตัวเลือก</button></div>
+        </section>
+        <h2 class="be-title">เนื้อหา</h2>
+        <div id="blocks"></div>
+        <section class="pane">
+          <h2>รายละเอียด (1 บรรทัด = 1 ข้อ)</h2>
+          <div class="two-col">
+            <div class="field"><label for="f-suitable_for">เหมาะกับใคร</label><textarea id="f-suitable_for" rows="5"></textarea></div>
+            <div class="field"><label for="f-includes">รวมอยู่ในราคา</label><textarea id="f-includes" rows="5"></textarea></div>
+          </div>
+          <div class="field"><label for="f-precautions">ข้อควรทราบ</label><textarea id="f-precautions" rows="4"></textarea></div>
+        </section>
+        <section class="pane">
+          <h2>คำถามที่พบบ่อย</h2>
+          <div class="rows" id="faqs"></div><button type="button" class="be-btn" id="faq-add">+ เพิ่มคำถาม</button>
+        </section>
+        <section class="pane">
+          <h2>การแสดงผลบน Google</h2>
+          <div class="field"><label for="f-seo_title">หัวข้อบน Google</label><input type="text" id="f-seo_title" maxlength="90"></div>
+          <div class="field"><label for="f-seo_description">คำอธิบายบน Google</label><textarea id="f-seo_description" rows="3" maxlength="250"></textarea></div>
+          <div class="g-preview" style="margin:0"><div class="g-url" id="g-url"></div><div class="g-title" id="g-title"></div><div class="g-desc" id="g-desc"></div></div>
+        </section>
+        <div class="notice">ก่อนเผยแพร่ ตรวจข้อความให้ตรงกฎโฆษณาสถานพยาบาล (สบส.): ห้ามใช้คำว่า ดีที่สุด / ถูกที่สุด / การันตีผล และห้ามเปรียบเทียบราคากับสถานพยาบาลอื่น</div>
+      </main>
+      <aside class="pane side" aria-label="ใช้ร่วมกันทุกภาษา">
+        <h2>ใช้ร่วมกันทุกภาษา</h2>
+        <div class="field"><label for="s-price">ราคา (บาท)</label><input type="text" id="s-price" inputmode="decimal" placeholder="เว้นว่าง = สอบถามราคา"><label class="check"><input type="checkbox" id="s-fee">รวมค่าบริการ 30 บาทแล้ว</label></div>
+        <div class="field"><label for="cover">รูปหน้าปก</label><div class="cover-upload" id="cover" role="button" tabindex="0"></div><input type="file" id="cover-file" accept="image/*" hidden><button type="button" class="be-btn" id="cover-remove" hidden>ลบรูปหน้าปก</button></div>
+        <div class="field"><label for="s-category">หมวดหมู่</label><select id="s-category"></select></div>
+        <div class="field"><label for="s-slug">ลิงก์โปรแกรม</label><input type="text" id="s-slug" placeholder="flu-vaccine"></div>
+        <div class="field"><label for="s-sort">ลำดับการแสดง</label><input type="text" id="s-sort" inputmode="numeric"></div>
+        <div class="field"><label for="s-brand">ผลิตภัณฑ์ / ยี่ห้อ</label><input type="text" id="s-brand"></div>
+        <div class="field"><label for="s-fda">เลขทะเบียน อย.</label><input type="text" id="s-fda"></div>
+        <div class="field"><label for="s-article">บทความที่เกี่ยวข้อง</label><select id="s-article"></select></div>
+        <div class="field"><label class="check"><input type="checkbox" id="s-featured">ติดป้าย "แนะนำ"</label></div>
+      </aside>
     </div>
-    <div class="two-col">
-      <div class="field">
-        <label for="f-slug">Slug (สำหรับ URL)</label>
-        <input type="text" id="f-slug" placeholder="flu-vaccine">
-        <div class="hint">ภาษาอังกฤษตัวเล็ก ตัวเลข และ - เท่านั้น จะเป็น happiwellclinic.com/programs/<b>slug</b></div>
-      </div>
-      <div class="field">
-        <label for="f-category">หมวดหมู่</label>
-        <select id="f-category"></select>
-      </div>
-    </div>
-    <div class="field">
-      <label for="f-short">คำอธิบายสั้น (แสดงบนการ์ด)</label>
-      <textarea id="f-short" maxlength="200" placeholder="1–2 บรรทัด"></textarea>
-    </div>
-
-    <div class="section-label">ราคา</div>
-    <div class="three-col">
-      <div class="field">
-        <label for="f-price">ราคา (บาท)</label>
-        <input type="text" id="f-price" inputmode="decimal" placeholder="เว้นว่าง = สอบถามราคา">
-      </div>
-      <div class="field">
-        <label for="f-unit">หน่วย</label>
-        <input type="text" id="f-unit" list="unit-list" placeholder="ต่อเข็ม">
-        <datalist id="unit-list"><option value="ต่อเข็ม"><option value="ต่อครั้ง"><option value="เริ่มต้น"><option value="เริ่มต้นต่อรายการ"><option value="คอร์ส 3 เข็ม"><option value="ต่อฉบับ"></datalist>
-        <div class="hint">ขึ้นต้นด้วย "เริ่มต้น" จะแสดงเป็น เริ่มต้น ฿999</div>
-      </div>
-      <div class="field">
-        <label for="f-sort">ลำดับการแสดง</label>
-        <input type="text" id="f-sort" inputmode="numeric" placeholder="1">
-      </div>
-    </div>
-    <div class="field">
-      <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="f-fee-included" style="width:auto;"> ราคานี้รวมค่าบริการทางการแพทย์ 30 บาทแล้ว (ไม่ติ๊ก = ยังไม่รวม)</label>
-    </div>
-    <div class="field">
-      <label for="f-price-note">หมายเหตุราคา</label>
-      <input type="text" id="f-price-note" placeholder="เช่น จองคอร์ส 2 เข็ม 3,450 บาท">
-    </div>
-    <div class="field">
-      <label>ตัวเลือก / แพ็กเกจย่อย <small style="font-weight:400">(ถ้ามี ลูกค้าจะเลือกได้ก่อนจอง)</small></label>
-      <div id="opt-list"></div>
-      <button type="button" class="btn-ghost" style="padding:8px 16px;font-size:13.5px" onclick="addOption()">+ เพิ่มตัวเลือก</button>
-    </div>
-
-    <div class="section-label">รายละเอียด</div>
-    <div class="field">
-      <label>รูปหน้าปก</label>
-      <div class="cover-upload" id="cover-upload" onclick="document.getElementById('cover-file').click()">
-        <span>คลิกเพื่ออัปโหลดรูปหน้าปก (ไม่ใส่ก็ได้ จะแสดงไอคอนแทน)</span>
-      </div>
-      <input type="file" id="cover-file" accept="image/*" style="display:none" onchange="uploadCover(event)">
-      <button type="button" class="btn-ghost" id="cover-remove" style="padding:6px 14px;font-size:13px;margin-top:8px;display:none" onclick="removeCover()">ลบรูปหน้าปก</button>
-    </div>
-    <div class="field">
-      <label>เนื้อหา</label>
-      <div id="editorjs-container"></div>
-    </div>
-    <div class="two-col">
-      <div class="field">
-        <label for="f-suitable">เหมาะกับใคร</label>
-        <textarea id="f-suitable" rows="4" placeholder="1 บรรทัด = 1 ข้อ"></textarea>
-      </div>
-      <div class="field">
-        <label for="f-includes">รวมอยู่ในราคา</label>
-        <textarea id="f-includes" rows="4" placeholder="1 บรรทัด = 1 ข้อ"></textarea>
-      </div>
-    </div>
-    <div class="field">
-      <label for="f-precautions">ข้อควรทราบ</label>
-      <textarea id="f-precautions" rows="3" placeholder="1 บรรทัด = 1 ข้อ"></textarea>
-    </div>
-    <div class="field">
-      <label for="f-faq">คำถามที่พบบ่อย (FAQ)</label>
-      <textarea id="f-faq" rows="5" placeholder="1 บรรทัด = 1 ข้อ เขียนแบบ  คำถาม | คำตอบ&#10;เช่น ต้องจองก่อนไหม | จองผ่าน LINE @p49clinic หรือเดินเข้ามาที่คลินิกได้เลย"></textarea>
-      <div class="hint">แสดงท้ายหน้าโปรแกรม และช่วยให้ Google เข้าใจหน้านี้ดีขึ้น</div>
-    </div>
-    <div class="three-col">
-      <div class="field">
-        <label for="f-duration">ระยะเวลา / จำนวนเข็ม</label>
-        <input type="text" id="f-duration" placeholder="2 เข็ม ห่างกัน 3 เดือน">
-      </div>
-      <div class="field">
-        <label for="f-brand">ผลิตภัณฑ์ / ยี่ห้อ</label>
-        <input type="text" id="f-brand">
-      </div>
-      <div class="field">
-        <label for="f-fda">เลขทะเบียน อย.</label>
-        <input type="text" id="f-fda">
-      </div>
-    </div>
-    <div class="field">
-      <label for="f-article">บทความที่เกี่ยวข้อง</label>
-      <select id="f-article"><option value="">— ไม่มี —</option></select>
-      <div class="hint">จะแสดงลิงก์ "อ่านเพิ่มเติม" ไปที่บทความ ช่วย SEO ทั้งสองหน้า</div>
-    </div>
-
-    <div class="section-label">SEO (ไม่ใส่ก็ได้)</div>
-    <div class="field">
-      <label for="f-seo-title">หัวข้อบน Google</label>
-      <input type="text" id="f-seo-title" maxlength="80" placeholder="ถ้าเว้นว่าง: ชื่อโปรแกรม + ราคา">
-    </div>
-    <div class="field">
-      <label for="f-seo-desc">คำอธิบายบน Google</label>
-      <textarea id="f-seo-desc" maxlength="200" placeholder="ถ้าเว้นว่าง: ใช้คำอธิบายสั้น"></textarea>
-    </div>
-
-    <details class="en-box" id="en-box">
-      <summary>ภาษาอังกฤษ (English) <span class="en-state" id="en-state">ยังไม่มี</span></summary>
-      <div class="en-inner">
-        <div class="hint" style="margin-bottom:14px">แสดงที่ happiwellclinic.com/en/programs/… ราคาใช้ตัวเลขเดียวกับภาษาไทย ถ้าไม่ใส่ชื่อภาษาอังกฤษ หน้าอังกฤษจะแสดงภาษาไทยแทน</div>
-        <div class="field"><label for="f-en-name">Name</label><input type="text" id="f-en-name" placeholder="e.g. Quadrivalent flu vaccine"></div>
-        <div class="field"><label for="f-en-short">Short description</label><textarea id="f-en-short" maxlength="220"></textarea></div>
-        <div class="two-col">
-          <div class="field"><label for="f-en-unit">Price unit</label><input type="text" id="f-en-unit" placeholder="per dose / per package"><div class="hint">ไม่ต้องใส่คำว่า from ระบบใส่ให้เองถ้าหน่วยภาษาไทยขึ้นต้นด้วย "เริ่มต้น"</div></div>
-          <div class="field"><label for="f-en-duration">Duration</label><input type="text" id="f-en-duration" placeholder="2 doses, 3 months apart"></div>
-        </div>
-        <div class="field"><label for="f-en-price-note">Price note</label><input type="text" id="f-en-price-note"></div>
-        <div class="field"><label for="f-en-options">ตัวเลือก (Options) <small style="font-weight:400">— 1 บรรทัดต่อ 1 ตัวเลือก เรียงตามภาษาไทย รูปแบบ: ชื่อ | หมายเหตุ</small></label><textarea id="f-en-options" rows="3" placeholder="2-dose course | Pay once for the full course"></textarea></div>
-        <div class="field"><label>Content</label><div id="editorjs-en-container"></div></div>
-        <div class="two-col">
-          <div class="field"><label for="f-en-suitable">Who is it for?</label><textarea id="f-en-suitable" rows="4" placeholder="1 บรรทัด = 1 ข้อ"></textarea></div>
-          <div class="field"><label for="f-en-includes">Included</label><textarea id="f-en-includes" rows="4" placeholder="1 บรรทัด = 1 ข้อ (ใช้ ' — ' คั่นรายละเอียดได้)"></textarea></div>
-        </div>
-        <div class="field"><label for="f-en-precautions">Good to know</label><textarea id="f-en-precautions" rows="3" placeholder="1 บรรทัด = 1 ข้อ"></textarea></div>
-        <div class="field"><label for="f-en-faq">FAQ</label><textarea id="f-en-faq" rows="4" placeholder="Question | Answer (1 บรรทัด = 1 ข้อ)"></textarea></div>
-        <div class="two-col">
-          <div class="field"><label for="f-en-seo-title">Google title (SEO)</label><input type="text" id="f-en-seo-title" maxlength="90"></div>
-          <div class="field"><label for="f-en-seo-desc">Google description (SEO)</label><textarea id="f-en-seo-desc" maxlength="200"></textarea></div>
-        </div>
-      </div>
-    </details>
-    <div class="section-label">การเผยแพร่</div>
-    <div class="notice">ก่อนเผยแพร่ ตรวจข้อความให้ตรงกฎโฆษณาสถานพยาบาล (สบส.): ห้ามใช้คำว่า ดีที่สุด / ถูกที่สุด / การันตีผล และห้ามเปรียบเทียบราคากับสถานพยาบาลอื่น</div>
-    <div class="field">
-      <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="f-featured" style="width:auto;"> ติดป้าย "แนะนำ"</label>
-    </div>
-    <div class="field">
-      <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="f-published" style="width:auto;"> เผยแพร่บนเว็บ</label>
-      <div class="hint">หน้าเว็บอัปเดตภายในประมาณ 5 นาทีหลังบันทึก</div>
-    </div>
-
-    <div class="editor-actions">
-      <button class="btn-primary" onclick="saveProgram()">บันทึก</button>
-      <button class="btn-ghost" onclick="closeEditor()">ยกเลิก</button>
-    </div>
+    <div class="bar"><div><label><input type="checkbox" id="s-pub">เผยแพร่</label><button type="button" class="btn-ghost" id="pv-btn">ดูตัวอย่าง</button><button type="button" class="btn-primary" id="save">บันทึก</button></div></div>
   </div>
 
   <!-- BOOKINGS -->
@@ -401,342 +117,158 @@
 
 </div>
 
-<div class="toast" id="toast"></div>
+<dialog class="pv" id="pv"><div><div class="pv-h"><span id="pv-t"></span><button type="button" class="be-ic" id="pv-x" aria-label="ปิด">✕</button></div><div class="pv-b" id="pv-b"></div></div></dialog>
+<div class="toast" id="toast" role="status"></div>
 
-<script>
+<script type="module">
+  const { $, esc, toast } = HW;
   const SUPABASE_URL = 'https://brfddpdynusxiiqopark.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJyZmRkcGR5bnVzeGlpcW9wYXJrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxNDA5MDgsImV4cCI6MjA5NTcxNjkwOH0.nP6zm_9DLc0ieocf6ad53mIjn4GoaGnXzozZtTsg2BM';
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
   const STATUS = { new: 'ใหม่', contacted: 'ติดต่อแล้ว', confirmed: 'ยืนยันนัด', done: 'มาแล้ว', cancelled: 'ยกเลิก' };
   const TIMES = { morning: 'ช่วงเช้า', afternoon: 'ช่วงบ่าย', evening: 'ช่วงเย็น' };
-  let editorjs = null, editingId = null, coverImageUrl = null;
-  let categories = [], programs = [], catFilter = 'all', bkFilter = 'open';
+  const escapeHtml = esc, showToast = toast;
+  let programs = [], categories = [], catFilter = 'all', bkFilter = 'open', editing = null, ownSlug = false, listY = 0;
+  let opts = []; // [{ price, base, th:{label,note}, en:{…}, my:{…}, zh:{…} }] แถวเดียวกันทุกภาษา ราคาใช้ร่วมกัน
 
-  function escapeHtml(s) {
-    return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  }
-  function baht(n) { return n == null || n === '' ? 'สอบถามราคา' : '฿' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
-  function showToast(msg, isError) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.className = 'toast show' + (isError ? ' error' : '');
-    setTimeout(() => t.classList.remove('show'), 3000);
-  }
-  function lines(id) { return document.getElementById(id).value.split('\n').map(s => s.trim()).filter(Boolean); }
-  function setLines(id, arr) { document.getElementById(id).value = (arr || []).join('\n'); }
-  function num(v) { v = String(v ?? '').replace(/[,฿\s]/g, ''); return v === '' ? null : Number(v); }
+  const baht = (n) => (n == null || n === '' ? 'สอบถามราคา' : '฿' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }));
+  const num = (v) => { v = String(v ?? '').replace(/[,฿\s]/g, ''); return v === '' ? null : Number(v); };
+  const catName = (s) => (categories.find((c) => c.slug === s) || { name: s }).name;
 
-  // ---- Auth ----
-  (async () => {
-    const { data: { session } } = await sb.auth.getSession();
-    if (!session) { window.location.href = 'admin-login.html'; return; }
-    try {
-      const vr = await fetch(SUPABASE_URL + '/functions/v1/hr-sso', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + session.access_token }, body: JSON.stringify({ action: 'verify' }) });
-      const vd = await vr.json();
-      if (!vd.ok) { await sb.auth.signOut(); window.location.href = 'admin-login.html?e=' + encodeURIComponent(vd.error || 'กรุณาเข้าสู่ระบบใหม่'); return; }
-      window.WEB_ROLE = vd.role;
-      if (vd.role !== 'admin') {
-        document.body.classList.add('role-user');
-        const pub = document.getElementById('f-published');
-        if (pub) { pub.disabled = true; pub.title = 'เฉพาะแอดมินเท่านั้นที่เผยแพร่ได้'; }
-      }
-    } catch (e) { /* ถ้าเช็กไม่ได้ ฐานข้อมูลยังคุมสิทธิ์อยู่ */ }
-    await loadCategories();
-    loadPrograms();
-    loadArticleOptions();
-    refreshNewCount();
-    route();
-  })();
-  document.getElementById('logout-btn').addEventListener('click', async () => {
-    await sb.auth.signOut();
-    window.location.href = 'admin-login.html';
+  const ed = LangEditor({
+    sb, titleKey: 'name', titleLabel: 'ชื่อโปรแกรม', bodyKey: 'description', path: 'programs', folder: 'programs/content', coverFolder: 'programs',
+    textKeys: ['name', 'short_desc', 'price_unit', 'duration', 'price_note', 'seo_title', 'seo_description'], lineKeys: ['suitable_for', 'includes', 'precautions'], extraKeys: ['faq'],
+    googleTitle: () => [$('f-name').value || 'ชื่อโปรแกรม', $('s-price').value && baht(num($('s-price').value))].filter(Boolean).join(' '), googleDesc: () => $('f-short_desc').value || 'คำอธิบาย',
+    onOpenLang(l, d) { drawOpts(); drawFaq(d); $('f-price_unit').toggleAttribute('list', false); if (l === 'th') $('f-price_unit').setAttribute('list', 'unit-list'); },
+    onKeep(l, d) { d.v.faq = (d.v.faq || []).map((f) => ({ ...f, q: (f.q || '').trim(), a: (f.a || '').trim() })).filter((f) => f.q || f.a); },
+    previewExtra(d, add, l) {
+      const sec = (h, list) => { if (list && list.length) { add('h2', h); add('ul', list.map((x) => `<li>${esc(x)}</li>`).join('')); } };
+      const o = opts.filter((x) => x.th.label); if (o.length) { add('h2', 'ตัวเลือก'); add('ul', o.map((x) => { const t = x[l].label ? x[l] : x.th; return `<li><b>${esc(t.label)}</b> ${esc(baht(x.price))} ${esc(t.note || '')}</li>`; }).join('')); }
+      sec('รวมอยู่ในราคา', d.v.includes); sec('เหมาะกับใคร', d.v.suitable_for); sec('ข้อควรทราบ', d.v.precautions);
+      if ((d.v.faq || []).length) { add('h2', 'คำถามที่พบบ่อย'); d.v.faq.forEach((f) => { add('h3', esc(f.q)); add('p', esc(f.a)); }); }
+    }
   });
 
-  // ---- Tabs ----
+  const TRASH = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+  function rowInput(tag, cls, val, label, ph, fn) { const e = document.createElement(tag); if (cls) e.className = cls; e.value = val ?? ''; e.placeholder = ph; e.setAttribute('aria-label', label); e.oninput = () => fn(e.value); return e; }
+  function rowDel(label, fn) { const b = document.createElement('button'); b.type = 'button'; b.className = 'be-ic be-del'; b.innerHTML = TRASH; b.title = label; b.setAttribute('aria-label', label); b.onclick = fn; return b; }
+  function drawOpts() {
+    const l = ed.lang, box = $('opts'), th = l === 'th';
+    box.replaceChildren(...opts.map((x) => {
+      const r = document.createElement('div'); r.className = 'opt-row';
+      r.append(rowInput('input', 'opt-label', x[l].label, 'ชื่อตัวเลือก', th ? 'ชื่อตัวเลือก' : x.th.label || 'ชื่อตัวเลือก', (v) => { x[l].label = v; }),
+        rowInput('input', 'opt-price', x.price, 'ราคา', 'ราคา', (v) => { x.price = v; }),
+        rowInput('input', 'opt-note', x[l].note, 'หมายเหตุ', th ? 'หมายเหตุ' : x.th.note || 'หมายเหตุ', (v) => { x[l].note = v; }),
+        rowDel('ลบตัวเลือก', () => { const i = opts.indexOf(x), own = opts; own.splice(i, 1); ed.mark(); drawOpts(); toast('ลบตัวเลือกแล้วทุกภาษา', 'เลิกทำ', () => { own.splice(i, 0, x); if (own === opts) drawOpts(); }); }));
+      r.querySelector('.opt-price').inputMode = 'decimal'; return r;
+    }));
+  }
+  $('opt-add').onclick = () => { opts.push({ price: '', base: {}, th: {}, en: {}, my: {}, zh: {} }); ed.mark(); drawOpts(); $('opts').lastElementChild.querySelector('input').focus(); };
+  function drawFaq(d) {
+    const list = d.v.faq = Array.isArray(d.v.faq) ? d.v.faq : [];
+    $('faqs').lang = ed.lang;
+    $('faqs').replaceChildren(...list.map((f) => {
+      const r = document.createElement('div'); r.className = 'faq-row';
+      r.append(rowInput('input', '', f.q, 'คำถาม', 'คำถาม', (v) => { f.q = v; }),
+        rowDel('ลบคำถาม', () => { const i = list.indexOf(f); list.splice(i, 1); ed.mark(); drawFaq(d); const l = ed.lang; toast('ลบคำถามแล้ว', 'เลิกทำ', () => { d.v.faq.splice(i, 0, f); if (ed.lang === l && ed.data()[l] === d) drawFaq(d); }); }),
+        rowInput('textarea', '', f.a, 'คำตอบ', 'คำตอบ', (v) => { f.a = v; })); return r;
+    }));
+  }
+  $('faq-add').onclick = () => { const d = ed.data()[ed.lang]; d.v.faq = [...(d.v.faq || []), { q: '', a: '' }]; ed.mark(); drawFaq(d); $('faqs').lastElementChild.querySelector('input').focus(); };
+
+  // ---- แท็บ ----
   function route() {
     const tab = location.hash === '#bookings' ? 'bookings' : 'programs';
-    document.querySelectorAll('.admin-tabs a[data-tab]').forEach(a => a.classList.toggle('active', a.dataset.tab === tab));
-    document.getElementById('bookings-view').style.display = tab === 'bookings' ? 'block' : 'none';
-    document.getElementById('list-view').style.display = tab === 'programs' ? 'block' : 'none';
-    document.getElementById('editor-view').style.display = 'none';
-    if (tab === 'bookings') loadBookings();
+    document.querySelectorAll('.admin-tabs a[data-tab]').forEach((a) => a.classList.toggle('active', a.dataset.tab === tab));
+    $('bookings-view').style.display = tab === 'bookings' ? 'block' : 'none';
+    if ($('editor-view').style.display !== 'block') $('list-view').style.display = tab === 'programs' ? 'block' : 'none';
+    if (tab === 'bookings') { $('list-view').style.display = 'none'; loadBookings(); }
   }
-  window.addEventListener('hashchange', route);
+  addEventListener('hashchange', route);
 
-  // ---- Categories / articles ----
-  async function loadCategories() {
-    const { data, error } = await sb.from('hw_program_categories').select('*').order('sort_order');
-    if (error) { showToast('โหลดหมวดหมู่ไม่สำเร็จ: ' + error.message, true); return; }
-    categories = data || [];
-    document.getElementById('f-category').innerHTML = categories.map(c => `<option value="${escapeHtml(c.slug)}">${escapeHtml(c.name)}</option>`).join('');
+  // ---- รายการ ----
+  async function loadList() {
+    const { data, error } = await sb.from('hw_programs').select('id,slug,name,category,cover_image,price,price_unit,sort_order,is_published,is_featured,options,en:en->>name,my:my->>name,zh:zh->>name').order('category').order('sort_order');
+    if (error) { $('list').innerHTML = `<div class="empty-state">โหลดโปรแกรมไม่สำเร็จ: ${esc(error.message)}</div>`; return; }
+    programs = data || []; drawList();
   }
-  function catName(slug) { const c = categories.find(c => c.slug === slug); return c ? c.name : slug; }
-  async function loadArticleOptions() {
-    const { data } = await sb.from('hw_articles').select('slug,title').eq('is_published', true).order('published_at', { ascending: false });
-    document.getElementById('f-article').innerHTML = '<option value="">— ไม่มี —</option>' +
-      (data || []).map(a => `<option value="${escapeHtml(a.slug)}">${escapeHtml(a.title)}</option>`).join('');
-  }
-
-  // ---- Program list ----
-  async function loadPrograms() {
-    const box = document.getElementById('program-list');
-    const { data, error } = await sb.from('hw_programs').select('*').order('category').order('sort_order');
-    if (error) { box.innerHTML = `<div class="empty-state">โหลดโปรแกรมไม่สำเร็จ: ${escapeHtml(error.message)}</div>`; return; }
-    programs = data || [];
-    const counts = {};
-    programs.forEach(p => counts[p.category] = (counts[p.category] || 0) + 1);
-    document.getElementById('cat-filter').innerHTML =
-      `<button data-cat="all" class="${catFilter === 'all' ? 'active' : ''}">ทั้งหมด (${programs.length})</button>` +
-      categories.filter(c => counts[c.slug]).map(c => `<button data-cat="${escapeHtml(c.slug)}" class="${catFilter === c.slug ? 'active' : ''}">${escapeHtml(c.name)} (${counts[c.slug]})</button>`).join('');
-    const list = programs.filter(p => catFilter === 'all' || p.category === catFilter)
-      .sort((a, b) => (categories.findIndex(c => c.slug === a.category) - categories.findIndex(c => c.slug === b.category)) || (a.sort_order - b.sort_order));
-    if (!list.length) { box.innerHTML = '<div class="empty-state">ยังไม่มีโปรแกรม กด "เพิ่มโปรแกรม" เพื่อเริ่ม</div>'; return; }
-    box.innerHTML = list.map(p => `
-      <div class="article-row">
-        <div class="thumb" style="${p.cover_image ? `background-image:url('${escapeHtml(p.cover_image)}')` : ''}"></div>
+  function drawList() {
+    const n = {}; programs.forEach((p) => { n[p.category] = (n[p.category] || 0) + 1; });
+    $('cat-filter').innerHTML = `<button type="button" data-cat="all" class="${catFilter === 'all' ? 'active' : ''}">ทั้งหมด (${programs.length})</button>` +
+      categories.filter((c) => n[c.slug]).map((c) => `<button type="button" data-cat="${esc(c.slug)}" class="${catFilter === c.slug ? 'active' : ''}">${esc(c.name)} (${n[c.slug]})</button>`).join('');
+    const at = (p) => categories.findIndex((c) => c.slug === p.category);
+    $('list').innerHTML = programs.filter((p) => catFilter === 'all' || p.category === catFilter).sort((a, b) => at(a) - at(b) || a.sort_order - b.sort_order).map((p) => `
+      <div class="article-row" data-id="${p.id}">
+        <div class="thumb">${p.cover_image ? `<img src="${esc(p.cover_image)}" alt="" loading="lazy" decoding="async">` : ''}</div>
         <div class="info">
-          <h3>${escapeHtml(p.name)}</h3>
-          <div class="meta">
-            <span class="badge ${p.is_published ? 'published' : 'draft'}">${p.is_published ? 'เผยแพร่แล้ว' : 'ฉบับร่าง'}</span>
+          <h3>${esc(p.name)}</h3>
+          <div class="meta"><span class="badge ${p.is_published ? 'published' : 'draft'}">${p.is_published ? 'เผยแพร่แล้ว' : 'ฉบับร่าง'}</span>
             ${p.is_featured ? '<span class="badge featured">แนะนำ</span>' : ''}
-            <span class="badge ${p.en && p.en.name ? 'en' : 'no-en'}">${p.en && p.en.name ? 'EN ✓' : 'ไม่มี EN'}</span>
-            &nbsp;${escapeHtml(catName(p.category))} · <span class="price-tag">${escapeHtml(baht(p.price))}</span> ${escapeHtml(p.price_unit || '')}
-            ${Array.isArray(p.options) && p.options.length ? ` · ${p.options.length} ตัวเลือก` : ''}
-          </div>
+            <span class="lgs">${HW.langBadges({ th: p.name, en: p.en, my: p.my, zh: p.zh })}</span>
+            &nbsp;${esc(catName(p.category))} · <span class="price-tag">${esc(baht(p.price))}</span> ${esc(p.price_unit || '')}${(p.options || []).length ? ` · ${p.options.length} ตัวเลือก` : ''}</div>
         </div>
         <div class="row-actions">
-          ${p.is_published ? `<a class="icon-btn" title="ดูบนเว็บ" href="/programs/${encodeURIComponent(p.slug)}" target="_blank" rel="noopener">↗</a>` : ''}
-          <button class="icon-btn" title="แก้ไข" onclick="openEditor('${p.id}')">✎</button>
-          <button class="icon-btn danger" title="ลบ" onclick="deleteProgram('${p.id}')">✕</button>
+          ${p.is_published ? `<a class="icon-btn" title="ดูบนเว็บ" aria-label="ดูบนเว็บ" href="/programs/${encodeURIComponent(p.slug)}" target="_blank" rel="noopener">↗</a>` : ''}
+          <button type="button" class="icon-btn" data-act="edit" title="แก้ไข" aria-label="แก้ไข">✎</button>
+          <button type="button" class="icon-btn danger" data-act="del" title="ลบ" aria-label="ลบ">✕</button>
         </div>
-      </div>`).join('');
+      </div>`).join('') || '<div class="empty-state">ยังไม่มีโปรแกรม</div>';
   }
-  document.getElementById('cat-filter').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    catFilter = b.dataset.cat; loadPrograms();
-  });
-  async function deleteProgram(id) {
-    const p = programs.find(x => x.id === id);
-    if (!confirm(`ลบโปรแกรม "${p ? p.name : ''}" ใช่ไหม? ไม่สามารถกู้คืนได้\n(ถ้าแค่อยากซ่อน ให้เอาติ๊ก "เผยแพร่บนเว็บ" ออกแทน)`)) return;
+  $('cat-filter').onclick = (e) => { const b = e.target.closest('button'); if (b) { catFilter = b.dataset.cat; drawList(); } };
+  $('list').onclick = async (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const id = b.closest('.article-row').dataset.id;
+    if (b.dataset.act === 'edit') return openEditor(id);
+    if (!confirm(`ลบโปรแกรม "${programs.find((x) => x.id === id).name}" ใช่ไหม? ไม่สามารถกู้คืนได้\n(ถ้าแค่อยากซ่อน ให้เอาติ๊ก "เผยแพร่" ออกแทน)`)) return;
     const { error } = await sb.from('hw_programs').delete().eq('id', id);
-    if (error) { showToast('ลบไม่สำเร็จ: ' + error.message, true); return; }
-    showToast('ลบโปรแกรมแล้ว'); loadPrograms();
-  }
+    if (error) return toast('ลบไม่สำเร็จ: ' + error.message, true);
+    toast('ลบโปรแกรมแล้ว'); loadList();
+  };
 
-  // ---- Options repeater ----
-  function addOption(o = {}) {
-    const row = document.createElement('div');
-    row.className = 'opt-row';
-    row.innerHTML = `
-      <input class="opt-label" placeholder="ชื่อตัวเลือก เช่น คอร์ส 2 เข็ม" value="${escapeHtml(o.label || '')}" aria-label="ชื่อตัวเลือก">
-      <input class="opt-price" placeholder="ราคา" inputmode="decimal" value="${o.price ?? ''}" aria-label="ราคาตัวเลือก">
-      <input class="opt-note" placeholder="หมายเหตุ (ถ้ามี)" value="${escapeHtml(o.note || '')}" aria-label="หมายเหตุตัวเลือก">
-      <button type="button" class="icon-btn danger" title="ลบตัวเลือก" aria-label="ลบตัวเลือก">✕</button>`;
-    row.querySelector('button').onclick = () => row.remove();
-    document.getElementById('opt-list').appendChild(row);
-  }
-  // FAQ: 1 บรรทัด = 'คำถาม | คำตอบ'
-  function faqToText(list) { return (Array.isArray(list) ? list : []).filter(f => f && f.q).map(f => f.q + ' | ' + (f.a || '')).join('\n'); }
-  function textToFaq(text) { return String(text || '').split('\n').map(l => { const [q, ...a] = l.split('|'); return { q: (q || '').trim(), a: a.join('|').trim() }; }).filter(f => f.q && f.a); }
-  function readOptions() {
-    return [...document.querySelectorAll('#opt-list .opt-row')].map(r => ({
-      label: r.querySelector('.opt-label').value.trim(),
-      price: num(r.querySelector('.opt-price').value),
-      note: r.querySelector('.opt-note').value.trim(),
-    })).filter(o => o.label);
-  }
-
-  // ---- Editor ----
-  function autoSlug() {
-    if (editingId) return;
-    const v = document.getElementById('f-name').value.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-').replace(/-+/g, '-');
-    if (v) document.getElementById('f-slug').value = v;
-  }
-  function setCover(url) {
-    coverImageUrl = url || null;
-    document.getElementById('cover-upload').innerHTML = url ? `<img src="${escapeHtml(url)}" alt="">` : '<span>คลิกเพื่ออัปโหลดรูปหน้าปก (ไม่ใส่ก็ได้ จะแสดงไอคอนแทน)</span>';
-    document.getElementById('cover-remove').style.display = url ? 'inline-block' : 'none';
-  }
-  function removeCover() { setCover(null); }
-  // ย่อรูปเป็น WebP ก่อนอัปโหลด ให้หน้าเว็บโหลดเร็ว
-  const IMG_MAX = 1600;
-  async function shrinkImage(file) {
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file; // gif/svg ไม่แตะ
-    try {
-      const bmp = await createImageBitmap(file);
-      const k = Math.min(1, IMG_MAX / Math.max(bmp.width, bmp.height));
-      const w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
-      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-      const ctx = cv.getContext('2d'); ctx.drawImage(bmp, 0, 0, w, h);
-      const blob = await new Promise(r => cv.toBlob(r, 'image/webp', 0.85));
-      if (!blob || (k === 1 && blob.size >= file.size)) return file;
-      return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.webp', { type: 'image/webp' });
-    } catch (e) { return file; }
-  }
-  async function uploadCover(evt) {
-    const file = evt.target.files[0]; if (!file) return;
-    document.getElementById('cover-upload').innerHTML = '<span>กำลังอัปโหลด...</span>';
-    const f = await shrinkImage(file);
-    const path = `programs/${Date.now()}-${f.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-    const { error } = await sb.storage.from('article-images').upload(path, f, { contentType: f.type, cacheControl: '31536000' });
-    if (error) { showToast('อัปโหลดรูปไม่สำเร็จ: ' + error.message, true); setCover(coverImageUrl); return; }
-    setCover(sb.storage.from('article-images').getPublicUrl(path).data.publicUrl);
-  }
-
+  // ---- แก้ไข ----
   async function openEditor(id) {
-    editingId = id || null;
-    document.getElementById('list-view').style.display = 'none';
-    document.getElementById('bookings-view').style.display = 'none';
-    document.getElementById('editor-view').style.display = 'block';
-    document.getElementById('editor-title').textContent = id ? 'แก้ไขโปรแกรม' : 'เพิ่มโปรแกรม';
-    window.scrollTo(0, 0);
+    let p = { category: catFilter !== 'all' ? catFilter : (categories[0] || {}).slug, sort_order: programs.length + 1, options: [] };
+    if (id) { const { data, error } = await sb.from('hw_programs').select('*').eq('id', id).single(); if (error) return toast('โหลดโปรแกรมไม่สำเร็จ: ' + error.message, true); p = data; }
+    editing = id ? p : null; ownSlug = !!id; listY = scrollY;
+    opts = (p.options || []).filter((o) => o && o.label).map((o, i) => { const at = (l) => { const x = ((p[l] || {}).options || [])[i] || {}; return { ...x }; }; return { price: o.price ?? '', base: o, th: { label: o.label, note: o.note }, en: at('en'), my: at('my'), zh: at('zh') }; });
+    $('list-view').style.display = 'none'; $('editor-view').style.display = 'block'; $('editor-title').textContent = id ? 'แก้ไขโปรแกรม' : 'เพิ่มโปรแกรม';
+    const set = (k, v) => { const e = $('s-' + k); if (v && e.options && ![...e.options].some((x) => x.value === v)) e.add(new Option(v, v)); e.value = v ?? ''; };
+    set('price', p.price); set('slug', p.slug); set('category', p.category); set('sort', p.sort_order); set('brand', p.brand); set('fda', p.fda_reg_no); set('article', p.related_article_slug);
+    $('s-fee').checked = !!p.fee_included; $('s-featured').checked = !!p.is_featured; $('s-pub').checked = !!p.is_published;
+    ed.load(p); scrollTo(0, 0);
+  }
+  function closeEditor() { ed.done(); $('editor-view').style.display = 'none'; $('list-view').style.display = 'block'; scrollTo(0, listY); }
+  $('new').onclick = () => openEditor();
+  $('back').onclick = () => { if (ed.canLeave()) closeEditor(); };
+  $('s-slug').addEventListener('input', () => { ownSlug = true; });
+  $('f-name').addEventListener('input', () => { if (ownSlug) return; const s = HW.slugify($('f-name').value); if (s) { $('s-slug').value = s; ed.google(); } });
 
-    const p = id ? programs.find(x => x.id === id) : null;
-    const v = (k, d = '') => (p && p[k] != null ? p[k] : d);
-    document.getElementById('f-name').value = v('name');
-    document.getElementById('f-slug').value = v('slug');
-    document.getElementById('f-category').value = v('category', catFilter !== 'all' ? catFilter : (categories[0] || {}).slug);
-    document.getElementById('f-short').value = v('short_desc');
-    document.getElementById('f-price').value = v('price');
-    document.getElementById('f-unit').value = v('price_unit');
-    document.getElementById('f-sort').value = v('sort_order', programs.length + 1);
-    document.getElementById('f-price-note').value = v('price_note');
-    document.getElementById('opt-list').innerHTML = '';
-    (p && Array.isArray(p.options) ? p.options : []).forEach(addOption);
-    setLines('f-suitable', p && p.suitable_for);
-    setLines('f-includes', p && p.includes);
-    setLines('f-precautions', p && p.precautions);
-    document.getElementById('f-faq').value = faqToText(p && p.faq);
-    document.getElementById('f-duration').value = v('duration');
-    document.getElementById('f-brand').value = v('brand');
-    document.getElementById('f-fda').value = v('fda_reg_no');
-    document.getElementById('f-article').value = v('related_article_slug');
-    document.getElementById('f-seo-title').value = v('seo_title');
-    document.getElementById('f-seo-desc').value = v('seo_description');
-    document.getElementById('f-fee-included').checked = !!v('fee_included', false);
-    document.getElementById('f-featured').checked = !!v('is_featured', false);
-    document.getElementById('f-published').checked = !!v('is_published', false);
-    setCover(v('cover_image', null));
-    loadEn(p);
-    initEnEditor();
-
-    let initial = { blocks: [] };
-    if (p && p.description) { try { initial = JSON.parse(p.description); } catch (e) { initial = { blocks: [{ type: 'paragraph', data: { text: escapeHtml(p.description) } }] }; } }
-    if (editorjs) { await editorjs.isReady; editorjs.destroy(); editorjs = null; }
-    editorjs = new EditorJS({
-      holder: 'editorjs-container',
-      placeholder: 'อธิบายโปรแกรม: คืออะไร ทำอย่างไร ฉีดกี่เข็ม...',
-      data: initial,
-      tools: {
-        header: { class: Header, inlineToolbar: true, config: { levels: [2, 3], defaultLevel: 2 } },
-        list: { class: List, inlineToolbar: true },
-        image: {
-          class: ImageTool,
-          config: { uploader: { uploadByFile: async (file) => {
-            const f = await shrinkImage(file);
-            const path = `programs/content/${Date.now()}-${f.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-            const { error } = await sb.storage.from('article-images').upload(path, f, { contentType: f.type, cacheControl: '31536000' });
-            if (error) { showToast('อัปโหลดรูปไม่สำเร็จ: ' + error.message, true); return { success: 0 }; }
-            return { success: 1, file: { url: sb.storage.from('article-images').getPublicUrl(path).data.publicUrl } };
-          } } }
-        }
-      }
-    });
-  }
-  // ---- English version (คอลัมน์ en) ----
-  let editorjsEn = null, currentEn = {};
-  function loadEn(p) {
-    currentEn = (p && p.en && typeof p.en === 'object') ? { ...p.en } : {};
-    const e = currentEn;
-    document.getElementById('f-en-name').value = e.name || '';
-    document.getElementById('f-en-short').value = e.short_desc || '';
-    document.getElementById('f-en-unit').value = e.price_unit || '';
-    document.getElementById('f-en-duration').value = e.duration || '';
-    document.getElementById('f-en-price-note').value = e.price_note || '';
-    document.getElementById('f-en-options').value = (Array.isArray(e.options) ? e.options : []).map(o => (o.label || '') + (o.note ? ' | ' + o.note : '')).join('\n');
-    setLines('f-en-suitable', e.suitable_for); setLines('f-en-includes', e.includes); setLines('f-en-precautions', e.precautions);
-    document.getElementById('f-en-faq').value = faqToText(e.faq);
-    document.getElementById('f-en-seo-title').value = e.seo_title || '';
-    document.getElementById('f-en-seo-desc').value = e.seo_description || '';
-    document.getElementById('en-state').textContent = e.name ? 'มีแล้ว ✓' : 'ยังไม่มี';
-    document.getElementById('en-state').className = 'en-state' + (e.name ? ' ok' : '');
-  }
-  async function initEnEditor() {
-    let data = { blocks: [] };
-    if (currentEn.description) { try { data = JSON.parse(currentEn.description); } catch (e) {} }
-    if (editorjsEn) { try { await editorjsEn.isReady; editorjsEn.destroy(); } catch (e) {} editorjsEn = null; }
-    editorjsEn = new EditorJS({ holder: 'editorjs-en-container', placeholder: 'English description...', data,
-      tools: { header: { class: Header, inlineToolbar: true, config: { levels: [2, 3], defaultLevel: 2 } }, list: { class: List, inlineToolbar: true } } });
-  }
-  async function readEn() {
-    const en = { ...currentEn };
-    const set = (k, v) => { if (v && (!Array.isArray(v) || v.length)) en[k] = v; else delete en[k]; };
-    const val = (id) => document.getElementById(id).value.trim();
-    set('name', val('f-en-name')); set('short_desc', val('f-en-short')); set('price_unit', val('f-en-unit'));
-    set('duration', val('f-en-duration')); set('price_note', val('f-en-price-note'));
-    set('options', lines('f-en-options').map(l => { const [label, ...note] = l.split('|'); return { label: label.trim(), note: note.join('|').trim() }; }));
-    set('suitable_for', lines('f-en-suitable')); set('includes', lines('f-en-includes')); set('precautions', lines('f-en-precautions'));
-    set('faq', textToFaq(document.getElementById('f-en-faq').value));
-    set('seo_title', val('f-en-seo-title')); set('seo_description', val('f-en-seo-desc'));
-    let blocks = [];
-    if (editorjsEn) { try { blocks = (await editorjsEn.save()).blocks || []; } catch (e) {} }
-    set('description', blocks.length ? JSON.stringify({ time: Date.now(), blocks, version: '2.29.1' }) : '');
-    return en;
-  }
-  function closeEditor() {
-    document.getElementById('editor-view').style.display = 'none';
-    document.getElementById('list-view').style.display = 'block';
-    loadPrograms();
-  }
-
-  async function saveProgram() {
-    const name = document.getElementById('f-name').value.trim();
-    const slug = document.getElementById('f-slug').value.trim().toLowerCase();
-    if (!name) { showToast('กรุณากรอกชื่อโปรแกรม', true); return; }
-    if (!/^[a-z0-9-]{2,80}$/.test(slug)) { showToast('Slug ใช้ได้เฉพาะ a-z 0-9 และ - (2–80 ตัว)', true); return; }
-    const price = num(document.getElementById('f-price').value);
-    if (price != null && (isNaN(price) || price < 0)) { showToast('ราคาไม่ถูกต้อง', true); return; }
-    const options = readOptions();
-    if (options.some(o => o.price != null && isNaN(o.price))) { showToast('ราคาในตัวเลือกไม่ถูกต้อง', true); return; }
-    const description = editorjs ? JSON.stringify(await editorjs.save()) : null;
-
-    const payload = {
-      name, slug,
-      category: document.getElementById('f-category').value,
-      short_desc: document.getElementById('f-short').value.trim() || null,
-      description,
-      price,
-      price_unit: document.getElementById('f-unit').value.trim() || null,
-      price_note: document.getElementById('f-price-note').value.trim() || null,
-      options,
-      suitable_for: lines('f-suitable'),
-      includes: lines('f-includes'),
-      precautions: lines('f-precautions'),
-      faq: textToFaq(document.getElementById('f-faq').value),
-      duration: document.getElementById('f-duration').value.trim() || null,
-      brand: document.getElementById('f-brand').value.trim() || null,
-      fda_reg_no: document.getElementById('f-fda').value.trim() || null,
-      related_article_slug: document.getElementById('f-article').value || null,
-      seo_title: document.getElementById('f-seo-title').value.trim() || null,
-      seo_description: document.getElementById('f-seo-desc').value.trim() || null,
-      cover_image: coverImageUrl,
-      sort_order: parseInt(document.getElementById('f-sort').value, 10) || 0,
-      fee_included: document.getElementById('f-fee-included').checked,
-      is_featured: document.getElementById('f-featured').checked,
-      is_published: document.getElementById('f-published').checked,
-      en: await readEn(),
-    };
-    const res = editingId
-      ? await sb.from('hw_programs').update(payload).eq('id', editingId)
-      : await sb.from('hw_programs').insert(payload);
-    if (res.error) {
-      showToast('บันทึกไม่สำเร็จ: ' + (res.error.code === '23505' ? 'slug นี้มีอยู่แล้ว' : res.error.message), true);
-      return;
+  $('save').onclick = async () => {
+    const all = ed.collect(false); if (!all) return;
+    const slug = $('s-slug').value.trim().toLowerCase(), price = num($('s-price').value);
+    if (!/^[a-z0-9-]{2,80}$/.test(slug)) { $('s-slug').focus(); return toast('ลิงก์โปรแกรมใช้ได้เฉพาะ a-z 0-9 และ - (2–80 ตัว)', true); }
+    if (price != null && !(price >= 0)) { $('s-price').focus(); return toast('ราคาไม่ถูกต้อง', true); }
+    const used = opts.filter((o) => (o.th.label || '').trim()), t = (x) => String(x || '').trim();
+    if (used.length < opts.filter((o) => t(o.price) || ['en', 'my', 'zh'].some((l) => t(o[l].label))).length) { ed.openLang('th'); return toast('ใส่ชื่อตัวเลือกภาษาไทยให้ครบก่อน', true); }
+    if (used.some((o) => num(o.price) != null && !(num(o.price) >= 0))) return toast('ราคาในตัวเลือกไม่ถูกต้อง', true);
+    for (const l of ['en', 'my', 'zh']) {
+      if (used.some((o) => t(o[l].label))) all[l].options = used.map((o) => ({ ...o[l], label: t(o[l].label), note: t(o[l].note) })); else delete all[l].options;
+      if (all[l].faq) all[l].faq = all[l].faq.filter((f) => f.q && f.a);
     }
-    showToast('บันทึกโปรแกรมแล้ว');
-    closeEditor();
-  }
+    const half = ['th', 'en', 'my', 'zh'].find((l) => (ed.data()[l].v.faq || []).some((f) => !f.q !== !f.a));
+    if (half) { ed.openLang(half); return toast(`คำถามที่พบบ่อยภาษา${HW.LANG[half]} ต้องใส่ทั้งคำถามและคำตอบ`, true); }
+    const s = (k) => $('s-' + k).value.trim() || null;
+    const payload = {
+      ...all.th, faq: (all.th.faq || []).filter((f) => f.q && f.a), options: used.map((o) => ({ ...o.base, label: t(o.th.label), price: num(o.price), note: t(o.th.note) })),
+      slug, price, category: $('s-category').value, sort_order: parseInt($('s-sort').value, 10) || 0, brand: s('brand'), fda_reg_no: s('fda'), related_article_slug: s('article'),
+      cover_image: ed.cover, fee_included: $('s-fee').checked, is_featured: $('s-featured').checked, is_published: $('s-pub').checked, en: all.en, my: all.my, zh: all.zh
+    };
+    $('save').disabled = true;
+    const { data, error } = editing ? await sb.from('hw_programs').update(payload).eq('id', editing.id).select('id') : await sb.from('hw_programs').insert(payload).select('id');
+    $('save').disabled = false;
+    if (error || !data.length) return toast('บันทึกไม่สำเร็จ: ' + (!error ? 'บัญชีนี้ไม่มีสิทธิ์แก้' : error.code === '23505' ? 'ลิงก์นี้มีโปรแกรมอื่นใช้แล้ว' : error.message), true);
+    toast('บันทึกโปรแกรมแล้ว'); closeEditor(); loadList();
+  };
 
   // ---- Bookings ----
   async function refreshNewCount() {
@@ -761,21 +293,21 @@
     box.innerHTML = data.map(b => `
       <div class="bk-row ${b.status === 'new' ? 'new' : ''}">
         <div class="bk-top">
-          <div><h3>${escapeHtml(b.customer_name)}</h3><div class="when">ส่งเมื่อ ${new Date(b.created_at).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' })}</div></div>
+          <div><h3>${escapeHtml(b.customer_name)}</h3><div class="when">ส่งเมื่อ ${HW.date(b.created_at)} ${new Date(b.created_at).toTimeString().slice(0, 5)}</div></div>
           <b class="st-${b.status}">${STATUS[b.status] || b.status}</b>
         </div>
         <div class="bk-grid">
           <div><b>โทร</b><a href="tel:${escapeHtml(b.phone.replace(/[^0-9+]/g, ''))}">${escapeHtml(b.phone)}</a></div>
           <div><b>LINE</b>${escapeHtml(b.line_id || '-')}</div>
           <div><b>โปรแกรม</b>${escapeHtml(b.program_name)}${b.option_label ? ' · ' + escapeHtml(b.option_label) : ''} <span class="price-tag">${b.price != null ? escapeHtml(baht(b.price)) : ''}</span></div>
-          <div><b>วัน/เวลาที่สะดวก</b>${b.preferred_date ? new Date(b.preferred_date + 'T00:00:00').toLocaleDateString('th-TH', { dateStyle: 'medium' }) : 'ไม่ระบุ'} ${b.preferred_time ? '· ' + TIMES[b.preferred_time] : ''}</div>
+          <div><b>วัน/เวลาที่สะดวก</b>${b.preferred_date ? HW.date(b.preferred_date + 'T00:00:00') : 'ไม่ระบุ'} ${b.preferred_time ? '· ' + TIMES[b.preferred_time] : ''}</div>
           ${b.note ? `<div style="grid-column:1/-1"><b>หมายเหตุจากลูกค้า</b>${escapeHtml(b.note)}</div>` : ''}
         </div>
         <div class="bk-actions">
-          <select aria-label="สถานะ" onchange="updateBooking('${b.id}', { status: this.value })">
+          <select aria-label="สถานะ" onchange="window.updateBooking('${b.id}', { status: this.value })">
             ${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${k === b.status ? 'selected' : ''}>${v}</option>`).join('')}
           </select>
-          <input aria-label="บันทึกของแอดมิน" placeholder="บันทึกภายใน เช่น นัดวันที่..." value="${escapeHtml(b.admin_note || '')}" onchange="updateBooking('${b.id}', { admin_note: this.value.trim() || null })">
+          <input aria-label="บันทึกของแอดมิน" placeholder="บันทึกภายใน เช่น นัดวันที่..." value="${escapeHtml(b.admin_note || '')}" onchange="window.updateBooking('${b.id}', { admin_note: this.value.trim() || null })">
         </div>
       </div>`).join('');
   }
@@ -785,6 +317,17 @@
     showToast('บันทึกแล้ว');
     refreshNewCount();
     if (patch.status) loadBookings();
+  }
+  window.updateBooking = updateBooking; window.loadBookings = loadBookings;
+
+  $('logout-btn').onclick = async () => { if (!ed.canLeave()) return; ed.done(); await sb.auth.signOut(); location.href = 'admin-login.html'; };
+  if (await HW.auth(sb, SUPABASE_URL, SUPABASE_ANON_KEY)) {
+    const [c, a] = await Promise.all([sb.from('hw_program_categories').select('slug,name').order('sort_order'), sb.from('hw_articles').select('slug,title').eq('is_published', true).order('published_at', { ascending: false })]);
+    if (c.error) toast('โหลดหมวดหมู่ไม่สำเร็จ: ' + c.error.message, true);
+    categories = c.data || [];
+    $('s-category').innerHTML = categories.map((x) => `<option value="${esc(x.slug)}">${esc(x.name)}</option>`).join('');
+    $('s-article').innerHTML = '<option value="">ไม่มี</option>' + (a.data || []).map((x) => `<option value="${esc(x.slug)}">${esc(x.title)}</option>`).join('');
+    route(); loadList();
   }
 </script>
 

@@ -6,184 +6,13 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>จัดการบทความ | HappiWell Admin</title>
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin-editor.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/editorjs@2.29.1"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/header@2.8.1"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/list@1.9.0"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/quote@2.6.0"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/image@2.9.0"></script>
-<style>
-  :root{
-    --bg:#F7F9FD; --surface:#FFFFFF;
-    --mint-900:#1B3A8C; --mint-700:#2E4FC7; --mint-600:#4361EE;
-    --mint-200:#C7D4FA; --mint-100:#E1E8FC; --mint-50:#F1F4FE;
-    --apricot-600:#E63946; --apricot-100:#FBDADC;
-    --teal-600:#2CB8A8; --teal-700:#1F8F82; --teal-100:#DBF4F0;
-    --ink:#1B2230; --ink-soft:#525A6B; --line:#E6EAF6;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Thai',sans-serif;line-height:1.6;}
-  h1,h2,h3{font-family:'Anuphan',sans-serif;color:var(--mint-900);}
-  a{color:inherit;}
-
-  header{
-    background:var(--surface);border-bottom:1px solid var(--line);
-    padding:14px 24px;display:flex;align-items:center;justify-content:space-between;
-    position:sticky;top:0;z-index:10;
-  }
-  .brand{display:flex;align-items:center;gap:10px;}
-  .brand img{height:36px;width:auto;display:block;}
-  .brand span{font-family:'Anuphan',sans-serif;font-weight:700;color:var(--mint-900);border-left:1px solid var(--line);padding-left:10px;}
-  #logout-btn{
-    background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;
-    font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;
-  }
-
-  .wrap{max-width:900px;margin:0 auto;padding:32px 24px 80px;}
-
-  /* LIST VIEW */
-  .list-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;}
-  .list-head h1{font-size:22px;}
-  .btn-primary{
-    background:var(--mint-600);color:#fff;border:none;border-radius:999px;
-    padding:11px 20px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;
-  }
-  .article-row{
-    background:var(--surface);border:1px solid var(--line);border-radius:14px;
-    padding:16px 18px;display:flex;align-items:center;gap:14px;margin-bottom:10px;
-  }
-  .article-row .thumb{
-    width:56px;height:56px;border-radius:10px;background:var(--mint-50);flex-shrink:0;
-    background-size:cover;background-position:center;
-  }
-  .article-row .info{flex:1;min-width:0;}
-  .article-row h3{font-size:15.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .article-row .meta{font-size:12.5px;color:var(--ink-soft);margin-top:2px;}
-  .badge{
-    display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;
-  }
-  .badge.published{background:var(--teal-100);color:var(--teal-700);}
-  .badge.draft{background:var(--apricot-100);color:#8C1D26;}
-  .tag-pill{
-    display:inline-block;font-size:11px;font-weight:600;color:var(--mint-700);background:var(--mint-50);
-    padding:2px 9px;border-radius:999px;margin:2px 4px 0 0;
-  }
-  .tag-input-wrap{
-    display:flex;flex-wrap:wrap;gap:8px;align-items:center;
-    border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--surface);
-  }
-  .tag-input-wrap:focus-within{border-color:var(--mint-600);}
-  .tag-chip{
-    display:inline-flex;align-items:center;gap:4px;background:var(--mint-100);color:var(--mint-700);
-    font-size:13px;font-weight:600;padding:5px 4px 5px 12px;border-radius:999px;white-space:nowrap;
-  }
-  .tag-chip button{
-    background:none;border:none;color:var(--mint-700);cursor:pointer;font-size:16px;line-height:1;
-    padding:3px 7px;border-radius:999px;font-family:inherit;
-  }
-  .tag-chip button:hover{background:var(--mint-200);}
-  #f-tag-input{
-    border:none;outline:none;flex:1;min-width:140px;font-family:inherit;font-size:14.5px;padding:4px;color:var(--ink);
-  }
-  .row-actions{display:flex;gap:6px;flex-shrink:0;}
-  .icon-btn{
-    width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--surface);
-    display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-soft);
-  }
-  .icon-btn:hover{background:var(--mint-50);color:var(--mint-700);}
-  .icon-btn.danger:hover{background:var(--apricot-100);color:#8C1D26;}
-  .empty-state{text-align:center;padding:60px 20px;color:var(--ink-soft);}
-
-  /* EDITOR VIEW */
-  #editor-view{display:none;}
-  .back-link{
-    display:inline-flex;align-items:center;gap:6px;color:var(--mint-700);font-weight:600;
-    font-size:14px;margin-bottom:18px;background:none;border:none;cursor:pointer;font-family:inherit;
-  }
-  .field{margin-bottom:18px;}
-  .field label{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;}
-  .field input[type=text], .field textarea, .field select, .field input[type=date]{
-    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;
-    font-family:inherit;font-size:15px;color:var(--ink);
-  }
-  .field textarea{resize:vertical;min-height:70px;}
-  .field input:focus, .field textarea:focus, .field select:focus{outline:none;border-color:var(--mint-600);}
-  .field .hint{font-size:12px;color:var(--ink-soft);margin-top:5px;}
-  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-
-  .cover-upload{
-    border:2px dashed var(--mint-200);border-radius:12px;background:var(--mint-50);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-    padding:24px;cursor:pointer;color:var(--mint-700);font-size:13.5px;font-weight:600;
-    text-align:center;
-  }
-  .cover-upload img{max-width:100%;max-height:160px;border-radius:8px;}
-
-  #editorjs-container{
-    border:1.5px solid var(--line);border-radius:12px;padding:16px;min-height:280px;background:var(--surface);
-  }
-  #editorjs-container.drop-hot,#editorjs-en-container.drop-hot{outline:2px dashed var(--mint-600,#2a9d8f);outline-offset:-6px;background:rgba(42,157,143,.05);}
-  .ce-block{position:relative;}
-  .image-tool__image-picture{max-width:100%;height:auto;}
-  .img-del{position:absolute;top:8px;right:8px;z-index:5;background:rgba(220,38,38,.92);color:#fff;border:0;border-radius:999px;padding:5px 12px;font:600 12px inherit;font-family:inherit;cursor:pointer;opacity:0;transition:opacity .15s;}
-  .ce-block:hover .img-del,.img-del:focus{opacity:1;}
-  @media (hover:none){.img-del{opacity:1;}}
-  .editor-actions{display:flex;gap:10px;margin-top:24px;}
-  .btn-ghost{
-    background:var(--surface);border:1.5px solid var(--line);color:var(--ink);
-    border-radius:999px;padding:11px 20px;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;
-  }
-  .toast{
-    position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
-    background:var(--mint-900);color:#fff;padding:12px 22px;border-radius:999px;
-    font-size:14px;font-weight:600;display:none;z-index:50;
-  }
-  .toast.show{display:block;}
-  .toast.error{background:var(--apricot-600);}
-  .admin-tabs{display:flex;gap:4px;flex-wrap:wrap;}
-  .admin-tabs a{font-size:14px;font-weight:600;color:var(--ink-soft);text-decoration:none;padding:8px 14px;border-radius:999px;}
-  .admin-tabs a.active{background:var(--mint-100);color:var(--mint-700);}
-  header{flex-wrap:wrap;gap:10px;}
-
-  /* SEO panel */
-  .seo-box{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px;}
-  .seo-box h2{font-size:16px;margin-bottom:12px;}
-  .counter{float:right;font-weight:600;font-size:12px;}
-  .counter.ok{color:var(--teal-700);} .counter.warn{color:#b26a00;} .counter.bad{color:#8C1D26;}
-  .g-preview{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:6px 0 14px;background:#fff;font-family:Arial,'IBM Plex Sans Thai',sans-serif;}
-  .g-preview .g-url{font-size:12.5px;color:#202124;}
-  .g-preview .g-title{font-size:19px;color:#1a0dab;line-height:1.3;margin:4px 0;}
-  .g-preview .g-desc{font-size:13.5px;color:#4d5156;line-height:1.55;}
-  .seo-checks{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13.5px;}
-  .seo-checks li::before{content:'○';display:inline-block;width:20px;color:var(--ink-soft);}
-  .seo-checks li.pass::before{content:'✓';color:var(--teal-700);font-weight:700;}
-  .seo-checks li.fail::before{content:'!';color:#b26a00;font-weight:700;}
-
-  /* ---- English version ---- */
-  details.en-box{margin:28px 0 8px;border:1.5px solid var(--mint-200,#cfe9df);border-radius:14px;background:var(--surface,#fff);}
-  details.en-box > summary{cursor:pointer;list-style:none;padding:16px 18px;font-family:'Anuphan',sans-serif;font-size:16px;font-weight:700;color:var(--mint-900);display:flex;align-items:center;gap:10px;}
-  details.en-box > summary::-webkit-details-marker{display:none;}
-  details.en-box > summary::before{content:'▸';color:var(--mint-700);}
-  details.en-box[open] > summary::before{content:'▾';}
-  details.en-box .en-inner{padding:0 18px 18px;}
-  .en-state{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--apricot-100);color:#8C1D26;}
-  .en-state.ok{background:var(--mint-100);color:var(--mint-700);}
-  .badge.en{background:#e8eefc;color:#2a4a9a;}
-  .badge.no-en{background:#f3f3f3;color:#888;}
-  #en-import-bar{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:#eef4ff;border:1px solid #c9d8f5;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:14px;}
-  .role-user .icon-btn.danger{display:none !important;}
-  @media(max-width:600px){
-    header{flex-wrap:wrap;padding:12px 16px;gap:10px;}.wrap{padding-left:16px;padding-right:16px;}
-    .admin-tabs{order:3;width:100%;}
-    .admin-tabs a{flex:1;text-align:center;}
-    .list-head{gap:12px;}
-    .list-head h1{font-size:20px;}
-    .list-head .btn-primary{padding:11px 16px;white-space:nowrap;}
-  }
-</style>
+<script src="/admin-editor.js" defer></script>
 </head>
 <body>
 
@@ -201,620 +30,142 @@
 
 <div class="wrap">
 
-  <!-- LIST VIEW -->
   <div id="list-view">
     <div class="list-head">
       <h1>บทความทั้งหมด</h1>
-      <button class="btn-primary" onclick="openEditor()">+ เพิ่มบทความใหม่</button>
+      <button type="button" class="btn-primary" id="new">+ เพิ่มบทความใหม่</button>
     </div>
-    <div id="en-import-bar"><span id="en-import-text">มีคำแปลภาษาอังกฤษพร้อมนำเข้า</span><button class="btn-primary" style="padding:8px 16px;font-size:13.5px" onclick="importEnglish()">นำเข้าคำแปลภาษาอังกฤษ</button></div>
-    <div id="article-list"></div>
+    <div id="list"></div>
   </div>
 
-  <!-- EDITOR VIEW -->
   <div id="editor-view">
-    <button class="back-link" onclick="closeEditor()">← กลับไปหน้ารายการ</button>
-    <h1 id="editor-title" style="font-size:20px;margin-bottom:22px;">เพิ่มบทความใหม่</h1>
-
-    <div class="field">
-      <label>ชื่อบทความ</label>
-      <input type="text" id="f-title" oninput="autoSlug()" placeholder="เช่น วัคซีนไข้หวัดใหญ่ ราคาพิเศษเดือนนี้">
+    <div class="ed-top"><h1 id="editor-title"></h1><button type="button" class="back-link" id="back">← กลับไปหน้ารายการ</button></div>
+    <div class="langs" id="langs" role="group" aria-label="เลือกภาษาที่จะแก้"></div>
+    <div class="ed-grid">
+      <main>
+        <section class="pane">
+          <div class="field"><label for="f-title">ชื่อบทความ</label><input type="text" id="f-title"></div>
+          <div class="field"><label for="f-excerpt">สรุปย่อ (แสดงในการ์ด)</label><textarea id="f-excerpt" rows="3"></textarea></div>
+          <div class="field"><label for="f-summary">สรุปคำตอบ (กล่องบนสุดของบทความ)</label><textarea id="f-summary" rows="3"></textarea></div>
+        </section>
+        <h2 class="be-title">เนื้อหาบทความ</h2>
+        <div id="blocks"></div>
+        <section class="pane">
+          <h2>การแสดงผลบน Google</h2>
+          <div class="field"><label for="f-seo_title">หัวข้อบน Google</label><input type="text" id="f-seo_title" maxlength="90"></div>
+          <div class="field"><label for="f-seo_description">คำอธิบายบน Google</label><textarea id="f-seo_description" rows="3" maxlength="250"></textarea></div>
+          <div class="g-preview" style="margin:0"><div class="g-url" id="g-url"></div><div class="g-title" id="g-title"></div><div class="g-desc" id="g-desc"></div></div>
+        </section>
+      </main>
+      <aside class="pane side" aria-label="ใช้ร่วมกันทุกภาษา">
+        <h2>ใช้ร่วมกันทุกภาษา</h2>
+        <div class="field"><label for="cover">รูปหน้าปก</label><div class="cover-upload" id="cover" role="button" tabindex="0"></div><input type="file" id="cover-file" accept="image/*" hidden><button type="button" class="be-btn" id="cover-remove" hidden>ลบรูปหน้าปก</button></div>
+        <div class="field"><label for="s-category">หมวดหมู่</label><select id="s-category"><option value="news">ข่าวประชาสัมพันธ์</option><option value="promotion">โปรโมชั่น</option><option value="article">บทความสุขภาพ</option></select></div>
+        <div class="field"><label for="s-date">วันที่เผยแพร่</label><input type="text" id="s-date" inputmode="numeric" placeholder="27/12/69"></div>
+        <div class="field"><label for="f-tag-input">แท็ก</label><div class="tag-input-wrap" id="tags"></div></div>
+        <div class="field"><label for="s-slug">ลิงก์บทความ</label><input type="text" id="s-slug" placeholder="flu-vaccine-2570"></div>
+      </aside>
     </div>
-
-    <div class="field">
-      <label>Slug (สำหรับ URL)</label>
-      <input type="text" id="f-slug" placeholder="flu-vaccine-2569">
-      <div class="hint">ควรเป็นภาษาอังกฤษตัวเล็ก คั่นด้วย - เช่น gout-2569 (ถ้าชื่อบทความเป็นภาษาไทย ให้พิมพ์ slug เอง)</div>
-    </div>
-
-    <div class="field">
-      <label>สรุปย่อ (excerpt)</label>
-      <textarea id="f-excerpt" placeholder="สรุปสั้นๆ แสดงในการ์ดหน้าแรก"></textarea>
-    </div>
-
-    <div class="field">
-      <label for="f-summary">สรุปคำตอบ (กล่องบนสุดของบทความ)</label>
-      <textarea id="f-summary" rows="3" placeholder="ตอบคำถามหลักของบทความใน 1–3 ประโยค ใส่ตัวเลข/ราคาให้ชัด เช่น ใบรับรองแพทย์ใบขับขี่ราคา 200 บาท ต้องออกไม่เกิน 1 เดือนก่อนยื่นขนส่ง"></textarea>
-      <div class="hint">Google และ AI (ChatGPT, Gemini) มักหยิบย่อหน้านี้ไปตอบ เขียนให้อ่านจบในตัว</div>
-    </div>
-    <div class="field">
-      <label for="f-my-summary">สรุปคำตอบ ภาษาพม่า (မြန်မာ)</label>
-      <textarea id="f-my-summary" rows="3" placeholder="แสดงที่หน้า /my/articles/… (ถ้าเว้นว่างจะใช้ภาษาอังกฤษ)"></textarea>
-    </div>
-
-    <div class="two-col">
-      <div class="field">
-        <label>หมวดหมู่</label>
-        <select id="f-category">
-          <option value="news">ข่าวประชาสัมพันธ์</option>
-          <option value="promotion">โปรโมชั่น</option>
-          <option value="article">บทความสุขภาพ</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>วันที่เผยแพร่</label>
-        <input type="date" id="f-published-at">
-      </div>
-    </div>
-
-    <div class="field">
-      <label>แท็ก</label>
-      <div class="tag-input-wrap" id="tag-input-wrap">
-        <input type="text" id="f-tag-input" placeholder="พิมพ์แท็กแล้วกด Enter หรือ , เช่น วัคซีน">
-      </div>
-      <div class="hint">พิมพ์คำแล้วกด Enter หรือ , เพื่อเพิ่มแท็ก คลิก × ที่แท็กเพื่อลบ ใส่กี่แท็กก็ได้ ไม่จำกัด</div>
-    </div>
-
-    <div class="field">
-      <label>รูปหน้าปก</label>
-      <div class="cover-upload" id="cover-upload" onclick="document.getElementById('cover-file').click()">
-        <span id="cover-upload-text">คลิกเพื่ออัปโหลดรูปหน้าปก</span>
-      </div>
-      <input type="file" id="cover-file" accept="image/*" style="display:none" onchange="uploadCover(event)">
-    </div>
-
-    <div class="field">
-      <label>เนื้อหาบทความ</label>
-      <div id="editorjs-container"></div>
-    </div>
-
-
-    <div class="seo-box">
-      <h2>SEO (การแสดงผลบน Google)</h2>
-      <div class="field">
-        <label for="f-seo-title">หัวข้อบน Google <span class="counter" id="c-seo-title"></span></label>
-        <input type="text" id="f-seo-title" maxlength="90" placeholder="ถ้าเว้นว่าง จะใช้ชื่อบทความ">
-        <div class="hint">ใส่คำที่คนค้นหาไว้ต้นประโยค เช่น "โรคเกาต์ อาการ สาเหตุ..." ควรยาวไม่เกิน 60 ตัวอักษร</div>
-      </div>
-      <div class="field">
-        <label for="f-seo-desc">คำอธิบายบน Google <span class="counter" id="c-seo-desc"></span></label>
-        <textarea id="f-seo-desc" maxlength="200" placeholder="ถ้าเว้นว่าง จะใช้สรุปย่อ (excerpt)"></textarea>
-        <div class="hint">บอกว่าบทความตอบคำถามอะไร และชวนให้คลิก ควรยาว 80–155 ตัวอักษร</div>
-      </div>
-      <label style="font-size:13px;font-weight:600;color:var(--ink-soft);">ตัวอย่างบน Google</label>
-      <div class="g-preview" aria-live="polite">
-        <div class="g-url" id="g-url">happiwellclinic.com › articles › …</div>
-        <div class="g-title" id="g-title">ชื่อบทความ</div>
-        <div class="g-desc" id="g-desc">คำอธิบาย</div>
-      </div>
-      <ul class="seo-checks" id="seo-checks"></ul>
-    </div>
-    <details class="en-box" id="en-box">
-      <summary>ภาษาอังกฤษ (English) <span class="en-state" id="en-state">ยังไม่มี</span></summary>
-      <div class="en-inner">
-        <div class="hint" style="margin-bottom:14px">แสดงที่ happiwellclinic.com/en/articles/… ถ้าเว้นว่าง หน้าอังกฤษจะแสดงภาษาไทยแทน (และไม่ขึ้น Google ภาษาอังกฤษ)</div>
-        <div class="field"><label for="f-en-title">Title</label><input type="text" id="f-en-title" placeholder="English title"></div>
-        <div class="field"><label for="f-en-excerpt">Excerpt</label><textarea id="f-en-excerpt" placeholder="Short summary"></textarea></div>
-        <div class="field"><label for="f-en-summary">Quick answer (box at the top)</label><textarea id="f-en-summary" rows="3" placeholder="1–3 sentences answering the article's main question"></textarea></div>
-        <div class="field"><label>Content</label><div id="editorjs-en-container"></div></div>
-        <div class="two-col">
-          <div class="field"><label for="f-en-seo-title">Google title (SEO)</label><input type="text" id="f-en-seo-title" maxlength="90" placeholder="ถ้าเว้นว่าง จะใช้ Title"></div>
-          <div class="field"><label for="f-en-seo-desc">Google description (SEO)</label><textarea id="f-en-seo-desc" maxlength="200" placeholder="ถ้าเว้นว่าง จะใช้ Excerpt"></textarea></div>
-        </div>
-      </div>
-    </details>
-
-    <div class="field">
-      <label style="display:flex;align-items:center;gap:8px;">
-        <input type="checkbox" id="f-published" style="width:auto;">
-        เผยแพร่บทความนี้ทันที
-      </label>
-    </div>
-
-    <div class="editor-actions">
-      <button class="btn-primary" onclick="saveArticle()">บันทึก</button>
-      <button class="btn-ghost" onclick="closeEditor()">ยกเลิก</button>
-    </div>
+    <div class="bar"><div><label><input type="checkbox" id="s-pub">เผยแพร่</label><button type="button" class="btn-ghost" id="pv-btn">ดูตัวอย่าง</button><button type="button" class="btn-primary" id="save">บันทึก</button></div></div>
   </div>
 
 </div>
 
-<div class="toast" id="toast"></div>
+<dialog class="pv" id="pv"><div><div class="pv-h"><span id="pv-t"></span><button type="button" class="be-ic" id="pv-x" aria-label="ปิด">✕</button></div><div class="pv-b" id="pv-b"></div></div></dialog>
+<div class="toast" id="toast" role="status"></div>
 
-<script>
+<script type="module">
+  const { $, esc, toast } = HW;
   const SUPABASE_URL = 'https://brfddpdynusxiiqopark.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJyZmRkcGR5bnVzeGlpcW9wYXJrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxNDA5MDgsImV4cCI6MjA5NTcxNjkwOH0.nP6zm_9DLc0ieocf6ad53mIjn4GoaGnXzozZtTsg2BM';
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const CATS = { news: 'ข่าวประชาสัมพันธ์', promotion: 'โปรโมชั่น', article: 'บทความสุขภาพ' };
+  let rows = [], editing = null, tags = [], ownSlug = false, listY = 0;
 
-
-  // ===== รูปในบทความ: ย่อ/บีบอัดอัตโนมัติ + ลากวาง + ปุ่มลบ =====
-  const IMG_MAX = 1600;
-  async function shrinkImage(file) {
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file; // gif/svg ไม่แตะ
-    try {
-      const bmp = await createImageBitmap(file);
-      const k = Math.min(1, IMG_MAX / Math.max(bmp.width, bmp.height));
-      const w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
-      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-      const ctx = cv.getContext('2d'); ctx.drawImage(bmp, 0, 0, w, h);
-      const blob = await new Promise(r => cv.toBlob(r, 'image/webp', 0.85));
-      if (!blob || (k === 1 && blob.size >= file.size)) return file;
-      return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.webp', { type: 'image/webp' });
-    } catch (e) { return file; }
-  }
-  async function uploadContentImage(file) {
-    const f = await shrinkImage(file);
-    const safe = f.name.replace(/[^A-Za-z0-9._-]/g, '') || 'img';
-    const path = `content/${Date.now()}-${Math.random().toString(36).slice(2, 6)}-${safe}`;
-    const { error } = await sb.storage.from('article-images').upload(path, f, { contentType: f.type, cacheControl: '31536000' });
-    if (error) { showToast('อัปโหลดรูปไม่สำเร็จ: ' + error.message, true); return null; }
-    return sb.storage.from('article-images').getPublicUrl(path).data.publicUrl;
-  }
-  function imageToolConfig() {
-    return { class: ImageTool, config: {
-      captionPlaceholder: 'คำอธิบายรูป (ไม่บังคับ)',
-      buttonContent: 'คลิกเลือก หรือลากรูปมาวางที่นี่',
-      uploader: {
-        uploadByFile: async (file) => { const url = await uploadContentImage(file); return url ? { success: 1, file: { url } } : { success: 0 }; },
-        uploadByUrl: async (url) => ({ success: 1, file: { url } })
-      }
-    } };
-  }
-  // ลากรูปมาวางที่ไหนในกล่องเนื้อหาก็ได้ -> แทรกเป็นบล็อกรูป (วางหลายรูปพร้อมกันได้)
-  function enableImageDrop(holderId, getEditor) {
-    const box = document.getElementById(holderId);
-    if (!box || box.dataset.dropReady) return;
-    box.dataset.dropReady = '1';
-    const hasImg = (e) => e.dataTransfer && [...(e.dataTransfer.items || [])].some(i => i.kind === 'file' && i.type.startsWith('image/'));
-    box.addEventListener('dragover', (e) => { if (hasImg(e)) { e.preventDefault(); box.classList.add('drop-hot'); } });
-    box.addEventListener('dragleave', (e) => { if (!box.contains(e.relatedTarget)) box.classList.remove('drop-hot'); });
-    box.addEventListener('drop', async (e) => {
-      box.classList.remove('drop-hot');
-      const files = [...(e.dataTransfer.files || [])].filter(f => f.type.startsWith('image/'));
-      if (!files.length) return;
-      // ถ้าวางลงบนบล็อกรูปว่างๆ ให้ Editor.js จัดการเอง
-      if (e.target.closest && e.target.closest('.image-tool--empty')) return;
-      e.preventDefault(); e.stopPropagation();
-      const ed = getEditor(); if (!ed) return;
-      let idx = ed.blocks.getCurrentBlockIndex();
-      idx = idx >= 0 ? idx + 1 : ed.blocks.getBlocksCount();
-      for (const f of files) {
-        const url = await uploadContentImage(f);
-        if (url) { ed.blocks.insert('image', { file: { url }, caption: '', withBorder: false, withBackground: false, stretched: false }, {}, idx++, true); }
-      }
-    }, true);
-  }
-  // ปุ่ม "ลบรูป" ติดทุกบล็อกรูป
-  function decorateImages(holderId, getEditor) {
-    const box = document.getElementById(holderId); if (!box) return;
-    box.querySelectorAll('.ce-block').forEach((blk) => {
-      if (!blk.querySelector('.image-tool') || blk.querySelector('.img-del')) return;
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'img-del'; b.textContent = '✕ ลบรูป';
-      b.onclick = () => {
-        const ed = getEditor(); if (!ed) return;
-        const i = [...box.querySelectorAll('.ce-block')].indexOf(blk);
-        if (i >= 0) ed.blocks.delete(i);
-      };
-      blk.appendChild(b);
-    });
-  }
-  let editorjs = null;
-  let editorjsEn = null;
-  let currentEn = {};
-  let currentMy = {};
-  let editingId = null;
-  let coverImageUrl = null;
-  let currentTags = [];
-
-  // ---- Auth guard ----
-  (async () => {
-    const { data: { session } } = await sb.auth.getSession();
-    if (!session) { window.location.href = 'admin-login.html'; return; }
-    try {
-      const vr = await fetch(SUPABASE_URL + '/functions/v1/hr-sso', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + session.access_token }, body: JSON.stringify({ action: 'verify' }) });
-      const vd = await vr.json();
-      if (!vd.ok) { await sb.auth.signOut(); window.location.href = 'admin-login.html?e=' + encodeURIComponent(vd.error || 'กรุณาเข้าสู่ระบบใหม่'); return; }
-      window.WEB_ROLE = vd.role;
-      if (vd.role !== 'admin') {
-        document.body.classList.add('role-user');
-        const pub = document.getElementById('f-published');
-        if (pub) { pub.disabled = true; pub.title = 'เฉพาะแอดมินเท่านั้นที่เผยแพร่ได้'; }
-      }
-    } catch (e) { /* ถ้าเช็กไม่ได้ ฐานข้อมูลยังคุมสิทธิ์อยู่ */ }
-    loadArticles();
-  })();
-
-  document.getElementById('logout-btn').addEventListener('click', async () => {
-    await sb.auth.signOut();
-    window.location.href = 'admin-login.html';
+  const ed = LangEditor({
+    sb, titleKey: 'title', titleLabel: 'ชื่อบทความ', bodyKey: 'content', path: 'articles', folder: 'content', coverFolder: 'cover',
+    textKeys: ['title', 'excerpt', 'summary', 'seo_title', 'seo_description'],
+    googleTitle: () => $('f-title').value || 'ชื่อบทความ', googleDesc: () => $('f-excerpt').value || 'คำอธิบาย'
   });
 
-  function showToast(msg, isError) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.className = 'toast show' + (isError ? ' error' : '');
-    setTimeout(() => t.classList.remove('show'), 3000);
+  function drawTags() {
+    const w = $('tags'), n = document.createElement('input'); n.id = 'f-tag-input'; n.placeholder = 'พิมพ์แล้วกด Enter';
+    n.onkeydown = (e) => {
+      if (e.isComposing) return;
+      if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); if (addTag()) $('f-tag-input').focus(); }
+      else if (e.key === 'Backspace' && !n.value && tags.length) { tags.pop(); ed.mark(); drawTags(); $('f-tag-input').focus(); }
+    };
+    w.replaceChildren(...tags.map((t, i) => {
+      const s = document.createElement('span'), x = document.createElement('button'); s.className = 'tag-chip'; s.textContent = t;
+      x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'ลบแท็ก ' + t); x.onclick = () => { tags.splice(i, 1); ed.mark(); drawTags(); }; s.append(x); return s;
+    }), n);
   }
+  function addTag() { const v = $('f-tag-input').value.trim(); if (!v) return false; if (!tags.includes(v)) tags.push(v); ed.mark(); drawTags(); return true; }
 
-  // ---- List view ----
-  async function loadArticles() {
-    const { data, error } = await sb
-      .from('hw_articles')
-      .select('*')
-      .order('created_at', { ascending: false });
-
-    const container = document.getElementById('article-list');
-    if (error) {
-      container.innerHTML = `<div class="empty-state">โหลดบทความไม่สำเร็จ: ${error.message}</div>`;
-      return;
-    }
-    if (!data || data.length === 0) {
-      container.innerHTML = `<div class="empty-state">ยังไม่มีบทความ กด "เพิ่มบทความใหม่" เพื่อเริ่มเขียนบทความแรก</div>`;
-      return;
-    }
-
-    checkEnglishImport(data);
-    container.innerHTML = data.map(a => `
-      <div class="article-row">
-        <div class="thumb" style="${a.cover_image ? `background-image:url('${a.cover_image}')` : ''}"></div>
+  async function loadList() {
+    const { data, error } = await sb.from('hw_articles').select('id,title,category,cover_image,tags,is_published,published_at,en:en->>title,my:my->>title,zh:zh->>title').order('created_at', { ascending: false });
+    if (error) { $('list').innerHTML = `<div class="empty-state">โหลดบทความไม่สำเร็จ: ${esc(error.message)}</div>`; return; }
+    rows = data || [];
+    $('list').innerHTML = rows.map((a) => `
+      <div class="article-row" data-id="${a.id}">
+        <div class="thumb">${a.cover_image ? `<img src="${esc(a.cover_image)}" alt="" loading="lazy" decoding="async">` : ''}</div>
         <div class="info">
-          <h3>${escapeHtml(a.title || '(ไม่มีชื่อ)')}</h3>
-          <div class="meta">
-            <span class="badge ${a.is_published ? 'published' : 'draft'}">${a.is_published ? 'เผยแพร่แล้ว' : 'ฉบับร่าง'}</span>
-            <span class="badge ${a.en && a.en.title ? 'en' : 'no-en'}">${a.en && a.en.title ? 'EN ✓' : 'ไม่มี EN'}</span>
-            &nbsp;${categoryLabel(a.category)} · ${a.published_at ? new Date(a.published_at).toLocaleDateString('th-TH') : 'ยังไม่กำหนดวันที่'}
-          </div>
-          ${Array.isArray(a.tags) && a.tags.length ? `<div>${a.tags.map(t => `<span class="tag-pill">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+          <h3>${esc(a.title || '(ไม่มีชื่อ)')}</h3>
+          <div class="meta"><span class="badge ${a.is_published ? 'published' : 'draft'}">${a.is_published ? 'เผยแพร่แล้ว' : 'ฉบับร่าง'}</span>
+            <span class="lgs">${HW.langBadges({ th: a.title, en: a.en, my: a.my, zh: a.zh })}</span>
+            &nbsp;${esc(CATS[a.category] || a.category)} · ${HW.date(a.published_at) || 'ยังไม่กำหนดวันที่'}</div>
+          ${(a.tags || []).length ? `<div>${a.tags.map((t) => `<span class="tag-pill">${esc(t)}</span>`).join('')}</div>` : ''}
         </div>
         <div class="row-actions">
-          <button class="icon-btn" title="แก้ไข" onclick="openEditor('${a.id}')">✎</button>
-          <button class="icon-btn danger" title="ลบ" onclick="deleteArticle('${a.id}', '${escapeHtml(a.title || '')}')">✕</button>
+          <button type="button" class="icon-btn" data-act="edit" title="แก้ไข" aria-label="แก้ไข">✎</button>
+          <button type="button" class="icon-btn danger" data-act="del" title="ลบ" aria-label="ลบ">✕</button>
         </div>
-      </div>
-    `).join('');
+      </div>`).join('') || '<div class="empty-state">ยังไม่มีบทความ</div>';
   }
-
-  function categoryLabel(c) {
-    return { news: 'ข่าวประชาสัมพันธ์', promotion: 'โปรโมชั่น', article: 'บทความสุขภาพ' }[c] || c;
-  }
-
-  // ---- Tags ----
-  function renderTagChips() {
-    const wrap = document.getElementById('tag-input-wrap');
-    const input = document.getElementById('f-tag-input');
-    wrap.querySelectorAll('.tag-chip').forEach(el => el.remove());
-    currentTags.forEach(tag => {
-      const chip = document.createElement('span');
-      chip.className = 'tag-chip';
-      chip.innerHTML = `${escapeHtml(tag)} <button type="button" aria-label="ลบแท็ก ${escapeHtml(tag)}">×</button>`;
-      chip.querySelector('button').onclick = () => {
-        currentTags = currentTags.filter(t => t !== tag);
-        renderTagChips();
-      };
-      wrap.insertBefore(chip, input);
-    });
-  }
-
-  function addTagFromInput() {
-    const input = document.getElementById('f-tag-input');
-    const val = input.value.trim();
-    if (val && !currentTags.includes(val)) {
-      currentTags.push(val);
-      renderTagChips();
-    }
-    input.value = '';
-  }
-
-  document.getElementById('f-tag-input').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ',') {
-      e.preventDefault();
-      addTagFromInput();
-    } else if (e.key === 'Backspace' && !e.target.value && currentTags.length) {
-      currentTags.pop();
-      renderTagChips();
-    }
-  });
-  document.getElementById('f-tag-input').addEventListener('blur', addTagFromInput);
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  }
-
-
-  // ---- SEO panel ----
-  const SEO_SUFFIX = ' | HappiWell คลินิกเวชกรรม';
-  function seoTitleValue() {
-    const t = document.getElementById('f-seo-title').value.trim();
-    return t || (document.getElementById('f-title').value.trim() + SEO_SUFFIX);
-  }
-  function seoDescValue() {
-    return document.getElementById('f-seo-desc').value.trim() || document.getElementById('f-excerpt').value.trim();
-  }
-  function setCounter(id, len, okMin, okMax) {
-    const el = document.getElementById(id);
-    el.textContent = len + ' ตัวอักษร';
-    el.className = 'counter ' + (len === 0 ? '' : (len >= okMin && len <= okMax ? 'ok' : (len > okMax + 15 ? 'bad' : 'warn')));
-  }
-  function cut(s, n) { return s.length > n ? s.slice(0, n - 1) + '…' : s; }
-  async function updateSeo() {
-    const title = seoTitleValue();
-    const desc = seoDescValue();
-    const slug = document.getElementById('f-slug').value.trim();
-    setCounter('c-seo-title', title.length, 20, 60);
-    setCounter('c-seo-desc', desc.length, 80, 155);
-    document.getElementById('g-url').textContent = 'happiwellclinic.com › articles › ' + (slug || '…');
-    document.getElementById('g-title').textContent = cut(title || 'ชื่อบทความ', 65);
-    document.getElementById('g-desc').textContent = cut(desc || 'ยังไม่มีคำอธิบาย Google จะดึงข้อความจากบทความมาแสดงเอง', 160);
-
-    let headers = 0, words = 0;
-    try {
-      if (editorjs && editorjs.saver) {
-        const data = await editorjs.save();
-        headers = data.blocks.filter(b => b.type === 'header').length;
-        words = data.blocks.map(b => (b.data.text || (b.data.items || []).map(i => typeof i === 'string' ? i : (i.content || '')).join(' ') || '')).join(' ').replace(/<[^>]+>/g, '').length;
-      }
-    } catch (e) {}
-    const checks = [
-      [title.length >= 20 && title.length <= 65, 'หัวข้อบน Google ยาวพอดี (20–60 ตัวอักษร)'],
-      [desc.length >= 80 && desc.length <= 160, 'มีคำอธิบายบน Google ยาวพอดี (80–155 ตัวอักษร)'],
-      [/^[a-z0-9-]{3,}$/.test(slug), 'Slug เป็นภาษาอังกฤษตัวเล็ก ไม่มีเว้นวรรค (ลิงก์อ่านง่าย แชร์แล้วไม่เพี้ยน)'],
-      [!!coverImageUrl, 'มีรูปหน้าปก (ใช้เป็นภาพตอนแชร์ลง Facebook / LINE)'],
-      [headers >= 2, 'มีหัวข้อย่อยอย่างน้อย 2 หัวข้อ (ช่วยให้ Google เข้าใจโครงสร้าง)'],
-      [words >= 1500, 'เนื้อหายาวพอ (อย่างน้อยประมาณ 1,500 ตัวอักษร)'],
-      [currentTags.length > 0, 'มีแท็กอย่างน้อย 1 แท็ก'],
-    ];
-    document.getElementById('seo-checks').innerHTML = checks.map(([ok, label]) => `<li class="${ok ? 'pass' : 'fail'}">${label}</li>`).join('');
-  }
-  ['f-seo-title', 'f-seo-desc', 'f-title', 'f-excerpt', 'f-slug'].forEach(id => document.getElementById(id).addEventListener('input', updateSeo));
-  setInterval(() => { if (document.getElementById('editor-view').style.display === 'block') updateSeo(); }, 4000);
-
-  async function deleteArticle(id, title) {
-    if (!confirm(`ลบบทความ "${title}" ใช่ไหม? ไม่สามารถกู้คืนได้`)) return;
+  $('list').onclick = async (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const id = b.closest('.article-row').dataset.id;
+    if (b.dataset.act === 'edit') return openEditor(id);
+    if (!confirm(`ลบบทความ "${rows.find((x) => x.id === id).title}" ใช่ไหม? ไม่สามารถกู้คืนได้`)) return;
     const { error } = await sb.from('hw_articles').delete().eq('id', id);
-    if (error) { showToast('ลบไม่สำเร็จ: ' + error.message, true); return; }
-    showToast('ลบบทความแล้ว');
-    loadArticles();
-  }
-
-  // ---- Editor view ----
-  function autoSlug() {
-    if (editingId) return; // don't auto-overwrite slug when editing existing article
-    const title = document.getElementById('f-title').value;
-    const slug = title
-      .toLowerCase()
-      .trim()
-      .replace(/[^a-z0-9ก-๙\s-]/g, '')
-      .replace(/\s+/g, '-')
-      .replace(/-+/g, '-');
-    document.getElementById('f-slug').value = slug;
-  }
+    if (error) return toast('ลบไม่สำเร็จ: ' + error.message, true);
+    toast('ลบบทความแล้ว'); loadList();
+  };
 
   async function openEditor(id) {
-    editingId = id || null;
-    coverImageUrl = null;
-    document.getElementById('list-view').style.display = 'none';
-    document.getElementById('editor-view').style.display = 'block';
-    document.getElementById('editor-title').textContent = id ? 'แก้ไขบทความ' : 'เพิ่มบทความใหม่';
-
-    // reset fields
-    document.getElementById('f-title').value = '';
-    document.getElementById('f-slug').value = '';
-    document.getElementById('f-excerpt').value = '';
-    document.getElementById('f-seo-title').value = '';
-    document.getElementById('f-seo-desc').value = '';
-    ['f-en-title','f-en-excerpt','f-en-seo-title','f-en-seo-desc'].forEach(k => document.getElementById(k).value = '');
-    currentEn = {};
-    currentMy = {};
-    ['f-summary','f-my-summary','f-en-summary'].forEach(k => document.getElementById(k).value = '');
-    document.getElementById('f-category').value = 'news';
-    document.getElementById('f-published-at').value = new Date().toISOString().slice(0, 10);
-    document.getElementById('f-published').checked = false;
-    document.getElementById('cover-upload').innerHTML = '<span id="cover-upload-text">คลิกเพื่ออัปโหลดรูปหน้าปก</span>';
-    currentTags = [];
-    document.getElementById('f-tag-input').value = '';
-    renderTagChips();
-
-    let initialBlocks = { blocks: [] };
-
-    if (id) {
-      const { data, error } = await sb.from('hw_articles').select('*').eq('id', id).single();
-      if (error) { showToast('โหลดบทความไม่สำเร็จ: ' + error.message, true); return; }
-      document.getElementById('f-title').value = data.title || '';
-      document.getElementById('f-slug').value = data.slug || '';
-      document.getElementById('f-excerpt').value = data.excerpt || '';
-      document.getElementById('f-summary').value = data.summary || '';
-      currentMy = (data.my && typeof data.my === 'object') ? data.my : {};
-      document.getElementById('f-my-summary').value = currentMy.summary || '';
-      document.getElementById('f-seo-title').value = data.seo_title || '';
-      document.getElementById('f-seo-desc').value = data.seo_description || '';
-      currentEn = (data.en && typeof data.en === 'object') ? data.en : {};
-      document.getElementById('f-en-title').value = currentEn.title || '';
-      document.getElementById('f-en-excerpt').value = currentEn.excerpt || '';
-      document.getElementById('f-en-summary').value = currentEn.summary || '';
-      document.getElementById('f-en-seo-title').value = currentEn.seo_title || '';
-      document.getElementById('f-en-seo-desc').value = currentEn.seo_description || '';
-      document.getElementById('f-category').value = data.category || 'news';
-      document.getElementById('f-published-at').value = data.published_at ? data.published_at.slice(0, 10) : '';
-      document.getElementById('f-published').checked = !!data.is_published;
-      currentTags = Array.isArray(data.tags) ? [...data.tags] : [];
-      renderTagChips();
-      coverImageUrl = data.cover_image || null;
-      if (coverImageUrl) {
-        document.getElementById('cover-upload').innerHTML = `<img src="${coverImageUrl}">`;
-      }
-      if (data.content) {
-        try { initialBlocks = JSON.parse(data.content); } catch (e) { initialBlocks = { blocks: [] }; }
-      }
-    }
-
-    setTimeout(updateSeo, 800);
-    initEnEditor();
-    if (editorjs) { await editorjs.isReady; editorjs.destroy(); editorjs = null; }
-    editorjs = new EditorJS({
-      holder: 'editorjs-container',
-      placeholder: 'เริ่มพิมพ์เนื้อหาบทความที่นี่...',
-      data: initialBlocks,
-      onReady: () => { enableImageDrop('editorjs-container', () => editorjs); decorateImages('editorjs-container', () => editorjs); },
-      onChange: () => decorateImages('editorjs-container', () => editorjs),
-      tools: {
-        header: { class: Header, inlineToolbar: true, config: { levels: [2, 3], defaultLevel: 2 } },
-        list: { class: List, inlineToolbar: true },
-        quote: { class: Quote, inlineToolbar: true },
-        image: imageToolConfig()
-      }
-    });
+    let a = { category: 'news', published_at: new Date().toISOString(), tags: [], is_published: false };
+    if (id) { const { data, error } = await sb.from('hw_articles').select('*').eq('id', id).single(); if (error) return toast('โหลดบทความไม่สำเร็จ: ' + error.message, true); a = data; }
+    editing = id ? a : null; ownSlug = !!id; tags = [...(a.tags || [])]; listY = scrollY;
+    $('list-view').style.display = 'none'; $('editor-view').style.display = 'block'; $('editor-title').textContent = id ? 'แก้ไขบทความ' : 'เพิ่มบทความใหม่';
+    $('s-slug').value = a.slug || ''; $('s-category').value = a.category; $('s-date').value = HW.date(a.published_at); $('s-pub').checked = !!a.is_published;
+    drawTags(); ed.load(a); scrollTo(0, 0);
   }
+  function closeEditor() { ed.done(); $('editor-view').style.display = 'none'; $('list-view').style.display = 'block'; scrollTo(0, listY); }
+  $('new').onclick = () => openEditor();
+  $('back').onclick = () => { if (ed.canLeave()) closeEditor(); };
+  $('s-slug').addEventListener('input', () => { ownSlug = true; });
+  // บทความใหม่: ตั้งลิงก์ให้จากตัวอังกฤษในชื่อ จนกว่าจะพิมพ์ลิงก์เอง
+  $('f-title').addEventListener('input', () => { if (ownSlug) return; const s = HW.slugify($('f-title').value); if (s) { $('s-slug').value = s; ed.google(); } });
 
-  async function initEnEditor() {
-    let enBlocks = { blocks: [] };
-    if (currentEn.content) { try { enBlocks = JSON.parse(currentEn.content); } catch (e) {} }
-    document.getElementById('en-state').textContent = currentEn.title ? 'มีแล้ว ✓' : 'ยังไม่มี';
-    document.getElementById('en-state').className = 'en-state' + (currentEn.title ? ' ok' : '');
-    if (editorjsEn) { try { await editorjsEn.isReady; editorjsEn.destroy(); } catch (e) {} editorjsEn = null; }
-    editorjsEn = new EditorJS({
-      holder: 'editorjs-en-container',
-      placeholder: 'English content...',
-      data: enBlocks,
-      onReady: () => { enableImageDrop('editorjs-en-container', () => editorjsEn); decorateImages('editorjs-en-container', () => editorjsEn); },
-      onChange: () => decorateImages('editorjs-en-container', () => editorjsEn),
-      tools: {
-        header: { class: Header, inlineToolbar: true, config: { levels: [2, 3], defaultLevel: 2 } },
-        list: { class: List, inlineToolbar: true },
-        quote: { class: Quote, inlineToolbar: true },
-        image: imageToolConfig()
-      }
-    });
-  }
-  async function readEn() {
-    const en = { ...currentEn };
-    const set = (k, v) => { if (v) en[k] = v; else delete en[k]; };
-    set('title', document.getElementById('f-en-title').value.trim());
-    set('excerpt', document.getElementById('f-en-excerpt').value.trim());
-    set('summary', document.getElementById('f-en-summary').value.trim());
-    set('seo_title', document.getElementById('f-en-seo-title').value.trim());
-    set('seo_description', document.getElementById('f-en-seo-desc').value.trim());
-    let blocks = [];
-    if (editorjsEn) { try { blocks = (await editorjsEn.save()).blocks || []; } catch (e) {} }
-    set('content', blocks.length ? JSON.stringify({ time: Date.now(), blocks, version: '2.29.1' }) : '');
-    return en;
-  }
-
-  // ---- นำเข้าคำแปลภาษาอังกฤษ (ไฟล์ /admin-data/en-import.json) ใส่เฉพาะรายการที่ยังไม่มี EN ----
-  let enImport = null;
-  async function checkEnglishImport(rows) {
-    try {
-      if (!enImport) { const r = await fetch('/admin-data/en-import.json', { cache: 'no-store' }); if (!r.ok) return; enImport = await r.json(); }
-      const [{ data: progs }, { data: cats }] = await Promise.all([
-        sb.from('hw_programs').select('slug,en'), sb.from('hw_program_categories').select('slug,en')]);
-      const empty = (x) => !x || !x.en || !Object.keys(x.en).length;
-      const todo = {
-        articles: rows.filter(a => empty(a) && enImport.articles[a.slug]).map(a => a.slug),
-        programs: (progs || []).filter(p => (empty(p) || Object.keys(p.en).length < 4) && enImport.programs[p.slug]).map(p => p.slug),
-        categories: (cats || []).filter(c => empty(c) && enImport.categories[c.slug]).map(c => c.slug),
-      };
-      enImport.todo = todo;
-      const n = todo.articles.length + todo.programs.length + todo.categories.length;
-      const bar = document.getElementById('en-import-bar');
-      bar.style.display = n ? 'flex' : 'none';
-      document.getElementById('en-import-text').textContent = `มีคำแปลภาษาอังกฤษพร้อมนำเข้า: บทความ ${todo.articles.length} · โปรแกรม ${todo.programs.length} · หมวดหมู่ ${todo.categories.length} (จะใส่เฉพาะรายการที่ยังไม่มีภาษาอังกฤษ)`;
-    } catch (e) {}
-  }
-  async function importEnglish() {
-    if (!enImport || !enImport.todo) return;
-    const t = enImport.todo, jobs = [
-      ...t.categories.map(s => ['hw_program_categories', s, enImport.categories[s]]),
-      ...t.programs.map(s => ['hw_programs', s, enImport.programs[s]]),
-      ...t.articles.map(s => ['hw_articles', s, enImport.articles[s]]),
-    ];
-    let ok = 0, fail = 0;
-    for (const [table, slug, en] of jobs) {
-      document.getElementById('en-import-text').textContent = `กำลังนำเข้า ${ok + fail + 1}/${jobs.length} ...`;
-      const { error } = await sb.from(table).update({ en }).eq('slug', slug);
-      if (error) fail++; else ok++;
-    }
-    showToast(`นำเข้าภาษาอังกฤษแล้ว ${ok} รายการ` + (fail ? ` (ไม่สำเร็จ ${fail})` : ''), !!fail);
-    enImport.todo = null;
-    loadArticles();
-  }
-
-  function closeEditor() {
-    document.getElementById('editor-view').style.display = 'none';
-    document.getElementById('list-view').style.display = 'block';
-    loadArticles();
-  }
-
-  async function uploadCover(evt) {
-    const file = evt.target.files[0];
-    if (!file) return;
-    document.getElementById('cover-upload').innerHTML = '<span>กำลังอัปโหลด...</span>';
-    const f = await shrinkImage(file);
-    const path = `cover/${Date.now()}-${f.name.replace(/[^A-Za-z0-9._-]/g, '_')}`;
-    const { error } = await sb.storage.from('article-images').upload(path, f, { contentType: f.type, cacheControl: '31536000' });
-    if (error) {
-      showToast('อัปโหลดรูปหน้าปกไม่สำเร็จ: ' + error.message, true);
-      document.getElementById('cover-upload').innerHTML = '<span id="cover-upload-text">คลิกเพื่ออัปโหลดรูปหน้าปก</span>';
-      return;
-    }
-    const { data: pub } = sb.storage.from('article-images').getPublicUrl(path);
-    coverImageUrl = pub.publicUrl;
-    document.getElementById('cover-upload').innerHTML = `<img src="${coverImageUrl}">`;
-  }
-
-  async function saveArticle() {
-    const title = document.getElementById('f-title').value.trim();
-    const slug = document.getElementById('f-slug').value.trim();
-    if (!title || !slug) { showToast('กรุณากรอกชื่อบทความและ slug', true); return; }
-
-    const content = await editorjs.save();
-    if (!content.blocks || content.blocks.length === 0) {
-      showToast('กรุณาเพิ่มเนื้อหาบทความอย่างน้อย 1 ย่อหน้า', true);
-      return;
-    }
-
-    addTagFromInput(); // catch any tag text left un-submitted in the input
-
+  $('save').onclick = async () => {
+    addTag(); const all = ed.collect(true); if (!all) return;
+    const slug = $('s-slug').value.trim(), old = editing || {};
+    if (slug !== old.slug && !/^[a-z0-9-]{3,100}$/.test(slug)) { $('s-slug').focus(); return toast('ลิงก์บทความใช้ได้เฉพาะ a-z 0-9 และ - เช่น flu-vaccine-2570', true); }
+    const day = $('s-date').value.trim(), iso = day ? HW.parseDate(day) : null;
+    if (day && !iso) { $('s-date').focus(); return toast('วันที่ไม่ถูกต้อง ใส่แบบ 27/12/69', true); }
     const payload = {
-      title,
-      slug,
-      excerpt: document.getElementById('f-excerpt').value.trim(),
-      summary: document.getElementById('f-summary').value.trim() || null,
-      seo_title: document.getElementById('f-seo-title').value.trim() || null,
-      seo_description: document.getElementById('f-seo-desc').value.trim() || null,
-      category: document.getElementById('f-category').value,
-      tags: currentTags,
-      published_at: document.getElementById('f-published-at').value || null,
-      is_published: document.getElementById('f-published').checked,
-      cover_image: coverImageUrl,
-      content: JSON.stringify(content),
-      en: await readEn(),
-      my: (() => { const m = { ...currentMy }; const v = document.getElementById('f-my-summary').value.trim(); if (v) m.summary = v; else delete m.summary; return m; })(),
+      ...all.th, slug, category: $('s-category').value, tags, cover_image: ed.cover, is_published: $('s-pub').checked,
+      published_at: day && day === HW.date(old.published_at) ? old.published_at : iso, en: all.en, my: all.my, zh: all.zh
     };
+    $('save').disabled = true;
+    const { data, error } = editing ? await sb.from('hw_articles').update(payload).eq('id', editing.id).select('id') : await sb.from('hw_articles').insert(payload).select('id');
+    $('save').disabled = false;
+    if (error || !data.length) return toast('บันทึกไม่สำเร็จ: ' + (!error ? 'บัญชีนี้ไม่มีสิทธิ์แก้' : error.code === '23505' ? 'ลิงก์นี้มีบทความอื่นใช้แล้ว' : error.message), true);
+    toast('บันทึกบทความแล้ว'); closeEditor(); loadList();
+  };
 
-    let result;
-    if (editingId) {
-      result = await sb.from('hw_articles').update(payload).eq('id', editingId);
-    } else {
-      result = await sb.from('hw_articles').insert(payload);
-    }
-
-    if (result.error) {
-      showToast('บันทึกไม่สำเร็จ: ' + result.error.message, true);
-      return;
-    }
-
-    showToast('บันทึกบทความแล้ว');
-    closeEditor();
-  }
+  $('logout-btn').onclick = async () => { if (!ed.canLeave()) return; ed.done(); await sb.auth.signOut(); location.href = 'admin-login.html'; };
+  if (await HW.auth(sb, SUPABASE_URL, SUPABASE_ANON_KEY)) loadList();
 </script>
 
 </body>
