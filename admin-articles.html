@@ -35,9 +35,8 @@
     position:sticky;top:0;z-index:10;
   }
   .brand{display:flex;align-items:center;gap:10px;}
-  .brand .mark{width:32px;height:32px;border-radius:9px;background:var(--mint-600);display:flex;align-items:center;justify-content:center;}
-  .brand .mark svg{width:17px;height:17px;stroke:#fff;fill:none;}
-  .brand span{font-family:'Anuphan',sans-serif;font-weight:700;color:var(--mint-900);}
+  .brand img{height:36px;width:auto;display:block;}
+  .brand span{font-family:'Anuphan',sans-serif;font-weight:700;color:var(--mint-900);border-left:1px solid var(--line);padding-left:10px;}
   #logout-btn{
     background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;
     font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;
@@ -182,8 +181,8 @@
 
 <header>
   <div class="brand">
-    <div class="mark"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 5 6.5 5c2 0 3.5 1.2 5.5 3 2-1.8 3.5-3 5.5-3 3.5 0 6 3.5 4 7.5C19 16.65 12 21 12 21z"/></svg></div>
-    <span>HappiWell Admin</span>
+    <img src="/assets/brand-7464ede7.png" alt="HappiWell Clinic" width="106" height="36">
+    <span>แอดมิน</span>
   </div>
   <nav class="admin-tabs" aria-label="เมนูแอดมิน">
     <a href="admin-articles.html" class="active">บทความ</a>
