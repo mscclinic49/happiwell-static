@@ -399,6 +399,8 @@
   .lang-menu a:hover,.lang-menu a[aria-current]{background:var(--mint-50);color:var(--mint-700);}
   @media (min-width:841px){ nav .nav-links{margin-left:auto;margin-right:22px;} }
   @media (max-width:480px){ nav{padding:12px 14px;} nav .brand img{height:32px !important;} .lang-dd{margin-right:6px;} .lang-dd summary{padding:6px 10px;font-size:13.5px;} .lang-dd summary svg{display:none;} .nav-prog{padding:7px 11px;margin-right:6px;} .nav-cta{padding:8px 12px;font-size:13.5px;} }
+  /* จอแคบ (Android 360px): ปุ่ม LINE เหลือไอคอน ไม่ให้เมนูล้นจอ */
+  @media (max-width:380px){ nav .nav-cta{font-size:0;gap:0;padding:9px;} nav .nav-cta svg{width:20px;height:20px;} }
 .lg-strip{background:#fff;border-bottom:1px solid var(--line)}
 .lg-strip .wrap{display:flex;align-items:center;gap:14px;padding:16px 24px;flex-wrap:wrap;justify-content:center}
 .lg-strip .ttl{font-weight:700;color:var(--mint-900);font-size:15px;margin-right:6px}
