@@ -14,7 +14,8 @@ const SUPABASE_URL = 'https://brfddpdynusxiiqopark.supabase.co';
 // anon key ตัวเดียวกับที่ใช้ในหน้าเว็บอยู่แล้ว (สิทธิ์อ่านเฉพาะที่ RLS อนุญาต)
 const SUPABASE_ANON_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJyZmRkcGR5bnVzeGlpcW9wYXJrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxNDA5MDgsImV4cCI6MjA5NTcxNjkwOH0.nP6zm_9DLc0ieocf6ad53mIjn4GoaGnXzozZtTsg2BM';
-const DATA_TTL = 300; // วินาที: cache ข้อมูลจาก Supabase ที่ edge
+const DATA_TTL = 300; // วินาที: ถาม Supabase ว่ามีอะไรแก้ไหม ทุกกี่วินาที (และ cache ข้อมูลที่ไม่มีเลขเวอร์ชัน)
+const STORE_TTL = 604800; // วินาที: เก็บเนื้อหาที่ไม่ได้แก้ไว้ที่ edge ได้นานแค่ไหน (7 วัน)
 const PAGE_CACHE = 'public, max-age=0, s-maxage=300';
 
 const CATEGORY_LABELS = {
@@ -264,10 +265,46 @@ async function sb(path) {
   if (!res.ok) throw new Error(`supabase ${res.status}`);
   return res.json();
 }
+
+// ---------- ลดปริมาณข้อมูลที่ดึงจาก Supabase (egress) ----------
+// ทุก DATA_TTL ดึงแค่ slug + updated_at (ไม่กี่ KB) แล้วใช้เป็นเลขเวอร์ชันของเนื้อหา
+// เนื้อหาจริงเก็บไว้ที่ edge จนกว่าเวอร์ชันจะเปลี่ยน แก้ในหลังบ้านแล้วจึงยังขึ้นเว็บภายในเวลาเท่าเดิม
+// (updated_at อัปเดตเองด้วย trigger ของตาราง hw_articles / hw_programs)
+async function stamps(table) {
+  const rows = await sb(`${table}?select=slug,updated_at&is_published=eq.true&order=slug.asc`);
+  let h = 5381;
+  for (const c of JSON.stringify(rows)) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0;
+  return { all: `${rows.length}-${h.toString(36)}`, bySlug: new Map(rows.map((x) => [x.slug, x.updated_at])) };
+}
+async function sbStored(path, version) {
+  const key = new Request(`${SITE}/__data/${encodeURIComponent(version)}/${path}`);
+  let store = null;
+  try {
+    store = caches.default;
+    const hit = await store.match(key);
+    if (hit) return await hit.json();
+  } catch (_) { /* cache ใช้ไม่ได้: ดึงตรง */ }
+  const res = await fetch(`${SB_URL}/rest/v1/${path}`, {
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+  });
+  if (!res.ok) throw new Error(`supabase ${res.status}`);
+  const body = await res.text();
+  const data = JSON.parse(body);
+  try {
+    if (store) await store.put(key, new Response(body, { headers: { 'content-type': 'application/json', 'cache-control': `public, max-age=${STORE_TTL}` } }));
+  } catch (_) { /* เก็บไม่ได้ก็ไม่เป็นไร */ }
+  return data;
+}
+const sbList = async (table, path) => sbStored(path, (await stamps(table)).all);
+// แถวเดียวตาม slug: ถ้าเพิ่งเผยแพร่และยังไม่อยู่ในรายการเวอร์ชัน ให้ถาม Supabase แบบเดิม
+async function sbRow(table, slug) {
+  const path = `${table}?select=*&is_published=eq.true&slug=eq.${encodeURIComponent(slug)}&limit=1`;
+  const v = (await stamps(table)).bySlug.get(slug);
+  return (await (v ? sbStored(path, v) : sb(path)))[0] || null;
+}
 const LIST_FIELDS = 'slug,title,excerpt,cover_image,category,tags,published_at,updated_at,title_en:en->>title,excerpt_en:en->>excerpt,title_my:my->>title,excerpt_my:my->>excerpt,title_zh:zh->>title,excerpt_zh:zh->>excerpt';
-const listArticles = () => sb(`hw_articles?select=${LIST_FIELDS}&is_published=eq.true&order=published_at.desc`);
-const getArticle = async (slug) =>
-  (await sb(`hw_articles?select=*&is_published=eq.true&slug=eq.${encodeURIComponent(slug)}&limit=1`))[0] || null;
+const listArticles = () => sbList('hw_articles', `hw_articles?select=${LIST_FIELDS}&is_published=eq.true&order=published_at.desc`);
+const getArticle = (slug) => sbRow('hw_articles', slug);
 
 // Editor.js → HTML (ตรงกับ renderBlocks เดิมในหน้า article.html)
 // lang=en: ลิงก์ในเนื้อหาที่ชี้มาหน้าในเว็บ (/programs, /articles) จะถูกเปลี่ยนเป็น /en/...
@@ -502,7 +539,7 @@ async function articlePage(request, env, slug, lang = 'th') {
   try {
     [a, related] = await Promise.all([
       getArticle(slug),
-      sb(`hw_programs?select=slug,name,price,price_unit,price_note,name_en:en->>name,name_my:my->>name,name_zh:zh->>name,price_unit_en:en->>price_unit,price_unit_my:my->>price_unit,price_unit_zh:zh->>price_unit,price_note_en:en->>price_note,price_note_my:my->>price_note,price_note_zh:zh->>price_note&is_published=eq.true&related_article_slug=eq.${encodeURIComponent(slug)}&order=sort_order.asc`).catch(() => []),
+      sbList('hw_programs', `hw_programs?select=slug,name,price,price_unit,price_note,name_en:en->>name,name_my:my->>name,name_zh:zh->>name,price_unit_en:en->>price_unit,price_unit_my:my->>price_unit,price_unit_zh:zh->>price_unit,price_note_en:en->>price_note,price_note_my:my->>price_note,price_note_zh:zh->>price_note&is_published=eq.true&related_article_slug=eq.${encodeURIComponent(slug)}&order=sort_order.asc`).catch(() => []),
     ]);
   } catch (_) {
     return htmlResponse(tpl); // Supabase ล่ม: ปล่อยให้ client JS ลองโหลดเอง
@@ -647,9 +684,8 @@ async function sitemap() {
 const PROGRAM_FIELDS = 'id,slug,category,name,short_desc,price,price_unit,price_note,options,cover_image,fee_included,is_featured,sort_order,updated_at,' +
   'name_en:en->>name,short_desc_en:en->>short_desc,price_unit_en:en->>price_unit,name_my:my->>name,name_zh:zh->>name,short_desc_my:my->>short_desc,short_desc_zh:zh->>short_desc,price_unit_my:my->>price_unit,price_unit_zh:zh->>price_unit';
 const listCategories = () => sb('hw_program_categories?select=slug,name,description,sort_order,en,my,zh&is_active=eq.true&order=sort_order.asc');
-const listPrograms = () => sb(`hw_programs?select=${PROGRAM_FIELDS}&is_published=eq.true&order=sort_order.asc,name.asc`);
-const getProgram = async (slug) =>
-  (await sb(`hw_programs?select=*&is_published=eq.true&slug=eq.${encodeURIComponent(slug)}&limit=1`))[0] || null;
+const listPrograms = () => sbList('hw_programs', `hw_programs?select=${PROGRAM_FIELDS}&is_published=eq.true&order=sort_order.asc,name.asc`);
+const getProgram = (slug) => sbRow('hw_programs', slug);
 // ลิงก์เปิดแชท LINE OA พร้อมข้อความจองที่กรอกไว้ให้ (ต้องตรงกับ lineText ใน program.html)
 const LINE_OA = '@p49clinic';
 const LINE_ICON = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.9 2 5.4 5 6.8-.2.8-.7 2.6-.8 3-.1.4.1.4.3.3.2-.1 2.6-1.7 3.6-2.4.6.1 1.3.1 1.9.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>';
